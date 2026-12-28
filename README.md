@@ -4,6 +4,8 @@ Recall is a local study app that turns your notes into lessons you can revisit. 
 explain the idea in your own words. An optional AI tutor can compare your explanation with the source and ask a
 follow-up based on what you missed.
 
+![Recall's Teach back view with a Go exercise, a sample explanation, and the lesson list](docs/recall.png)
+
 You can also practice with flashcards and quizzes, see what's due for review, and explore connections between
 lessons on a knowledge map. Recall keeps your materials, answers, and review dates in a folder called a **vault**.
 You can read the Markdown and JSON files in an editor or copy the folder to another machine to continue studying.
