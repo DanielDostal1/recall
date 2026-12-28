@@ -1,0 +1,106 @@
+.shell { --rail: 258px; --bar: 64px }
+.workspace { margin-left: var(--rail); min-width: 0 }
+main { max-width: 940px; margin: 0 auto; padding: clamp(32px, 5.3vh, 68px) 48px 36px; overflow-wrap: anywhere }
+.mobile, .shade { display: none }
+.sidebar {
+  position: fixed; inset: 0 auto 0 0; width: var(--rail); padding: 0 14px; background: var(--sidebar);
+  border-right: 1px solid var(--border); display: flex; flex-direction: column; z-index: 10; overflow-y: auto;
+}
+.brand { min-height: var(--bar); padding: 0 3px 0 9px }
+.brand a { font-size: 21px; font-weight: 640; letter-spacing: -.04em }
+.brand img { width: 27px; height: 27px }
+.brand .icon { color: var(--subtle) }
+.search-bar {
+  margin: 12px 4px 22px; background: #1c1d22; box-shadow: 0 1px 2px #0001; min-height: 36px;
+  border: 1px solid #303138; border-radius: 7px; padding: 0 9px 0 10px; font-size: 13px; color: var(--muted);
+}
+.search-bar:hover { border-color: #494a55 }
+.search-bar .lucide { width: 16px }
+.search-bar kbd { margin-left: auto; font-size: 10px; padding: 1px 4px; color: var(--subtle) }
+.sidebar nav { display: grid; gap: 3px }
+.nav-link, .path-title, .sidebar-bottom button {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 38px; padding: 0 12px; border-radius: 7px;
+  color: #c3c4ce; font-size: 14px; font-weight: 460; text-align: left;
+}
+.nav-link svg, .sidebar-bottom svg { color: #a5a6b0 }
+.nav-link:hover, .path-row:hover, .branch:hover, .sidebar-bottom button:hover { background: var(--hover); color: var(--ink) }
+.nav-link.active { background: var(--tint); color: #baafff; font-weight: 550 }
+.nav-link.active svg { color: var(--accent) }
+.count { font: 12px var(--mono); color: var(--accent); background: var(--tint); border-radius: 5px; padding: 2px 6px; margin-left: auto }
+.path-head { margin: 22px 6px 6px 8px; padding: 17px 0 0 4px; border-top: 1px solid var(--border) }
+.path-head .icon { margin-right: -5px }
+.path-row { gap: 0; border-radius: 7px; padding-right: 3px }
+.path-row .icon .lucide { width: 16px }
+.path-row .edit { opacity: 0; width: 22px }
+.path-row:hover .edit, .path-row:focus-within .edit { opacity: 1 }
+.path-title { font-weight: 500; color: #dfdfe7; min-width: 0; padding-right: 2px }
+.path-title .lucide { stroke-width: 1.9 }
+.cyan { color: #6dcade }
+.amber { color: #e4b575 }
+.lavender { color: var(--accent) }
+.branches { margin: 2px 0 7px 12px; position: relative }
+.branches::before { content: ''; position: absolute; width: 1px; background: var(--line); top: 17px; bottom: 17px; left: 18px }
+.branch {
+  padding: 0 8px 0 13px; gap: 11px; min-height: 34px; font-size: 13px; font-weight: 425;
+  color: #a3a4b0; border-radius: 6px; margin-block: 1px;
+}
+.node { border-radius: 50%; width: 11px; height: 11px; border: 1.5px solid #616270; background: var(--sidebar); position: relative; flex: none }
+.branch.current { color: #b6aaff; font-weight: 510; background: #232133 }
+.current .node { border: 2px solid #242233; background: var(--accent); box-shadow: 0 0 0 1px var(--accent) }
+.node.finished { background: var(--sidebar); border-color: var(--teal); color: var(--teal); display: grid; place-items: center }
+.node svg.lucide { width: 8px; height: 8px; stroke-width: 3 }
+.sidebar-bottom { margin: auto -14px 0; padding: 12px 14px; border-top: 1px solid var(--border) }
+.sidebar-bottom button { color: var(--muted); font-size: 13px }
+.sidebar-bottom .lucide:last-child { margin-left: auto; width: 16px }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); margin-left: -4px }
+.paths { padding-bottom: 28px }
+.topbar { height: var(--bar); border-bottom: 1px solid var(--border); padding: 0 32px; color: var(--muted); font-size: 13px }
+.crumbs { gap: 12px; min-width: 0 }
+.crumbs .text-btn { gap: 10px; color: #d7d7e0; min-width: 0; flex: 0 1 auto }
+.crumbs .text-btn .lucide { color: var(--muted) }
+.crumbs .text-btn:hover { color: var(--accent) }
+.separator.lucide { width: 14px; color: #666774 }
+.lesson-count { white-space: nowrap }
+.bar-actions { gap: 4px; flex: none }
+.bar-actions .text-btn { font-weight: 450; color: #c4c5cf }
+.bar-actions .vline { height: 18px; width: 1px; background: var(--line); margin: 0 10px 0 16px }
+.bar-actions .icon:not(:disabled) { color: #dadbe3 }
+@media (min-width: 901px) {
+  .collapsed .sidebar { display: none }
+  .collapsed .workspace { margin-left: 0 }
+}
+@media (max-width: 1100px) {
+  .shell { --rail: 242px }
+  main { padding-inline: 36px }
+  .sidebar { padding-inline: 10px }
+  .sidebar-bottom { margin-inline: -10px }
+}
+@media (max-height: 780px) {
+  .search-bar { margin-block: 6px 12px }
+  .nav-link, .path-title { min-height: 34px }
+  .path-head { margin-top: 14px; padding-top: 10px }
+  .paths { padding-bottom: 12px }
+  .branch { min-height: 31px }
+}
+@media (max-width: 900px) {
+  .desktop, .icon.desktop, .sidebar { display: none }
+  .icon.mobile { display: inline-flex }
+  .nav-open .sidebar { display: flex; width: min(88vw, 270px) }
+  .path-row .edit { opacity: 1 }
+  .shade { display: block; position: fixed; inset: 0; background: #05060a99; z-index: 9 }
+  .workspace { margin-left: 0 }
+  .topbar { padding: 0 22px }
+}
+@media (max-width: 650px) {
+  .shell { --bar: 54px }
+  main { padding: 28px 20px 42px }
+  .topbar { padding: 0 14px }
+  .crumbs { gap: 6px; font-size: 12px }
+  .crumbs .text-btn { font-size: 12px }
+  .bar-actions { gap: 0 }
+  .bar-actions .text-btn { min-width: 30px }
+  .bar-actions .vline { margin-inline: 4px }
+}
+@media (max-width: 440px) {
+  .crumbs .separator, .lesson-count { display: none }
+}
