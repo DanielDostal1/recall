@@ -1,0 +1,17 @@
+# Personal study data and local settings
+/vault/
+.env
+.env.*
+!.env.example
+
+# Local planning notes
+/brainstorm.txt
+/docs/PROJECT_OVERVIEW.md
+/docs/V1_OVERVIEW.md
+/docs/project-reviews.md
+/docs/requirements.md
+
+# Build outputs and dependencies
+/recall
+/recall.exe
+/web/node_modules/

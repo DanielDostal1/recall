@@ -1,0 +1,67 @@
+{
+  "id": "go",
+  "title": "Go fundamentals",
+  "goal": "Predict what changes in a Go program when values are copied, passed to functions, or shared.",
+  "sources": ["go"],
+  "lessons": [
+    {
+      "id": "go-slices",
+      "title": "Slices and backing arrays",
+      "objective": "Explain how slices share memory with their underlying array.",
+      "reading": "See **Go notes: values and references → Slices and backing arrays**. Draw one row of boxes for the array and mark the range of each slice above it. Where does index zero of each slice land?",
+      "question": "What will this code print, and why? Explain the relationship between `nums` and `view` as if you were teaching someone new to Go.\n\n```go\nnums := []int{10, 20, 30, 40}\nview := nums[1:3]\nview[0] = 99\n\nfmt.Println(nums)\n```",
+      "tags": ["arrays", "shared memory", "Go"],
+      "cards": [
+        {"question":"What does a Go slice describe?", "answer":"A window into a backing array: a reference to the start, a length, and a capacity."},
+        {"question":"Which indices of `a` are visible through `a[2:5]`?", "answer":"2, 3 and 4. The upper bound is exclusive."},
+        {"question":"Does `b := a` copy the elements when `a` is a slice?", "answer":"No. The slice descriptor is copied. Both slices still refer to the same array."},
+        {"question":"How could you make an independent copy of a slice `s` of integers?", "answer":"Allocate `dst := make([]int, len(s))`, then call `copy(dst, s)`."}
+      ],
+      "quiz": [
+        {"question":"If `b := a[2:5]`, which element does `b[1]` reference?", "choices":["a[1]","a[2]","a[3]","a[4]"],"correct":2,"explanation":"Start at index 2 of a, then move one position."},
+        {"question":"A function receives a slice `s` and sets `s[0] = 7`. What happens to the caller's first element?", "choices":["It becomes 7","It stays the same","A new array is allocated"],"correct":0,"explanation":"The slice descriptor was copied, but it points into the same storage."},
+        {"question":"You need to sort a slice of integers without affecting the original. What should you sort?", "choices":["Another variable assigned the same slice","The slice s[:]","A new allocation populated using copy"],"correct":2,"explanation":"Reslicing or assigning the descriptor still shares the underlying storage."}
+      ]
+    },
+    {
+      "id": "go-append",
+      "title": "Length and capacity",
+      "objective": "Predict when append will allocate a new array.",
+      "reading": "Read **Length and capacity** in the Go notes. Compare the number of elements after the append with the original capacity.",
+      "question": "Why can appending to a short slice change an element in a longer one? Trace the two slices in this example.\n\n```go\na := []int{1, 2, 3}\nb := append(a[:1], 9)\nfmt.Println(a, b)\n```",
+      "tags": ["Go", "arrays"],
+      "cards": [{"question":"What does `cap(s)` measure?", "answer":"How many elements the slice can reach from its current beginning without a new allocation."},{"question":"Why keep the result of `append`?", "answer":"Its length changes and it may point to a different array."}],
+      "quiz": [{"question":"You append one element when length and capacity are both 3. What must happen?", "choices":["The original array grows","A new array is allocated","The operation panics"],"correct":1,"explanation":"Arrays have fixed size; the four elements cannot fit in three slots."}]
+    },
+    {
+      "id": "go-pointers",
+      "title": "Pointers and values",
+      "objective": "Distinguish changing a pointer from changing the value it points to.",
+      "reading": "Go notes → **Pointers**. Track the address stored in the pointer separately from the contents at that address.",
+      "question": "What does `main` print? Explain what the function receives by value.\n\n```go\nfunc update(p *int) { *p = 8 }\nfunc main() {\n    n := 2\n    update(&n)\n    fmt.Println(n)\n}\n```",
+      "tags": ["Go", "shared memory"],
+      "cards": [{"question":"What does `&x` produce?", "answer":"The address of x."},{"question":"How do you read the value at pointer p?", "answer":"Dereference it with `*p`."}],
+      "quiz": [{"question":"Inside `func f(p *int)`, which statement modifies the caller's integer?", "choices":["p = nil","*p = 3"],"correct":1,"explanation":"Assignment through the pointer writes to the original location."}]
+    },
+    {
+      "id": "go-interfaces",
+      "title": "Interfaces",
+      "objective": "Describe how an interface lets you substitute implementations.",
+      "reading": "Go notes → **Interfaces**. Think of two things that can supply bytes: a file and an in-memory buffer.",
+      "question": "Why might a parser accept `io.Reader` rather than `*os.File`? Explain how that would change a test.",
+      "tags": ["Go", "abstraction"],
+      "cards": [{"question":"What makes a type implement an interface?", "answer":"Its method set satisfies the interface. An explicit declaration is not needed."}],
+      "quiz": [{"question":"What does a function accepting `io.Reader` require?", "choices":["A particular filename","A compatible Read method","All the methods of os.File"],"correct":1,"explanation":"Callers supply behavior, not a particular concrete type."}]
+    },
+    {
+      "id": "go-errors",
+      "title": "Error handling",
+      "objective": "Add context to a failure without losing its cause.",
+      "reading": "Go notes → **Errors**. Compare reporting a readable message with retaining a cause that a caller can inspect.",
+      "question": "Explain why `fmt.Errorf(\"load settings: %w\", err)` can be more useful to a caller than formatting the error with `%v`.",
+      "tags": ["Go", "errors"],
+      "cards": [{"question":"Which formatting verb wraps an error in fmt.Errorf?", "answer":"`%w`"}],
+      "quiz": [{"question":"How can you check a wrapped cause against a known error?", "choices":["Compare formatted text","Use errors.Is","Ignore the wrapper"],"correct":1,"explanation":"errors.Is follows the wrapped error chain."}]
+    }
+  ]
+}
