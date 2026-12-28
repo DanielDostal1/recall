@@ -67,3 +67,7 @@ cgo and a C compiler. The tests use temporary vaults and a fake tutor.
 
 When reporting a bug, include steps to reproduce it with the starter lessons or a small example. Keep personal
 notes, imported documents, and credentials out of issues and pull requests.
+
+## License
+
+Recall is available under the [MIT License](LICENSE).
