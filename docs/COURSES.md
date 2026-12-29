@@ -138,7 +138,8 @@ subject and group in [Courses.vue](../web/src/library/Courses.vue). Keep existin
 Write a measurable objective and teach it with an example. Check the facts against the cited source, including
 what it cannot show. Give enough information to solve a new case with the reading closed. Solve each problem
 independently, including plausible wrong answers. Include a worked `check`, two or more tags, at least three
-cards and two explained quiz questions per lesson. The `correct` index starts at zero.
+cards and two explained quiz questions per lesson. Set `correct` on every quiz question. Use `0` for the
+first choice, `1` for the second and so on. Recall rejects missing, null and out-of-range indexes.
 Read the [activity contract](ACTIVITIES.md#authoring-contract) before selecting a model.
 
 `GET /api/courses` returns the complete, validated originals. `POST /api/translate` takes `id`, `language` and

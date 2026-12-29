@@ -64,7 +64,7 @@ type card struct {
 type quizItem struct {
 	Question    string   `json:"question"`
 	Choices     []string `json:"choices"`
-	Correct     int      `json:"correct"`
+	Correct     *int     `json:"correct"`
 	Explanation string   `json:"explanation"`
 }
 
@@ -133,9 +133,11 @@ func (w *workspace) validate(p *pathPlan) error {
 			}
 		}
 		for _, q := range l.Quiz {
-			if strings.TrimSpace(q.Question) == "" || len(q.Choices) < 2 || q.Correct < 0 ||
-				q.Correct >= len(q.Choices) || strings.TrimSpace(q.Explanation) == "" {
+			if strings.TrimSpace(q.Question) == "" || len(q.Choices) < 2 || strings.TrimSpace(q.Explanation) == "" {
 				return fmt.Errorf("incomplete quiz question in %s", l.Title)
+			}
+			if q.Correct == nil || *q.Correct < 0 || *q.Correct >= len(q.Choices) {
+				return fmt.Errorf("quiz question in %s needs a correct answer index starting at zero", l.Title)
 			}
 			choices := map[string]bool{}
 			for _, text := range q.Choices {

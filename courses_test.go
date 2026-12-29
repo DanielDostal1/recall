@@ -75,7 +75,8 @@ func TestTranslationIsAnIsolatedDraft(t *testing.T) {
 	}
 	for _, change = range []func(*pathPlan){
 		func(p *pathPlan) { p.Lessons = nil },
-		func(p *pathPlan) { p.Lessons[0].Quiz[0].Correct++ },
+		func(p *pathPlan) { p.Lessons[0].Quiz[0].Correct = nil },
+		func(p *pathPlan) { (*p.Lessons[0].Quiz[0].Correct)++ },
 		func(p *pathPlan) { p.Lessons[0].Cards = nil },
 		func(p *pathPlan) { p.Lessons[0].Reading += " [bad](https://example.org)" },
 		func(p *pathPlan) { p.Lessons[0].Check += " [bad](/api/state)" },
@@ -123,4 +124,23 @@ func TestTranslationPreservesLinkTargets(t *testing.T) {
 		keepsReferences(src, "Viz [článek](https://example.org/(1998)4).") {
 		t.Fatal("translation may change labels and punctuation, but must keep destinations intact")
 	}
+}
+
+func TestGeneratedQuizRequiresAnExplicitAnswerKey(t *testing.T) {
+	s := testServer(t, t.TempDir())
+	before := snapshot(t, s)
+	var key string
+	s.ask = func(context.Context, string, []byte, bool) (string, error) {
+		return `{"cards":[{"question":"Q","answer":"A"}],"quiz":[{"question":"Q",` +
+			key + `"choices":["A","B"],"explanation":"A is right."}]}`, nil
+	}
+	l := idInput{before.Paths[0].Lessons[0].ID}
+	for _, key = range []string{"", `"correct":null,`, `"correct":-1,`, `"correct":2,`} {
+		send(t, s, "exercises", l, 422)
+	}
+	if snapshot(t, s).Revision != before.Revision {
+		t.Fatal("an incomplete answer key changed the path")
+	}
+	key = `"correct":0,`
+	send(t, s, "exercises", l, 200)
 }

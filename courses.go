@@ -77,7 +77,7 @@ func validTranslation(src, l lesson) bool {
 	}
 	for i, q := range l.Quiz {
 		orig := src.Quiz[i]
-		if q.Correct != orig.Correct || len(q.Choices) != len(orig.Choices) ||
+		if q.Correct == nil || *q.Correct != *orig.Correct || len(q.Choices) != len(orig.Choices) ||
 			!keepsReferences(orig.Question, q.Question) || !keepsReferences(orig.Explanation, q.Explanation) {
 			return false
 		}

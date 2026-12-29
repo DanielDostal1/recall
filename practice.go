@@ -130,9 +130,9 @@ func (s *session) answer(in submission) (any, error) {
 			return nil, errors.New("invalid answer")
 		}
 		a.Question, a.Answer = q.Question, q.Choices[*in.Choice]
-		a.Feedback = q.Choices[q.Correct] + "\n\n" + q.Explanation
+		a.Feedback = q.Choices[*q.Correct] + "\n\n" + q.Explanation
 		rating := "again"
-		if *in.Choice == q.Correct {
+		if *in.Choice == *q.Correct {
 			rating = "good"
 		}
 		if err := s.schedule(&a, rating); err != nil {
