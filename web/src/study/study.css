@@ -45,6 +45,7 @@
 .hljs-number { color: #f3b580 }
 .hljs-comment { color: var(--muted) }
 .hint, .response { margin-top: 24px }
+.rating { text-transform: capitalize; min-width: 88px }
 .saved { color: var(--teal); font-size: 13px; gap: 6px }
 .saved .lucide { width: 15px }
 .answer { margin-top: 26px }
@@ -101,6 +102,8 @@
   .shortcut { display: none }
 }
 @media (max-width: 380px) {
+  .composer .spread { flex-wrap: wrap }
+  .composer .row { margin-left: auto; gap: 8px }
   .tabs { gap: 14px }
   .tabs .lucide { display: none }
 }

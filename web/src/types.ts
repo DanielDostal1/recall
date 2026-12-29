@@ -11,6 +11,7 @@ export interface Lesson {
   objective: string
   reading: string
   question: string
+  check?: string
   tags: string[]
   cards?: { question: string; answer: string }[]
   quiz?: { question: string; choices: string[]; correct: number; explanation: string }[]

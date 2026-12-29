@@ -145,6 +145,29 @@ func (s *session) answer(in submission) (any, error) {
 	return a.ID, s.saveRecord()
 }
 
+func (s *session) selfCheck(req struct {
+	ID     string `json:"id"`
+	Rating string `json:"rating"`
+}) (any, error) {
+	for i := range s.Record.Attempts {
+		a := &s.Record.Attempts[i]
+		if a.ID != req.ID || a.Mode != "teach" || a.Answer == "" || a.Feedback != "" {
+			continue
+		}
+		_, l := s.lookup(a.Lesson)
+		// Follow-ups and reviews can ask a different question from the one with a worked answer.
+		if l == nil || l.Question != a.Question || l.Check == "" {
+			return nil, errors.New("no model answer for this question")
+		}
+		if err := s.schedule(a, req.Rating); err != nil {
+			return nil, err
+		}
+		a.Feedback, a.Tutor = l.Check, ""
+		return a.ID, s.saveRecord()
+	}
+	return nil, errors.New("choose a saved explanation that still needs feedback")
+}
+
 func (s *session) feedback(req idInput) (any, error) {
 	for i := range s.Record.Attempts {
 		a := &s.Record.Attempts[i]

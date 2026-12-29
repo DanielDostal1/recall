@@ -21,6 +21,7 @@ type lesson struct {
 	Objective string     `json:"objective"`
 	Reading   string     `json:"reading"`
 	Question  string     `json:"question"`
+	Check     string     `json:"check,omitempty"`
 	Tags      []string   `json:"tags"`
 	Cards     []card     `json:"cards,omitempty"`
 	Quiz      []quizItem `json:"quiz,omitempty"`
@@ -76,7 +77,11 @@ func (w *workspace) validate(p *pathPlan) error {
 		if l.Tags == nil {
 			l.Tags = []string{}
 		}
+		l.Check = strings.TrimSpace(l.Check)
 		if strings.TrimSpace(l.Question) == "" {
+			if l.Check != "" {
+				return fmt.Errorf("supply the teach-back question for the model answer in %s", l.Title)
+			}
 			l.Question = "Explain **" + l.Title + "** in your own words. Use an example to show how it works."
 		}
 		for _, c := range l.Cards {
@@ -152,8 +157,10 @@ Use their sources and prior knowledge. Give 3-6 ordered lessons unless requested
 Retain IDs for existing lessons, including every practiced lesson. Use "" for new IDs.
 Return only JSON: {"title":"...","goal":"...","lessons":[{"id":"","title":"...","objective":"one measurable goal",
 "reading":"a concise self-contained mini lesson with a concrete example and source title and page/section when supplied, Markdown",
-"question":"a specific teach-back challenge without the solution, Markdown","tags":["key concept","related concept"]}]}.
-Keep the reading substantial enough to learn from. Never invent citations.`
+"question":"a specific teach-back challenge without the solution, Markdown",
+"check":"a short worked answer to that exact question, for self-assessment","tags":["key concept","related concept"]}]}.
+Teach through a worked example, then ask for reasoning in a fresh case. Give all the information needed to solve it.
+Keep the reading substantial enough to learn from. Never invent citations or unsupported claims.`
 	var draft pathPlan
 	if err := s.generate(task, req, p.Sources, &draft); err != nil {
 		return nil, err
@@ -173,6 +180,9 @@ Keep the reading substantial enough to learn from. Never invent citations.`
 			l.ID = ""
 		} else {
 			l.Cards, l.Quiz = p.Lessons[old].Cards, p.Lessons[old].Quiz
+			if l.Question == p.Lessons[old].Question && l.Check == "" {
+				l.Check = p.Lessons[old].Check
+			}
 		}
 	}
 	return draft, nil

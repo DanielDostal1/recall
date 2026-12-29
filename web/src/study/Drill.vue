@@ -100,7 +100,6 @@ function save(rating?: string) {
 <style scoped>
 .drill { margin-top: 24px }
 .drill .question { margin: 0 0 8px; font-size: 19px }
-.rating { text-transform: capitalize; min-width: 88px }
 .option { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 8px; text-align: left; gap: 14px }
 .option:hover:not(:disabled), .option[aria-pressed="true"] { border-color: var(--accent); background: var(--tint) }
 .option:disabled { opacity: 1 }

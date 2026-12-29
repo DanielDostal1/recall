@@ -8,6 +8,7 @@
       "id":"ds-stack", "title":"Stacks and queues", "objective":"Predict the order of removals.",
       "reading":"Choosing a data structure → **Stacks and queues**. Add three items and trace two removals.",
       "question":"You are building an editor. Would you keep its undo history in a stack or a queue? Explain what happens when someone undoes two changes.",
+      "check":"Use a stack. Push edits A, B and C as they happen. Undo pops C, then B, leaving A in effect. A queue would take A first, potentially undoing a step that B and C depend on.",
       "tags":["arrays","ordering"],
       "cards":[{"question":"Which item comes off a stack first?","answer":"The last one pushed."},{"question":"What does FIFO mean?","answer":"First in, first out."}],
       "quiz":[{"question":"Tasks A, B and C join a queue in order. Which leaves first?","choices":["C","B","A"],"correct":2,"explanation":"A queue removes the earliest arrival."}]
@@ -16,6 +17,7 @@
       "id":"ds-hash", "title":"Hash tables", "objective":"Explain how two keys can share a bucket.",
       "reading":"Choosing a data structure → **Hash tables**. Separate the hash used to find the bucket from the key used to identify an entry.",
       "question":"Why does a hash table still need to compare keys after it has found the right bucket?",
+      "check":"The bucket narrows the search but can contain several keys. Imagine selecting a bucket by the last digit of a number. Both 12 and 32 go to bucket 2. To return the value for 32, compare the stored keys with 32 and report a miss if none match.",
       "tags":["tables","lookup"],
       "cards":[{"question":"What is a hash collision?","answer":"Different keys mapping to the same hash value."}],
       "quiz":[{"question":"Every key lands in the same chained bucket. What is the worst-case lookup time?","choices":["Constant","Linear","Logarithmic"],"correct":1,"explanation":"A missing key may require checking every entry."}]

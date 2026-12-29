@@ -77,6 +77,9 @@ function save() {
           <div class="stack">
             <label>Reading or source section<textarea v-model="l.reading" rows="4" placeholder="Markdown supported" /></label>
             <label>Teach-back question<textarea v-model="l.question" rows="3" placeholder="Leave blank for a general teach-back" /></label>
+            <label>Model answer for self-check
+              <textarea v-model="l.check" rows="3" placeholder="Optional · Explain how to solve this question" />
+            </label>
             <label>Related topics<input :value="l.tags.join(', ')" placeholder="Comma-separated tags"
               @change="l.tags = ($event.target as HTMLInputElement).value.split(',').map(s => s.trim()).filter(Boolean)" /></label>
           </div>

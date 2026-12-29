@@ -8,6 +8,7 @@
       "id":"sql-joins", "title":"Joining tables", "objective":"Choose a join for missing matches.",
       "reading":"Read **Matching rows** in Relational queries. Sketch one customer with no orders and one with two.",
       "question":"What changes when you replace `LEFT JOIN` with `INNER JOIN`?\n\n```sql\nSELECT c.name, o.id\nFROM customers c\nLEFT JOIN orders o ON o.customer_id = c.id;\n```",
+      "check":"Customers without orders disappear. The left join supplies a row with a null order ID for each of them, while the inner join requires a matching pair. A customer with two orders still contributes two rows in either version.",
       "tags":["tables","relationships"],
       "cards":[{"question":"Which join keeps unmatched rows from the left?","answer":"A left outer join."},{"question":"What appears on the right when nothing matches?","answer":"Nulls for the right-hand columns."}],
       "quiz":[{"question":"One customer matches two orders. How many rows does their inner join produce?","choices":["One","Two","Three"],"correct":1,"explanation":"Every matching pair makes a row."}]
@@ -16,6 +17,7 @@
       "id":"sql-count", "title":"Grouped counts", "objective":"Count orders while including customers with none.",
       "reading":"Relational queries → **Counting matches**. Consider the null in the order ID column for an unmatched row.",
       "question":"After a left join from customers to orders, why might `COUNT(*)` say a customer has one order even when they have none?",
+      "check":"The left join preserves the customer with one row whose order columns are null. `COUNT(*)` counts that row. Group by customer ID and count a non-nullable order key with `COUNT(o.id)` instead: that ignores the placeholder and returns zero.",
       "tags":["tables","aggregation"],
       "cards":[{"question":"Does `COUNT(column)` include nulls?","answer":"No. It counts non-null values."}],
       "quiz":[{"question":"One row has a null order ID. What is COUNT(order_id) for that row?","choices":["0","1","NULL"],"correct":0,"explanation":"Nulls are skipped by COUNT(column)."}]

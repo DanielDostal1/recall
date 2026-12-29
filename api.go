@@ -47,6 +47,7 @@ func (s *server) routes() http.Handler {
 	post(s, m, "select-tutor", (*session).selectTutor)
 	post(s, m, "exercises", (*session).exercises)
 	post(s, m, "answer", (*session).answer)
+	post(s, m, "self-check", (*session).selfCheck)
 	post(s, m, "feedback", (*session).feedback)
 	post(s, m, "follow-up", (*session).followUp)
 	post(s, m, "hint", (*session).hint)

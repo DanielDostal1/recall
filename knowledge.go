@@ -44,7 +44,12 @@ func (s *session) background() string {
 		seen[a.Lesson] = true
 		out.WriteString("\nStudied: " + l.Title + " (" + strings.Join(l.Tags, ", ") + ")")
 		if len(seen) <= 8 {
-			out.WriteString("; " + a.Mode + " response: " + excerpt(a.Answer, 400) + "; feedback: " + excerpt(a.Feedback, 400))
+			out.WriteString("; " + a.Mode + " response: " + excerpt(a.Answer, 400))
+			if a.Mode == "teach" && a.Tutor == "" {
+				out.WriteString("; self-rating: " + a.Rating)
+			} else {
+				out.WriteString("; feedback: " + excerpt(a.Feedback, 400))
+			}
 		}
 	}
 	return excerpt(out.String(), 16000)

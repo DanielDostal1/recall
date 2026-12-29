@@ -30,9 +30,12 @@ Open the address printed in the terminal. Stop the server with Ctrl+C.
 This walkthrough uses the optional [AI tutor](../README.md#optional-ai-tutor).
 
 1. In **Study**, choose **View source**. Read the notes or ask the current tutor a question. Close the reading pane
-   and try the example from memory. Ctrl+Enter or Cmd+Enter submits your explanation.
+   and try the example from memory. **Self-check** saves your explanation, then shows the model answer so you
+   can rate your reasoning and schedule a review offline. **Ask tutor** requests individual feedback instead.
+   Ctrl+Enter or Cmd+Enter uses the primary action: self-check when available, tutor feedback otherwise.
 2. Try interrupting the tutor after **Saved** appears. Reopen the same vault and select **Retry feedback**. The
-   answer is already on disk. Once feedback arrives, **Ask a follow-up** saves a new question for the next visit.
+   answer is already on disk. With a model answer you can also finish the rating locally, or use **Ask tutor
+   instead**. Once feedback arrives, **Ask a follow-up** saves a new question for the next visit.
 3. Use **Flashcards** to recall before revealing, or **Quiz** to apply the idea. **Generate exercises** appends
    cards and questions. **Review queue** separates due items from upcoming ones. **History** shows each attempt.
 4. Add a document in **Sources**, or use **Find** to search the web and choose a result to import. Press **+** beside
