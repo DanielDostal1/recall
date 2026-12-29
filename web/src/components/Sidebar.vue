@@ -2,7 +2,7 @@
 import { ref, watch } from 'vue'
 import { BookOpen, Check, ChevronDown, ChevronRight, CodeXml, Database, Files, FolderOpen, Layers3,
   GraduationCap, Network, PanelLeft, Pencil, Plus, RotateCcw, Route, Search, Settings2, Users, X } from '@lucide/vue'
-import { attempts, due, editPath, lesson, lessonURL, page, path, searchOpen, sidebarOpen, vault, visited } from '../store'
+import { attempts, due, editPath, lesson, lessonURL, page, path, pathURL, searchOpen, sidebarOpen, vault, visited } from '../store'
 import Dialog from './Dialog.vue'
 
 defineEmits<{ collapse: [] }>()
@@ -43,7 +43,7 @@ const shortcut = /Mac/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
     <nav class="paths" aria-label="Learning paths">
       <div v-for="p in vault.paths" :key="p.id">
         <div class="path-row row">
-          <a class="row path-title" :title="p.title" :href="lessonURL(attempts.findLast(a => a.path === p.id)?.lesson || p.lessons[0].id)"
+          <a class="row path-title" :title="p.title" :href="pathURL(p)"
             @click="expanded = p.id; sidebarOpen = false">
             <CodeXml v-if="p.id === 'go'" class="cyan" /><Database v-else-if="p.id === 'sql'" class="amber" />
             <Layers3 v-else class="lavender" /><span class="truncate">{{ p.title }}</span>

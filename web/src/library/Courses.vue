@@ -2,7 +2,7 @@
 import { computed, onMounted, ref, shallowRef, watch } from 'vue'
 import { ArrowLeft, ArrowRight, Atom, Brain, Check, ChevronRight, CodeXml, Database, Earth, HeartPulse,
   Landmark, Languages, Library, Mountain, Network, Orbit, Plus, Search, Server, Telescope, Waypoints } from '@lucide/vue'
-import { busy, get, lessonURL, post, route, run, vault, visited } from '../store'
+import { busy, get, lessonURL, post, route, run, searchable, vault, visited } from '../store'
 import type { Path } from '../types'
 import activities from '../activities/registry.json'
 import { activityTitle } from '../activities/language'
@@ -37,13 +37,14 @@ const matches = computed(() => {
   const suffix = language.value === c.language ? '' : '-' + language.value
   return c.lessons.map(l => byLesson.value.get(l.id + suffix))
 })
-const installed = computed(() => matches.value.every(p => p === matches.value[0]) ? matches.value[0] : undefined)
+function completeEdition(owners: (Path | undefined)[]) {
+  return owners.every(p => p === owners[0]) ? owners[0] : undefined
+}
+const installed = computed(() => completeEdition(matches.value))
 const conflict = computed(() => matches.value.find(Boolean))
 const edition = computed(() => installed.value ?? (translated.value ? draft.value! : course.value!))
 const next = computed(() => installed.value?.lessons.find(l => !visited.value.has(l.id)) ?? installed.value?.lessons[0])
-function searchable(text: string) {
-  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
-}
+const term = computed(() => searchable(query.value.trim()))
 const sections = computed(() => groups.map(group => ({
   ...group,
   items: courses.value.filter(c => {
@@ -51,10 +52,10 @@ const sections = computed(() => groups.map(group => ({
     const [subject] = subjects[c.id as keyof typeof subjects]
     return searchable([subject, c.title, c.goal, ...c.lessons.flatMap(l =>
       [l.title, ...l.tags, l.activity && activities[l.activity].title, l.activity && activityTitle(l.activity, c.language)])]
-      .join(' ')).includes(searchable(query.value.trim()))
+      .join(' ')).includes(term.value)
   }).map(c => {
     const [subject, icon] = subjects[c.id as keyof typeof subjects]
-    return { ...c, subject, icon }
+    return { ...c, subject, icon, installed: completeEdition(c.lessons.map(l => byLesson.value.get(l.id))) }
   }),
 })).filter(g => g.items.length))
 
@@ -165,7 +166,7 @@ function add() {
       <div class="shelf">
         <a v-for="c in section.items" :key="c.id" :href="'#/courses/' + c.id" class="course box">
           <div class="row"><component :is="c.icon" /><span class="eyebrow">{{ c.subject }}</span>
-            <Check v-if="c.lessons.every(l => byLesson.has(l.id))" class="end" aria-label="In vault" />
+            <Check v-if="c.installed" class="end" aria-label="In vault" />
           </div>
           <h3 :lang="c.language">{{ c.title }}</h3>
           <p :lang="c.language">{{ c.goal }}</p>

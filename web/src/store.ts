@@ -78,6 +78,14 @@ export const searchOpen = ref(false)
 export const sidebarOpen = ref(false)
 export const visited = computed(() => new Set(attempts.value.filter(a => a.feedback).map(a => a.lesson)))
 
+export function searchable(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+}
+
+export function pathURL(p: Path) {
+  return lessonURL(attempts.value.findLast(a => a.path === p.id)?.lesson || p.lessons[0].id)
+}
+
 export function lessonURL(id: string, tab?: keyof typeof labels) {
   if (!tab) {
     const target = allLessons.value.find(l => l.id === id)

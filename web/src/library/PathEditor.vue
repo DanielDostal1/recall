@@ -46,7 +46,7 @@ function save() {
   <Dialog :title="draft.id ? 'Edit learning path' : 'New learning path'" wide @close="$emit('close')">
     <form class="stack" @submit.prevent="save">
       <label>Path name<input v-model="form.title" autofocus placeholder="e.g. Databases from scratch" required /></label>
-      <LanguagePicker ref="language" v-model="form.language" :disabled="!!busy" />
+      <LanguagePicker :key="previous ? 'draft' : 'original'" ref="language" v-model="form.language" :disabled="!!busy" />
       <small>Applies to new drafts, exercises and tutor replies. Existing material and history stay as written.</small>
       <label>Learning goal<textarea v-model="form.goal" rows="2" placeholder="What do you want to understand?" required /></label>
       <fieldset>
