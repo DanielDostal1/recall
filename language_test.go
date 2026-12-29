@@ -42,3 +42,13 @@ func TestCourseLanguageFollowsThePath(t *testing.T) {
 		t.Fatal("language should belong to only one path")
 	}
 }
+
+func TestDefaultQuestionWithRegion(t *testing.T) {
+	for code, want := range map[string]string{"cs-CZ": "Vysvětli", "sk-SK": "Vysvetli", "": "Explain"} {
+		p := pathPlan{ID: "test", Language: code, Title: "Test", Goal: "Test",
+			Lessons: []lesson{{ID: "intro", Title: "Test", Objective: "Test"}}}
+		if err := (&workspace{}).validate(&p); err != nil || !strings.HasPrefix(p.Lessons[0].Question, want) {
+			t.Errorf("%s: wrong fallback question %q, %v", code, p.Lessons[0].Question, err)
+		}
+	}
+}

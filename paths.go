@@ -117,7 +117,8 @@ func (w *workspace) validate(p *pathPlan) error {
 			if l.Check != "" {
 				return fmt.Errorf("supply the teach-back question for the model answer in %s", l.Title)
 			}
-			switch p.Language {
+			primary, _, _ := strings.Cut(p.Language, "-")
+			switch primary {
 			case "cs":
 				l.Question = "Vysvětli vlastními slovy téma **" + l.Title + "**. Uveď konkrétní příklad."
 			case "sk":

@@ -78,6 +78,11 @@ func TestTranslationIsAnIsolatedDraft(t *testing.T) {
 		func(p *pathPlan) { p.Lessons[0].Quiz[0].Correct++ },
 		func(p *pathPlan) { p.Lessons[0].Cards = nil },
 		func(p *pathPlan) { p.Lessons[0].Reading += " [bad](https://example.org)" },
+		func(p *pathPlan) { p.Lessons[0].Check += " [bad](/api/state)" },
+		func(p *pathPlan) { p.Lessons[0].Cards[0].Answer += " `new code`" },
+		func(p *pathPlan) { p.Lessons[0].Quiz[0].Choices[0] += " http://example.org" },
+		func(p *pathPlan) { p.Lessons[0].Quiz[0].Explanation += "\n```go\nnewCode()\n```" },
+		func(p *pathPlan) { p.Lessons[0].Tags = nil },
 		func(p *pathPlan) { p.Lessons[0].Activity = "europe" },
 	} {
 		send(t, s, "translate", req, 422)
@@ -110,4 +115,12 @@ func TestTranslationIsAnIsolatedDraft(t *testing.T) {
 	original.ID = ""
 	send(t, s, "path", original, 200)
 	send(t, s, "path", translated, 200)
+}
+
+func TestTranslationPreservesLinkTargets(t *testing.T) {
+	const src = "See [article](https://example.org/(1998)3)."
+	if !keepsReferences(src, "Viz [článek](https://example.org/(1998)3)!") ||
+		keepsReferences(src, "Viz [článek](https://example.org/(1998)4).") {
+		t.Fatal("translation may change labels and punctuation, but must keep destinations intact")
+	}
 }
