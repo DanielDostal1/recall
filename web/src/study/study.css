@@ -113,5 +113,6 @@
   .composer .spread { flex-wrap: wrap }
   .composer .row { margin-left: auto; gap: 8px }
   .tabs { gap: 14px }
+  .study-tabs { gap: 0 8px }
   .tabs .lucide { display: none }
 }

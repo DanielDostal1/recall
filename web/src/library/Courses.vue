@@ -29,24 +29,29 @@ const language = ref('')
 const course = computed(() => courses.value.find(c => c.id === route.value[1]))
 const draft = ref<Path>()
 const translated = computed(() => draft.value && draft.value.lessons.length === course.value?.lessons.length)
-const edition = computed(() => translated.value ? draft.value! : course.value!)
 const names = new Intl.DisplayNames('en', { type: 'language' })
 const byLesson = computed(() => new Map(vault.value.paths.flatMap(p => p.lessons.map(l => [l.id, p] as const))))
-const installed = computed(() => {
+const matches = computed(() => {
   const c = course.value
-  if (!c) return
+  if (!c || !language.value) return []
   const suffix = language.value === c.language ? '' : '-' + language.value
-  return c.lessons.map(l => byLesson.value.get(l.id + suffix)).find(p => p !== undefined)
+  return c.lessons.map(l => byLesson.value.get(l.id + suffix))
 })
+const installed = computed(() => matches.value.every(p => p === matches.value[0]) ? matches.value[0] : undefined)
+const conflict = computed(() => matches.value.find(Boolean))
+const edition = computed(() => installed.value ?? (translated.value ? draft.value! : course.value!))
 const next = computed(() => installed.value?.lessons.find(l => !visited.value.has(l.id)) ?? installed.value?.lessons[0])
+function searchable(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+}
 const sections = computed(() => groups.map(group => ({
   ...group,
   items: courses.value.filter(c => {
     if (!group.ids.includes(c.id)) return false
     const [subject] = subjects[c.id as keyof typeof subjects]
-    return [subject, c.title, c.goal, ...c.lessons.flatMap(l =>
+    return searchable([subject, c.title, c.goal, ...c.lessons.flatMap(l =>
       [l.title, ...l.tags, l.activity && activities[l.activity].title, l.activity && activityTitle(l.activity, c.language)])]
-      .join(' ').toLowerCase().includes(query.value.toLowerCase().trim())
+      .join(' ')).includes(searchable(query.value.trim()))
   }).map(c => {
     const [subject, icon] = subjects[c.id as keyof typeof subjects]
     return { ...c, subject, icon }
@@ -65,6 +70,7 @@ watch(language, () => { draft.value = undefined })
 function translate() {
   const original = course.value!
   const languageCode = language.value
+  if (!languageCode || languageCode === original.language || translated.value || conflict.value) return
   run('Translating course…', async () => {
     let offset = draft.value?.lessons.length ?? 0
     while (offset < original.lessons.length && course.value === original) {
@@ -100,6 +106,10 @@ function add() {
         <a class="btn primary" :href="lessonURL(next.id, 'read')">Open course <ArrowRight /></a>
         <p>In your vault · {{ installed.lessons.filter(l => visited.has(l.id)).length }} of {{ installed.lessons.length }} lessons practiced</p>
       </div>
+      <div v-else-if="conflict">
+        <p>Some lesson IDs are already in use. Your existing work is safe.</p>
+        <a class="link" :href="lessonURL(conflict.lessons[0].id)">Open {{ conflict.title }}</a>
+      </div>
       <div v-else-if="language === course.language || translated">
         <button type="button" class="btn primary" :disabled="!!busy" @click="add"><Plus />Add course</button>
         <p>{{ translated ? 'Review the translated lessons and answers below before adding.' : 'Adds an editable copy to this vault. No AI needed.' }}</p>
@@ -109,14 +119,17 @@ function add() {
           {{ draft ? 'Resume translation' : 'Translate draft' }}
         </button>
         <p>Uses Codex in batches. Only course text is sent. Review before adding.
-          Activities keep their built-in languages.</p>
+          Activities support English, Czech and Slovak, with English for other languages.</p>
       </div>
     </form>
-    <h2 class="eyebrow">{{ translated ? 'Translated draft' : 'Course outline' }} · {{ edition.lessons.length }} lessons</h2>
+    <h2 class="eyebrow">{{ translated && !installed ? 'Translated draft' : 'Course outline' }} · {{ edition.lessons.length }} lessons</h2>
     <section v-if="installed" class="outline">
       <a v-for="(l, i) in installed.lessons" :key="l.id" class="row list-row" :href="lessonURL(l.id, 'read')">
         <Check v-if="visited.has(l.id)" /><span v-else class="number">{{ i + 1 }}</span>
-        <div class="grow"><strong>{{ l.title }}</strong><p>{{ l.objective }}</p></div><ChevronRight />
+        <div class="grow" :lang="installed.language" dir="auto">
+          <strong>{{ l.title }}</strong><p>{{ l.objective }}</p>
+          <small v-if="l.activity"><span lang="en">Activity · </span>{{ activityTitle(l.activity, installed.language) }}</small>
+        </div><ChevronRight />
       </a>
     </section>
     <section v-else :key="edition.language" class="outline">
@@ -152,7 +165,7 @@ function add() {
       <div class="shelf">
         <a v-for="c in section.items" :key="c.id" :href="'#/courses/' + c.id" class="course box">
           <div class="row"><component :is="c.icon" /><span class="eyebrow">{{ c.subject }}</span>
-            <Check v-if="c.lessons.some(l => byLesson.has(l.id))" class="end" aria-label="In vault" />
+            <Check v-if="c.lessons.every(l => byLesson.has(l.id))" class="end" aria-label="In vault" />
           </div>
           <h3 :lang="c.language">{{ c.title }}</h3>
           <p :lang="c.language">{{ c.goal }}</p>
@@ -170,7 +183,7 @@ function add() {
 <style scoped>
 .filter { position: relative; flex: none; width: min(100%, 210px) }
 .filter .lucide { position: absolute; top: 19px; left: 12px; color: var(--muted) }
-.filter input { padding-left: 38px }
+.filter input[type=search] { padding-left: 38px }
 .group { margin-top: 32px }
 .group h2 { font-size: 16px; margin-bottom: 12px }
 .shelf { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px }
@@ -189,7 +202,8 @@ function add() {
 .outline { margin-top: 12px }
 .number { display: inline-block; font: 13px var(--mono); color: var(--accent); min-width: 24px }
 summary { font-size: 16px }
-summary small { padding-left: 42px; color: var(--teal) }
+summary small { padding-left: 42px }
+.outline small { color: var(--teal); white-space: normal }
 @media (max-width: 650px) {
   .filter { width: 100% }
   .enroll { grid-template-columns: 1fr; gap: 16px }

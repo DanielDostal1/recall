@@ -1,5 +1,5 @@
 import { computed, ref, shallowRef } from 'vue'
-import type { Attempt, Mode, Path, Vault } from './types'
+import type { Attempt, Path, Vault } from './types'
 
 export const vault = shallowRef<Vault>({
   name: '', revision: '', paths: [], sources: [], tutors: [],
@@ -84,10 +84,6 @@ export function lessonURL(id: string, tab?: keyof typeof labels) {
     tab = target?.reading && target.check && !attempts.value.some(a => a.lesson === id) ? 'read' : 'teach'
   }
   return `#/study/${id}/${tab}`
-}
-
-export function study(id: string, mode: Mode = 'teach') {
-  location.hash = lessonURL(id, mode)
 }
 
 export function editPath(p?: Path) {

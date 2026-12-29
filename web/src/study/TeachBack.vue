@@ -5,7 +5,7 @@ const drafts = new Map<string, string>()
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { ArrowRight, ArrowUp, CheckCircle2, Lightbulb, Maximize2, Minimize2, RefreshCw, RotateCcw } from '@lucide/vue'
-import { attempts, busy, date, lesson, post, reviewing, run, vault } from '../store'
+import { attempts, busy, date, lesson, path, post, reviewing, run, vault } from '../store'
 import Markdown from '../components/Markdown.vue'
 
 const id = lesson.value.id
@@ -57,8 +57,8 @@ function followUp() {
   <button v-if="!current?.answer" class="text-btn practice-action" :disabled="!!busy" @click="getHint">
     <Lightbulb />{{ showHint ? 'Hide hint' : 'Get a hint' }}
   </button>
-  <Markdown class="question" :text="question" />
-  <Markdown v-if="showHint" class="box hint" :text="hint" />
+  <Markdown class="question" :text="question" :lang="path.language" dir="auto" />
+  <Markdown v-if="showHint" class="box hint" :text="hint" :lang="path.language" dir="auto" />
   <template v-if="!current?.answer">
     <div class="answer" :class="{ expanded }" @keydown.esc="expanded = false">
       <div class="spread">
@@ -69,7 +69,7 @@ function followUp() {
         </button>
       </div>
       <form class="composer" @submit.prevent="submit()">
-        <textarea id="explanation" ref="editor" v-model="draft" placeholder="Explain it in your own words…"
+        <textarea id="explanation" ref="editor" v-model="draft" :lang="path.language" dir="auto" placeholder="Explain it in your own words…"
           :readonly="!!busy" @keydown.ctrl.enter.prevent="submit()" @keydown.meta.enter.prevent="submit()"></textarea>
         <div class="spread">
           <small>{{ words }} {{ words === 1 ? 'word' : 'words' }}</small>
@@ -88,11 +88,11 @@ function followUp() {
   </template>
   <section v-else class="stack response">
     <div class="spread"><h3>Your explanation</h3><span class="row saved"><CheckCircle2 />Saved</span></div>
-    <div class="box verbatim">{{ current.answer }}</div>
+    <div class="box verbatim" dir="auto">{{ current.answer }}</div>
     <template v-if="current.feedback">
       <h3 v-if="current.tutor">Feedback from {{ vault.tutors.find(t => t.id === current?.tutor)?.title }}</h3>
       <h3 v-else>Model answer · Self-rated {{ current.rating }}</h3>
-      <Markdown :text="current.feedback" />
+      <Markdown :text="current.feedback" :lang="path.language" dir="auto" />
       <small v-if="current.due">Next review · {{ date(current.due) }}</small>
       <div class="row wrap">
         <button class="btn primary" :disabled="!!busy" @click="followUp">Ask a follow-up <ArrowRight /></button>
@@ -103,7 +103,7 @@ function followUp() {
     <template v-else>
       <template v-if="check">
         <h3>Model answer</h3>
-        <Markdown :text="check" />
+        <Markdown :text="check" :lang="path.language" dir="auto" />
         <h3>How close was your reasoning?</h3>
         <p>Compare the key steps. Choose Again if you missed the main idea, Hard for partial recall,
           Good for a sound explanation or Easy if you could apply it effortlessly.</p>

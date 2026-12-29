@@ -7,6 +7,9 @@ const names = new Intl.DisplayNames('en', { type: 'language' })
 const choices = ['cs', 'sk', 'en', 'de', 'es', 'fr', 'it', 'pl', 'pt', 'uk', 'hu', 'nl', 'sv', 'fi',
   'el', 'ro', 'ru', 'tr', 'ar', 'he', 'hi', 'id', 'ja', 'ko', 'zh']
 const other = ref(!!props.modelValue && !choices.includes(props.modelValue))
+const custom = ref<HTMLInputElement>()
+defineExpose({ reportValidity: () => custom.value?.reportValidity() ?? true })
+
 function choose(event: Event) {
   const code = (event.target as HTMLSelectElement).value
   other.value = code === 'other'
@@ -26,7 +29,7 @@ function choose(event: Event) {
       </select>
     </label>
     <label v-if="other" class="custom">Language code
-      <input :value="modelValue" required pattern="[a-z]{2,3}(-[A-Z]{2})?" maxlength="6" placeholder="e.g. pt-BR"
+      <input ref="custom" :value="modelValue" required pattern="[a-z]{2,3}(-[A-Z]{2})?" maxlength="6" placeholder="e.g. pt-BR"
         :disabled="disabled" title="Two or three lowercase letters, optionally followed by a region such as -BR"
         @input="emit('update:modelValue', ($event.target as HTMLInputElement).value)" />
     </label>

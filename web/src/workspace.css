@@ -53,7 +53,7 @@ main { max-width: 940px; margin: 0 auto; padding: clamp(32px, 5.3vh, 68px) 48px 
 .sidebar-bottom button { color: var(--muted); font-size: 13px }
 .sidebar-bottom .lucide:last-child { margin-left: auto; width: 16px }
 .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); margin-left: -4px }
-.paths { padding-bottom: 28px }
+.paths { grid-template-columns: minmax(0, 1fr); padding-bottom: 28px }
 .topbar { height: var(--bar); border-bottom: 1px solid var(--border); padding: 0 32px; color: var(--muted); font-size: 13px }
 .crumbs { gap: 12px; min-width: 0 }
 .crumbs .text-btn { gap: 10px; color: #d7d7e0; min-width: 0; flex: 0 1 auto }
