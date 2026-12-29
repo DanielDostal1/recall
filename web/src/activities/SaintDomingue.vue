@@ -11,11 +11,11 @@ const texts = {
   en: {
     map: '1786 · The plain of Cap-Français',
     alt: 'Named parcels of land extend inland from a coastal town at the bottom of the map.',
-    read: 'North is at the bottom. Find the port’s street grid at lower right. Follow the coast inland to the named plots. Whose work is missing from this record of property?',
+    read: 'North is at the bottom. Find the port’s street grid at lower right. Look inland from the coast to the named plots. Whose work is missing from this record of property?',
     original: 'Full map', zoom: 'Enlarge this detail', order: 'Starting from the map, pick the earliest remaining event.',
     events: [
       ['Enslaved people rise on the northern plain', 'The estates behind the port became a centre of revolt five years after this survey appeared. The map alone cannot tell us why people rebelled.'],
-      ['France extends political rights to free people of color', 'The change concerned people already free. Slavery continued.'],
+      ['France grants free men of color the same voting rights as white men', 'The April law dropped an earlier requirement that both parents be free. Slavery continued.'],
       ['Sonthonax proclaims emancipation in the north', 'Rival powers sought recruits. On 29 August, the commissioner declared enslaved people free but required plantation workers to stay on the estates.'],
       ['The Convention in Paris decrees abolition in all French colonies', 'The vote on 4 February came after local emancipation. It cannot have started the earlier uprising.'],
       ['Haiti declares independence', 'Ending colonial rule was a separate struggle. It took another decade after the vote in Paris.'],
@@ -30,7 +30,7 @@ const texts = {
     original: 'Celá mapa', zoom: 'Zvětšit výřez', order: 'Začni rokem vydání mapy. Ze zbývajících událostí vždy vyber tu nejstarší.',
     events: [
       ['Zotročení lidé na severní rovině povstali', 'Pět let po vydání mapy se plantáže v zázemí přístavu staly ohniskem povstání. Důvody vzpoury ze samotné mapy nevyčteš.'],
-      ['Francie rozšířila politická práva na svobodné obyvatele jiné než bílé barvy pleti', 'Změna se týkala lidí, kteří už byli svobodní. Otroctví trvalo dál.'],
+      ['Francie přiznala svobodným mužům stejné volební právo bez ohledu na barvu pleti', 'Dubnový zákon už nevyžadoval, aby oba rodiče byli svobodní. Otroctví trvalo dál.'],
       ['Sonthonax vyhlásil na severu osvobození z otroctví', 'Soupeřící mocnosti hledaly vojáky. Komisař 29. srpna vyhlásil svobodu zotročených lidí, přitom ale nařídil pracovníkům plantáží, aby na nich zůstali.'],
       ['Konvent v Paříži zrušil otroctví ve všech francouzských koloniích', 'Hlasování 4. února přišlo až po místním osvobození. Nemohlo tedy vyvolat dřívější povstání.'],
       ['Haiti vyhlásilo nezávislost', 'Ukončení koloniální nadvlády si vyžádalo další boj. Od hlasování v Paříži uplynulo ještě deset let.'],
@@ -45,7 +45,7 @@ const texts = {
     original: 'Celá mapa', zoom: 'Zväčšiť výrez', order: 'Začni rokom vydania mapy. Zo zvyšných udalostí vždy vyber tú najstaršiu.',
     events: [
       ['Zotročení ľudia na severnej rovine povstali', 'Päť rokov po vydaní mapy sa plantáže v zázemí prístavu stali ohniskom povstania. Dôvody vzbury zo samotnej mapy nevyčítaš.'],
-      ['Francúzsko rozšírilo politické práva na slobodných obyvateľov inej ako bielej farby pleti', 'Zmena sa týkala ľudí, ktorí už boli slobodní. Otroctvo trvalo ďalej.'],
+      ['Francúzsko priznalo slobodným mužom rovnaké volebné právo bez ohľadu na farbu pleti', 'Aprílový zákon už nevyžadoval, aby boli obaja rodičia slobodní. Otroctvo trvalo ďalej.'],
       ['Sonthonax vyhlásil na severe oslobodenie z otroctva', 'Súperiace mocnosti hľadali vojakov. Komisár 29. augusta vyhlásil slobodu zotročených ľudí, no pracovníkom plantáží prikázal, aby na nich zostali.'],
       ['Konvent v Paríži zrušil otroctvo vo všetkých francúzskych kolóniách', 'Hlasovanie 4. februára prišlo až po miestnom oslobodení. Nemohlo teda vyvolať skoršie povstanie.'],
       ['Haiti vyhlásilo nezávislosť', 'Ukončenie koloniálnej nadvlády si vyžiadalo ďalší boj. Od hlasovania v Paríži uplynulo ešte desať rokov.'],
