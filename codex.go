@@ -116,7 +116,11 @@ func (s *session) generate(task string, input any, sources []string, target any)
 	if err != nil {
 		return err
 	}
-	reply = strings.TrimSuffix(strings.TrimPrefix(reply, "```json"), "```")
+	return decodeReply(reply, target)
+}
+
+func decodeReply(reply string, target any) error {
+	reply = strings.TrimSuffix(strings.TrimPrefix(strings.TrimSpace(reply), "```json"), "```")
 	if err := json.Unmarshal([]byte(reply), target); err != nil {
 		return errors.New("the tutor returned an unreadable response. Try again")
 	}
