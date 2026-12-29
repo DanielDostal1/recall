@@ -1,0 +1,50 @@
+{
+  "projectile": {
+    "title": "Projectile motion",
+    "use": "Predict how launch angle and speed affect range, height and flight time. Level landing, constant g = 9.81 m/s², no drag."
+  },
+  "moon-phases": {
+    "title": "Phases of the Moon",
+    "use": "Connect the Sun–Earth–Moon angle to the lit fraction and shape of the lunar disk. Idealized geometry, no eclipses."
+  },
+  "circulation": {
+    "title": "Follow a blood cell",
+    "use": "Trace blood through the chambers, lungs and body in normal postnatal circulation. Compare direction with oxygen content."
+  },
+  "oxygen-body": {
+    "title": "Oxygen on a climb",
+    "use": "Locate organs involved in exercise and use the Fick principle to compare oxygen delivered and consumed in three steady cycling examples."
+  },
+  "base-rates": {
+    "title": "How reliable is a flag?",
+    "use": "Reason from base rate, true-positive rate and false-positive rate to the share of flags that are true, using counts."
+  },
+  "europe": {
+    "title": "Find the countries of Europe",
+    "use": "Practice locating the 44 UN member or observer states in M49 Europe on a modern outline map."
+  },
+  "world-atlas": {
+    "title": "World atlas",
+    "use": "Locate and compare present-day countries by region and spatial clues. Covers 193 UN members and two observer states. Does not depict historical borders."
+  },
+  "manila-1734": {
+    "title": "A map of the Philippines, 1734",
+    "use": "Inspect four details on the Murillo Velarde and Bagay chart. Practice separating what a colonial map shows from claims it cannot settle."
+  },
+  "saint-domingue": {
+    "title": "From revolt to independence",
+    "use": "Read a 1786 map of the plain behind Cap-Français and put the Haitian Revolution, local emancipation, French abolition and independence in sequence."
+  },
+  "half-life": {
+    "title": "An isotope clock",
+    "use": "Relate elapsed half-lives to the expected numbers of parent and radiogenic daughter nuclei. Ideal closed system, no initial daughter."
+  },
+  "earth-interior": {
+    "title": "Inside Earth",
+    "use": "Explore depth, material and seismic evidence for the crust, mantle, outer core and inner core. Illustrative radial section."
+  },
+  "telescope": {
+    "title": "Telescope resolution",
+    "use": "Compare light collection with the angular resolution of a circular aperture as diameter, wavelength and atmospheric seeing change."
+  }
+}

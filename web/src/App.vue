@@ -13,10 +13,11 @@ import Sources from './library/Sources.vue'
 import Reading from './library/Reading.vue'
 import Tutors from './library/Tutors.vue'
 import PathEditor from './library/PathEditor.vue'
+import Courses from './library/Courses.vue'
 import Knowledge from './knowledge/Knowledge.vue'
 
 const collapsed = ref(false)
-const pages = { review: 'Review queue', sources: 'Sources', tutors: 'Tutors', map: 'Knowledge map' }
+const pages = { courses: 'Course library', review: 'Review queue', sources: 'Sources', tutors: 'Tutors', map: 'Knowledge map' }
 const section = computed(() => pages[page.value as keyof typeof pages])
 const index = computed(() => path.value?.lessons.findIndex(l => l.id === lesson.value?.id))
 const previous = computed(() => path.value?.lessons[index.value - 1])
@@ -71,6 +72,7 @@ onMounted(() => {
         <div v-if="!vault.revision">
           <button v-if="error && !busy" class="btn" @click="run('Opening vault…', refresh)">Retry</button>
         </div>
+        <Courses v-else-if="page === 'courses'" />
         <Review v-else-if="page === 'review'" />
         <Sources v-else-if="page === 'sources'" />
         <Tutors v-else-if="page === 'tutors'" />
@@ -78,8 +80,9 @@ onMounted(() => {
         <Study v-else-if="lesson" :key="lesson.id" />
         <section v-else class="empty">
           <Route /><h1>What do you want to learn?</h1>
-          <p>Start with a goal or add material to your sources.</p>
-          <button class="btn primary" @click="editPath()"><Plus /> New learning path</button>
+          <p>Choose a course or create a path from your own material.</p>
+          <a class="btn primary" href="#/courses">Browse courses</a>
+          <button class="btn" @click="editPath()"><Plus /> New learning path</button>
           <a class="btn" href="#/sources">Add sources</a>
         </section>
       </main>

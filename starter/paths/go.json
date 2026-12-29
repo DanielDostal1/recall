@@ -10,6 +10,7 @@
       "objective": "Explain how slices share memory with their underlying array.",
       "reading": "See **Go notes: values and references → Slices and backing arrays**. Draw one row of boxes for the array and mark the range of each slice above it. Where does index zero of each slice land?",
       "question": "What will this code print, and why? Explain the relationship between `nums` and `view` as if you were teaching someone new to Go.\n\n```go\nnums := []int{10, 20, 30, 40}\nview := nums[1:3]\nview[0] = 99\n\nfmt.Println(nums)\n```",
+      "check": "It prints `[10 99 30 40]`. The slice `view` starts at index 1 of `nums` and stops before index 3. Its first slot is the very same slot as `nums[1]`. Writing through either slice changes what the other reads there.",
       "tags": ["arrays", "shared memory", "Go"],
       "cards": [
         {"question":"What does a Go slice describe?", "answer":"A window into a backing array: a reference to the start, a length, and a capacity."},
@@ -29,6 +30,7 @@
       "objective": "Predict when append will allocate a new array.",
       "reading": "Read **Length and capacity** in the Go notes. Compare the number of elements after the append with the original capacity.",
       "question": "Why can appending to a short slice change an element in a longer one? Trace the two slices in this example.\n\n```go\na := []int{1, 2, 3}\nb := append(a[:1], 9)\nfmt.Println(a, b)\n```",
+      "check": "`a[:1]` has length 1 and capacity 3, so there is room to append in the same array. The new value lands in slot 1, replacing 2. The result is `[1 9 3] [1 9]`: the two slices still start at the same element, but their lengths differ.",
       "tags": ["Go", "arrays"],
       "cards": [{"question":"What does `cap(s)` measure?", "answer":"How many elements the slice can reach from its current beginning without a new allocation."},{"question":"Why keep the result of `append`?", "answer":"Its length changes and it may point to a different array."}],
       "quiz": [{"question":"You append one element when length and capacity are both 3. What must happen?", "choices":["The original array grows","A new array is allocated","The operation panics"],"correct":1,"explanation":"Arrays have fixed size; the four elements cannot fit in three slots."}]
@@ -39,6 +41,7 @@
       "objective": "Distinguish changing a pointer from changing the value it points to.",
       "reading": "Go notes → **Pointers**. Track the address stored in the pointer separately from the contents at that address.",
       "question": "What does `main` print? Explain what the function receives by value.\n\n```go\nfunc update(p *int) { *p = 8 }\nfunc main() {\n    n := 2\n    update(&n)\n    fmt.Println(n)\n}\n```",
+      "check": "It prints `8`. The call copies the address of `n` into `p`. Writing to `*p` follows the copied address back to `n`. Assigning a different address to `p` would only change which integer the local pointer refers to.",
       "tags": ["Go", "shared memory"],
       "cards": [{"question":"What does `&x` produce?", "answer":"The address of x."},{"question":"How do you read the value at pointer p?", "answer":"Dereference it with `*p`."}],
       "quiz": [{"question":"Inside `func f(p *int)`, which statement modifies the caller's integer?", "choices":["p = nil","*p = 3"],"correct":1,"explanation":"Assignment through the pointer writes to the original location."}]
@@ -49,6 +52,7 @@
       "objective": "Describe how an interface lets you substitute implementations.",
       "reading": "Go notes → **Interfaces**. Think of two things that can supply bytes: a file and an in-memory buffer.",
       "question": "Why might a parser accept `io.Reader` rather than `*os.File`? Explain how that would change a test.",
+      "check": "If the parser only reads bytes in order, the `Read` method is enough. A file satisfies `io.Reader`, and so does a reader over a string. A test can pass `strings.NewReader(\"sample\")` and check the result without creating a temporary file. Seeking would require an additional capability.",
       "tags": ["Go", "abstraction"],
       "cards": [{"question":"What makes a type implement an interface?", "answer":"Its method set satisfies the interface. An explicit declaration is not needed."}],
       "quiz": [{"question":"What does a function accepting `io.Reader` require?", "choices":["A particular filename","A compatible Read method","All the methods of os.File"],"correct":1,"explanation":"Callers supply behavior, not a particular concrete type."}]
@@ -59,6 +63,7 @@
       "objective": "Add context to a failure without losing its cause.",
       "reading": "Go notes → **Errors**. Compare reporting a readable message with retaining a cause that a caller can inspect.",
       "question": "Explain why `fmt.Errorf(\"load settings: %w\", err)` can be more useful to a caller than formatting the error with `%v`.",
+      "check": "Both formats can tell a person which operation failed. `%w` also wraps `err`, so code can check for a particular cause with `errors.Is` or look for a particular error type with `errors.As`. With `%v` alone the original error is just text in this message.",
       "tags": ["Go", "errors"],
       "cards": [{"question":"Which formatting verb wraps an error in fmt.Errorf?", "answer":"`%w`"}],
       "quiz": [{"question":"How can you check a wrapped cause against a known error?", "choices":["Compare formatted text","Use errors.Is","Ignore the wrapper"],"correct":1,"explanation":"errors.Is follows the wrapped error chain."}]

@@ -1,5 +1,5 @@
 import { computed, ref, shallowRef } from 'vue'
-import type { Attempt, Mode, Path, Vault } from './types'
+import type { Attempt, Path, Vault } from './types'
 
 export const vault = shallowRef<Vault>({
   name: '', revision: '', paths: [], sources: [], tutors: [],
@@ -54,7 +54,7 @@ export async function run(label: string, action: () => Promise<unknown>) {
 
 export function cancel() { controller?.abort() }
 
-export const labels = { teach: 'Teach back', cards: 'Flashcards', quiz: 'Quiz' }
+export const labels = { read: 'Read', activity: 'Activity', teach: 'Teach back', cards: 'Flashcards', quiz: 'Quiz' }
 export const route = ref(location.hash.slice(2).split('/'))
 export const page = computed(() => route.value[0] || 'study')
 export const attempts = computed(() => vault.value.record.attempts)
@@ -64,8 +64,10 @@ const selectedLesson = ref(page.value === 'study' ? route.value[1] : '')
 const currentID = computed(() => selectedLesson.value || attempts.value.at(-1)?.lesson)
 export const path = computed(() => vault.value.paths.find(p => p.lessons.some(l => l.id === currentID.value)) ?? vault.value.paths[0])
 export const lesson = computed(() => path.value?.lessons.find(l => l.id === currentID.value) ?? path.value?.lessons[0])
-export const mode = computed<Mode>(() => {
+export const mode = computed<keyof typeof labels>(() => {
   const value = route.value[2] || (!route.value[1] && attempts.value.at(-1)?.mode)
+  if (value === 'activity' && lesson.value?.activity) return 'activity'
+  if ((value === 'read' || value === 'activity') && lesson.value?.reading) return 'read'
   return value === 'cards' || value === 'quiz' ? value : 'teach'
 })
 export const reviewing = computed(() => route.value[3] === 'review')
@@ -76,12 +78,20 @@ export const searchOpen = ref(false)
 export const sidebarOpen = ref(false)
 export const visited = computed(() => new Set(attempts.value.filter(a => a.feedback).map(a => a.lesson)))
 
-export function lessonURL(id: string, mode: Mode = 'teach') {
-  return `#/study/${id}/${mode}`
+export function searchable(text: string) {
+  return text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
 }
 
-export function study(id: string, mode: Mode = 'teach') {
-  location.hash = lessonURL(id, mode)
+export function pathURL(p: Path) {
+  return lessonURL(attempts.value.findLast(a => a.path === p.id)?.lesson || p.lessons[0].id)
+}
+
+export function lessonURL(id: string, tab?: keyof typeof labels) {
+  if (!tab) {
+    const target = allLessons.value.find(l => l.id === id)
+    tab = target?.reading && target.check && !attempts.value.some(a => a.lesson === id) ? 'read' : 'teach'
+  }
+  return `#/study/${id}/${tab}`
 }
 
 export function editPath(p?: Path) {

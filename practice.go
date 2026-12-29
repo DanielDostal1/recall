@@ -130,9 +130,9 @@ func (s *session) answer(in submission) (any, error) {
 			return nil, errors.New("invalid answer")
 		}
 		a.Question, a.Answer = q.Question, q.Choices[*in.Choice]
-		a.Feedback = q.Choices[q.Correct] + "\n\n" + q.Explanation
+		a.Feedback = q.Choices[*q.Correct] + "\n\n" + q.Explanation
 		rating := "again"
-		if *in.Choice == q.Correct {
+		if *in.Choice == *q.Correct {
 			rating = "good"
 		}
 		if err := s.schedule(&a, rating); err != nil {
@@ -143,6 +143,29 @@ func (s *session) answer(in submission) (any, error) {
 	}
 	s.Record.Attempts = append(s.Record.Attempts, a)
 	return a.ID, s.saveRecord()
+}
+
+func (s *session) selfCheck(req struct {
+	ID     string `json:"id"`
+	Rating string `json:"rating"`
+}) (any, error) {
+	for i := range s.Record.Attempts {
+		a := &s.Record.Attempts[i]
+		if a.ID != req.ID || a.Mode != "teach" || a.Answer == "" || a.Feedback != "" {
+			continue
+		}
+		_, l := s.lookup(a.Lesson)
+		// Follow-ups and reviews can ask a different question from the one with a worked answer.
+		if l == nil || l.Question != a.Question || l.Check == "" {
+			return nil, errors.New("no model answer for this question")
+		}
+		if err := s.schedule(a, req.Rating); err != nil {
+			return nil, err
+		}
+		a.Feedback, a.Tutor = l.Check, ""
+		return a.ID, s.saveRecord()
+	}
+	return nil, errors.New("choose a saved explanation that still needs feedback")
 }
 
 func (s *session) feedback(req idInput) (any, error) {
@@ -167,7 +190,7 @@ Use again for a central misconception, hard for partial recall, good for accurat
 			Feedback string `json:"feedback"`
 			Rating   string `json:"rating"`
 		}
-		if err := s.generate(task, practiceContext{*l, a}, p.Sources, &reply); err != nil {
+		if err := s.generate(p.instruction(task), practiceContext{*l, a}, p.Sources, &reply); err != nil {
 			return nil, err
 		}
 		if strings.TrimSpace(reply.Feedback) == "" {
@@ -196,7 +219,7 @@ func (s *session) followUp(req idInput) (any, error) {
 	const task = `Ask one new teach-back question grounded in the reading.
 Explicitly refer to a specific statement or example from the last answer. Probe a gap from the feedback, or ask
 the learner to apply their reasoning to a changed situation. No answer or preamble. Use Markdown.`
-	q, err := s.prompt(task, practiceContext{*l, last}, p.Sources, false)
+	q, err := s.prompt(p.instruction(task), practiceContext{*l, last}, p.Sources, false)
 	if err != nil {
 		return nil, err
 	}
@@ -213,7 +236,7 @@ func (s *session) hint(req idInput) (any, error) {
 	if l == nil {
 		return nil, errors.New("lesson not found")
 	}
-	return s.prompt("Give a brief hint for the unanswered question. Point to a useful concept without giving the answer.",
+	return s.prompt(p.instruction("Give a brief hint. Point to a useful concept without giving the answer."),
 		practiceContext{*l, s.latest(req.ID, "teach", 0)}, p.Sources, false)
 }
 
@@ -243,7 +266,7 @@ func (s *session) discuss(req struct {
 	const task = `Answer the learner's question about the current lesson. Ground the explanation in the reading
 and refer to a section or page when available. Clearly label any extra background. Use prior knowledge for a
 specific comparison if it helps. Prefer a short worked example. Use Markdown.`
-	reply, err := s.prompt(task, map[string]any{
+	reply, err := s.prompt(p.instruction(task), map[string]any{
 		"lesson": l, "question": req.Question, "conversation": recent[max(0, len(recent)-6):],
 	}, p.Sources, false)
 	if err != nil {

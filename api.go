@@ -38,6 +38,14 @@ func (s *server) routes() http.Handler {
 		respond(w, state, err)
 	})
 	m.HandleFunc("GET /api/source/{id}", s.readSource)
+	m.HandleFunc("GET /api/activities", func(w http.ResponseWriter, _ *http.Request) {
+		respond(w, activities, nil)
+	})
+	m.HandleFunc("GET /api/courses", func(w http.ResponseWriter, _ *http.Request) {
+		plans, err := catalog()
+		respond(w, plans, err)
+	})
+	post(s, m, "translate", (*session).translate)
 	m.HandleFunc("GET /api/pdf/{id}", s.pdf)
 	post(s, m, "path", (*session).savePath)
 	post(s, m, "plan", (*session).plan)
@@ -47,6 +55,7 @@ func (s *server) routes() http.Handler {
 	post(s, m, "select-tutor", (*session).selectTutor)
 	post(s, m, "exercises", (*session).exercises)
 	post(s, m, "answer", (*session).answer)
+	post(s, m, "self-check", (*session).selfCheck)
 	post(s, m, "feedback", (*session).feedback)
 	post(s, m, "follow-up", (*session).followUp)
 	post(s, m, "hint", (*session).hint)

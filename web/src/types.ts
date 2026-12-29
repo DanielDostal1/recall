@@ -1,3 +1,5 @@
+import type activities from './activities/registry.json'
+
 export interface Note {
   id: string
   title: string
@@ -11,6 +13,8 @@ export interface Lesson {
   objective: string
   reading: string
   question: string
+  check?: string
+  activity?: keyof typeof activities
   tags: string[]
   cards?: { question: string; answer: string }[]
   quiz?: { question: string; choices: string[]; correct: number; explanation: string }[]
@@ -20,6 +24,7 @@ export interface Path {
   id: string
   title: string
   goal: string
+  language?: string
   sources: string[]
   lessons: Lesson[]
 }

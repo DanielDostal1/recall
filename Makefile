@@ -7,6 +7,7 @@ run: build
 	./recall
 
 check: ui
+	npm --prefix web test
 	go vet ./...
 	go test -race ./...
 

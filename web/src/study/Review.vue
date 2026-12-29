@@ -15,8 +15,8 @@ const groups = computed(() => [
     <h2 class="eyebrow">{{ group.title }} · {{ group.items.length }}</h2>
     <a v-for="a in group.items" :key="a.id" class="list-row row" :href="`${lessonURL(a.lesson, a.mode)}/review/${a.index}`">
       <div class="grow">
-        <small>{{ labels[a.mode] }} · {{ allLessons.find(l => l.id === a.lesson)?.title }}</small>
-        <div class="truncate">{{ a.question.split('\n')[0] }}</div>
+        <small class="truncate">{{ labels[a.mode] }} · {{ allLessons.find(l => l.id === a.lesson)?.title }}</small>
+        <div class="truncate" dir="auto">{{ a.question.split('\n')[0] }}</div>
       </div>
       <small>{{ date(a.due!) }}</small><ArrowRight />
     </a>

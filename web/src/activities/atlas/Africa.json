@@ -1,0 +1,434 @@
+[
+  {
+    "id": "012",
+    "name": "Algeria",
+    "point": [2.6, 28.2],
+    "clue": "Look for the broad stretch of Sahara reaching the Mediterranean between Morocco and Tunisia.",
+    "fact": "At Tassili n’Ajjer, thousands of pictures on sandstone tell a story of a changing Sahara. The rock art records animal migrations and shifts in human life over thousands of years.",
+    "source": "https://whc.unesco.org/en/list/179/"
+  },
+  {
+    "id": "024",
+    "name": "Angola",
+    "point": [17.7, -12.4],
+    "clue": "Follow the Atlantic coast north from Namibia to the country west of Zambia.",
+    "fact": "The kings of Kongo ruled from Mbanza Kongo, a town on a plateau in the north. A sacred tree was one of the landmarks around which the capital grew.",
+    "source": "https://whc.unesco.org/en/list/1511/"
+  },
+  {
+    "id": "204",
+    "name": "Benin",
+    "point": [2.3, 9.5],
+    "clue": "Find the narrow country immediately west of Nigeria that widens inland from the Gulf of Guinea.",
+    "fact": "For nearly three centuries, kings at Abomey built new palaces alongside those of their predecessors behind a shared earthen wall. King Akaba alone had a separate enclosure.",
+    "source": "https://whc.unesco.org/en/list/323/"
+  },
+  {
+    "id": "072",
+    "name": "Botswana",
+    "point": [24, -22.2],
+    "clue": "Look inland just north of South Africa, between Namibia and Zimbabwe.",
+    "fact": "The Okavango River spreads into a huge inland delta without ever reaching the sea. Its annual flood arrives during the dry season, turning plains into wetlands.",
+    "source": "https://whc.unesco.org/en/list/1432/"
+  },
+  {
+    "id": "854",
+    "name": "Burkina Faso",
+    "point": [-1.6, 12.3],
+    "clue": "From the Gulf of Guinea, head north through Ghana to the landlocked country just beyond it.",
+    "fact": "At the royal court of Tiébélé, Kasena men build houses from earth. Women decorate the walls with symbols and pass on the knowledge of their meanings.",
+    "source": "https://whc.unesco.org/en/list/1713/"
+  },
+  {
+    "id": "108",
+    "name": "Burundi",
+    "point": [29.9, -3.4],
+    "clue": "Find the small country directly south of Rwanda at the northeastern end of Lake Tanganyika.",
+    "fact": "A ridge here divides two vast river systems. Rain falling on opposite sides can end up in the Nile or the Congo.",
+    "source": "https://www.worldatlas.com/maps/burundi"
+  },
+  {
+    "id": "132",
+    "name": "Cabo Verde",
+    "point": [-23.64, 15.08],
+    "clue": "Look for a cluster of Atlantic islands directly west of Senegal, off Africa’s western tip.",
+    "fact": "On the island of Santiago, Portuguese settlers founded Ribeira Grande in 1462. In the late 18th century the capital moved to Praia and the old capital became known as Cidade Velha.",
+    "source": "https://www.uccla.pt/membro/membro-efetivo/ribeira-grande-de-santiago"
+  },
+  {
+    "id": "120",
+    "name": "Cameroon",
+    "point": [12.7, 5.6],
+    "clue": "Find the country just east of Nigeria with a long northern tip reaching Lake Chad.",
+    "fact": "The Dja River bends so far around a stretch of rainforest that it almost encloses the Dja Faunal Reserve, a refuge for many kinds of primates.",
+    "source": "https://whc.unesco.org/en/list/407/"
+  },
+  {
+    "id": "140",
+    "name": "Central African Republic",
+    "point": [20.6, 6.6],
+    "clue": "Look inland directly south of Chad and east of Cameroon, north of the Democratic Republic of the Congo.",
+    "fact": "In the southwest, three national parks meet across the borders with Cameroon and the Republic of the Congo. Forest elephants and western lowland gorillas share this stretch of rainforest.",
+    "source": "https://whc.unesco.org/en/list/1380/"
+  },
+  {
+    "id": "148",
+    "name": "Chad",
+    "point": [18.7, 15.5],
+    "clue": "From Libya, move straight south into the tall landlocked country between Niger and Sudan.",
+    "fact": "In the Sahara’s dry Ennedi region, groundwater feeds the eighteen lakes of Ounianga. Some hold fresh water while others are intensely salty.",
+    "source": "https://whc.unesco.org/en/list/1400/"
+  },
+  {
+    "id": "174",
+    "name": "Comoros",
+    "point": [43.35, -11.72],
+    "clue": "Look for the island group between northern Madagascar and the coast of Mozambique.",
+    "fact": "Two volcanoes built Grande Comore, the largest island. The southern volcano, Mount Karthala, rises more than 2,300 metres above the sea and is still active.",
+    "source": "https://volcano.oregonstate.edu/karthala"
+  },
+  {
+    "id": "384",
+    "name": "Côte d’Ivoire",
+    "point": [-5.5, 7.6],
+    "clue": "Follow the south-facing coast of West Africa to the country between Liberia and Ghana.",
+    "fact": "At Grand-Bassam, the former colonial capital, an N’zima fishing village stands beside districts that French planners set aside for trade, administration and segregated housing.",
+    "source": "https://whc.unesco.org/en/list/1322/"
+  },
+  {
+    "id": "180",
+    "name": "Democratic Republic of the Congo",
+    "point": [23.6, -3.3],
+    "clue": "Find the huge country north of Angola with a tiny outlet to the Atlantic on its west side.",
+    "fact": "In the northeast, the Okapi Wildlife Reserve covers about a fifth of the Ituri forest. Both the Ituri and Epulu rivers form waterfalls as they flow through the reserve.",
+    "source": "https://whc.unesco.org/en/list/718/"
+  },
+  {
+    "id": "262",
+    "name": "Djibouti",
+    "point": [42.6, 11.38],
+    "clue": "Find the tiny coastal country between Eritrea and Somalia where the Red Sea opens into the Gulf of Aden.",
+    "fact": "Lake Assal lies about 155 metres below sea level. The summit of Moussa Ali stands more than two kilometres higher than the lake.",
+    "source": "https://www.djiboutiembassyus.org/page/djibouti-at-a-glance"
+  },
+  {
+    "id": "818",
+    "name": "Egypt",
+    "point": [29.8, 26.8],
+    "clue": "Look at Africa’s northeastern corner, where the Mediterranean coast meets the Sinai Peninsula.",
+    "fact": "Some of the fossil whales in the Western Desert’s Whale Valley still had tiny hind legs. Their skeletons help trace how land mammals adapted to life at sea.",
+    "source": "https://whc.unesco.org/en/list/1186/"
+  },
+  {
+    "id": "226",
+    "name": "Equatorial Guinea",
+    "point": [10.4, 1.58],
+    "clue": "Find the small mainland rectangle on the Atlantic coast between Cameroon and Gabon.",
+    "fact": "A journey from Bata to Malabo crosses the sea. Bata is on the mainland, while Malabo stands on Bioko, an island dominated by three volcanoes.",
+    "source": "https://www.worldatlas.com/maps/equatorial-guinea"
+  },
+  {
+    "id": "232",
+    "name": "Eritrea",
+    "point": [38.5, 15.6],
+    "clue": "Follow the Red Sea coast southeast from Sudan along the strip of land north of Ethiopia.",
+    "fact": "The capital, Asmara, sits more than 2,000 metres above sea level. Italian colonial authorities developed this highland city as a military outpost in the 1890s.",
+    "source": "https://whc.unesco.org/en/list/1550/"
+  },
+  {
+    "id": "748",
+    "name": "Eswatini",
+    "point": [31.46, -26.5],
+    "clue": "Find the small country tucked into eastern South Africa with one side touching Mozambique.",
+    "fact": "The land rises to 1,862 metres above sea level. Where the Great Usutu River enters Mozambique, it lies just 21 metres above sea level.",
+    "source": "https://www.adaptation-fund.org/wp-content/uploads/2024/07/IFAD_Eswatini_CN.pdf"
+  },
+  {
+    "id": "231",
+    "name": "Ethiopia",
+    "point": [39.4, 8.7],
+    "clue": "Look inland from the Horn of Africa for the large country west of Somalia and north of Kenya.",
+    "fact": "In the mountains at Lalibela, builders carved eleven medieval churches into rock. Christian pilgrims still travel to this group of churches known as the New Jerusalem.",
+    "source": "https://whc.unesco.org/en/list/18/"
+  },
+  {
+    "id": "266",
+    "name": "Gabon",
+    "point": [11.75, -0.65],
+    "clue": "Follow Africa’s Atlantic coast south past Equatorial Guinea to the country just west of the Republic of the Congo.",
+    "fact": "Near the equator in Ivindo National Park, dark rivers rush over rapids and waterfalls through rainforest. The rivers shelter rare slender-snouted crocodiles.",
+    "source": "https://whc.unesco.org/en/list/1653/"
+  },
+  {
+    "id": "270",
+    "name": "Gambia",
+    "point": [-15.53, 13.43],
+    "clue": "Look for the thin strip running inland from the Atlantic almost completely surrounded by Senegal.",
+    "fact": "Kunta Kinteh Island and nearby sites along the river preserve evidence of the Atlantic slave trade and later efforts to end it.",
+    "source": "https://whc.unesco.org/en/list/761/"
+  },
+  {
+    "id": "288",
+    "name": "Ghana",
+    "point": [-1.3, 7.9],
+    "clue": "Look on the Gulf of Guinea between Côte d’Ivoire and the thin strip of Togo.",
+    "fact": "Along the coast from Keta to Beyin, forts mark stops on sea routes that Portuguese traders established. The oldest of these trading posts dates to 1482.",
+    "source": "https://whc.unesco.org/en/list/34/"
+  },
+  {
+    "id": "324",
+    "name": "Guinea",
+    "point": [-10.7, 10.5],
+    "clue": "Find the country that curves inland from the Atlantic around the north and east of Sierra Leone.",
+    "fact": "On Mount Nimba, near Liberia and Côte d’Ivoire, grassy pastures lie above a belt of dense forest. Among the animals on the mountain are toads that give birth to live young.",
+    "source": "https://whc.unesco.org/en/list/155/"
+  },
+  {
+    "id": "624",
+    "name": "Guinea-Bissau",
+    "point": [-14.8, 12.1],
+    "clue": "Look just south of Senegal for a small coastal country fringed by a scatter of Atlantic islands.",
+    "fact": "The Bijagós islands form part of a river delta. Migrating shorebirds gather on the tidal flats, and sea turtles come ashore to nest on Poilão Island.",
+    "source": "https://whc.unesco.org/en/list/1431/"
+  },
+  {
+    "id": "404",
+    "name": "Kenya",
+    "point": [37.8, 0.5],
+    "clue": "Find the country between Somalia and Tanzania that stretches west from the Indian Ocean to Lake Victoria.",
+    "fact": "Three shallow lakes in the Great Rift Valley serve different needs for waterbirds. Lesser flamingos gather there to feed, and great white pelicans use the area to nest.",
+    "source": "https://whc.unesco.org/en/list/1060/"
+  },
+  {
+    "id": "426",
+    "name": "Lesotho",
+    "point": [28.2, -29.6],
+    "clue": "Look for the small patch of land entirely surrounded by South Africa, inland from its southeastern coast.",
+    "fact": "Where the Makhaleng and Senqu rivers meet, the land is still about 1,400 metres above sea level. No other country has a lowest point this high.",
+    "source": "https://lesotho.ls/experience-elevation/"
+  },
+  {
+    "id": "430",
+    "name": "Liberia",
+    "point": [-9.5, 6.5],
+    "clue": "Trace West Africa’s Atlantic coast southeast from Sierra Leone to the country just before Côte d’Ivoire.",
+    "fact": "Even on this stretch of tropical coast, the Sahara makes itself felt. From December to February, winds called the harmattan can carry desert dust here.",
+    "source": "https://www.climatestotravel.com/climate/liberia"
+  },
+  {
+    "id": "434",
+    "name": "Libya",
+    "point": [17.5, 27.1],
+    "clue": "Look immediately west of Egypt for the country where the Mediterranean coast curves far inland.",
+    "fact": "In the oasis town of Ghadamès, traditional houses extend over narrow lanes, shading the streets below. Families kept supplies at ground level and lived upstairs.",
+    "source": "https://whc.unesco.org/en/list/362/"
+  },
+  {
+    "id": "450",
+    "name": "Madagascar",
+    "point": [46.8, -19.1],
+    "clue": "Look for the huge elongated island off Africa’s southeastern coast, across the channel from Mozambique.",
+    "fact": "The island has been cut off from other land for over 60 million years. Six national parks in the east protect rainforests where lemurs evolved in isolation.",
+    "source": "https://whc.unesco.org/en/list/1257/"
+  },
+  {
+    "id": "454",
+    "name": "Malawi",
+    "point": [33.8, -13.7],
+    "clue": "Find the slender country east of Zambia that follows the western shore of a long north–south lake.",
+    "fact": "At the lake’s southern end, a national park protects hundreds of kinds of fish. Almost all of those species live only in this lake system.",
+    "source": "https://whc.unesco.org/en/list/289/"
+  },
+  {
+    "id": "466",
+    "name": "Mali",
+    "point": [-3.6, 17.4],
+    "clue": "Look south of Algeria for the landlocked country with a broad desert north and a southwestern arm reaching Senegal.",
+    "fact": "In Djenné, families traditionally built houses on little hills to keep seasonal floodwaters out. The town was a market on the gold routes across the Sahara.",
+    "source": "https://whc.unesco.org/en/list/116/"
+  },
+  {
+    "id": "478",
+    "name": "Mauritania",
+    "point": [-10.5, 20.3],
+    "clue": "Follow the Atlantic north from Senegal to the broad desert country immediately west of Mali.",
+    "fact": "In Chinguetti and Ouadane, narrow streets lead past courtyard houses to mosques with square towers. These towns began as stops for trading caravans in the Sahara.",
+    "source": "https://whc.unesco.org/en/list/750/"
+  },
+  {
+    "id": "480",
+    "name": "Mauritius",
+    "point": [57.55, -20.3],
+    "clue": "Look east of Madagascar in the Indian Ocean, just northeast of the French island of Réunion.",
+    "fact": "In the 1700s and early 1800s, people escaping slavery found refuge on Le Morne mountain. Steep wooded cliffs protected their settlements in caves and on the summit.",
+    "source": "https://whc.unesco.org/en/list/1259/"
+  },
+  {
+    "id": "504",
+    "name": "Morocco",
+    "point": [-6.3, 32],
+    "clue": "Find Africa’s northwestern corner, facing Spain across the narrow Strait of Gibraltar.",
+    "fact": "On the Atlantic coast, the fortified port of Essaouira linked traders from the Sahara with ships bound for Europe. Its late eighteenth-century defences drew on European military designs.",
+    "source": "https://whc.unesco.org/en/list/753/"
+  },
+  {
+    "id": "508",
+    "name": "Mozambique",
+    "point": [35.6, -16.3],
+    "clue": "Follow the long mainland coast facing Madagascar, between Tanzania and South Africa.",
+    "fact": "Portuguese ships bound for India once stopped to trade on the Island of Mozambique. The fortified town still shows how island builders worked with stone as far back as the 1500s.",
+    "source": "https://whc.unesco.org/en/list/599/"
+  },
+  {
+    "id": "516",
+    "name": "Namibia",
+    "point": [17.1, -22.3],
+    "clue": "Look on the Atlantic coast immediately north of South Africa for a country with a thin arm extending east.",
+    "fact": "Sand in the Namib’s coastal dunes has travelled thousands of kilometres. Rivers, ocean currents and wind each carry the grains along part of the journey.",
+    "source": "https://whc.unesco.org/en/list/1430/"
+  },
+  {
+    "id": "562",
+    "name": "Niger",
+    "point": [9.4, 17.6],
+    "clue": "Look between Mali and Chad for the inland country that touches the southwestern corner of Libya.",
+    "fact": "The winding streets of Agadez trace the edges of old Tuareg camps. As people made permanent homes here on the southern edge of the Sahara, they kept the camp boundaries.",
+    "source": "https://whc.unesco.org/en/list/1268/"
+  },
+  {
+    "id": "566",
+    "name": "Nigeria",
+    "point": [8.1, 9.4],
+    "clue": "Find the large country on the Gulf of Guinea between narrow Benin and Cameroon.",
+    "fact": "At Sukur, a chief’s palace overlooks villages and fields cut into terraces. Remains of ironworking show that this farming landscape once supported a thriving iron industry too.",
+    "source": "https://whc.unesco.org/en/list/938/"
+  },
+  {
+    "id": "178",
+    "name": "Republic of the Congo",
+    "point": [15.6, -0.6],
+    "clue": "Look immediately east of Gabon for a country with a broad north and a narrow arm reaching the Atlantic.",
+    "fact": "At Odzala-Kokoua, two kinds of tropical forest meet open savanna. The landscape shows how trees spread back across grassland after the last ice age.",
+    "source": "https://whc.unesco.org/en/list/692/"
+  },
+  {
+    "id": "646",
+    "name": "Rwanda",
+    "point": [29.9, -1.95],
+    "clue": "Find the small inland country immediately south of Uganda and north of Burundi, west of Tanzania.",
+    "fact": "Nyungwe National Park protects a patchwork of rainforest, grassland and waterlogged peat bogs. More than 300 kinds of birds have been recorded there.",
+    "source": "https://whc.unesco.org/en/list/1697/"
+  },
+  {
+    "id": "678",
+    "name": "São Tomé and Príncipe",
+    "point": [6.62, 0.26],
+    "clue": "Look for two small islands in the Gulf of Guinea, west of Gabon near the equator.",
+    "fact": "On Portuguese plantations called roças, workers lived alongside the fields where they grew coffee and cocoa. Even after slavery ended, plantation owners forced people to move and work there.",
+    "source": "https://whc.unesco.org/en/list/1750/"
+  },
+  {
+    "id": "686",
+    "name": "Senegal",
+    "point": [-14.5, 14.7],
+    "clue": "Find the country at Africa’s western tip that wraps around the narrow strip of the Gambia.",
+    "fact": "In the Saloum Delta, winding channels separate more than 200 islands and islets. Generations of shellfish gatherers left mounds of shells, some hundreds of metres long.",
+    "source": "https://whc.unesco.org/en/list/1359/"
+  },
+  {
+    "id": "690",
+    "name": "Seychelles",
+    "point": [55.456, -4.676],
+    "clue": "Look for the island group far out in the Indian Ocean northeast of Madagascar and east of Kenya.",
+    "fact": "Giant tortoises thrive on remote Aldabra Atoll, where people have rarely disturbed them. A reef surrounds the four main islands and the lagoon between them.",
+    "source": "https://whc.unesco.org/en/list/185/"
+  },
+  {
+    "id": "694",
+    "name": "Sierra Leone",
+    "point": [-11.8, 8.5],
+    "clue": "Look for the rounded patch of Atlantic coast tucked south of Guinea and just northwest of Liberia.",
+    "fact": "Gola Rainforest and the Tiwai Island sanctuary together protect habitat for forest elephants and pygmy hippos. The same landscape supports more than a thousand plant species.",
+    "source": "https://whc.unesco.org/en/list/1746/"
+  },
+  {
+    "id": "706",
+    "name": "Somalia",
+    "point": [46.1, 4.6],
+    "clue": "Find the pointed tip of the Horn of Africa and follow its coast southwest to Kenya.",
+    "fact": "Ships sailing from the Indian Ocean around this headland can reach the Mediterranean via the Bab el-Mandeb strait, the Red Sea and the Suez Canal.",
+    "source": "https://issafrica.org/iss-today/an-ocean-of-weapons-arms-smuggling-to-somalia"
+  },
+  {
+    "id": "710",
+    "name": "South Africa",
+    "point": [24.5, -30],
+    "clue": "Find the country wrapping around the continent’s southern tip and completely enclosing Lesotho.",
+    "fact": "On the northern border, the Shashe River meets the Limpopo near Botswana and Zimbabwe. The kingdom of Mapungubwe grew here before its capital was abandoned in the fourteenth century.",
+    "source": "https://whc.unesco.org/en/list/1099/"
+  },
+  {
+    "id": "728",
+    "name": "South Sudan",
+    "point": [29.7, 7.1],
+    "clue": "Look inland directly north of Uganda, between Ethiopia and the Central African Republic.",
+    "fact": "The White Nile feeds a vast wetland called the Sudd. In the rainy season, the swamps can spread across 90,000 square kilometres.",
+    "source": "https://whc.unesco.org/en/tentativelists/6276/"
+  },
+  {
+    "id": "729",
+    "name": "Sudan",
+    "point": [30.1, 15.8],
+    "clue": "Follow the Nile south from Egypt into the large country with a Red Sea coast east of Chad.",
+    "fact": "The ancient kings of Kush ruled from Meroë near the Nile. Pyramids, temples and the remains of waterworks mark their heartland in the dry country between the Nile and Atbara rivers.",
+    "source": "https://whc.unesco.org/en/list/1336/"
+  },
+  {
+    "id": "834",
+    "name": "Tanzania",
+    "point": [34.9, -6.3],
+    "clue": "Look just south of Kenya for the country stretching from Lake Victoria to the Indian Ocean.",
+    "fact": "Stone Town on Zanzibar grew as a Swahili trading port. Centuries of overseas trade left their mark on its buildings, which blend African, Arab, Indian and European styles.",
+    "source": "https://whc.unesco.org/en/list/173/"
+  },
+  {
+    "id": "768",
+    "name": "Togo",
+    "point": [1.05, 8.6],
+    "clue": "Look for the very thin strip between Ghana and Benin running north from the Gulf of Guinea.",
+    "fact": "In the northeast, Batammariba families build distinctive tower houses from earth. Their homeland, Koutammakou, continues across the national border into Benin.",
+    "source": "https://whc.unesco.org/en/list/1140/"
+  },
+  {
+    "id": "788",
+    "name": "Tunisia",
+    "point": [9.45, 34.4],
+    "clue": "Find the small wedge of Mediterranean coast between Algeria and Libya, opposite Sicily.",
+    "fact": "Migrating flamingos and storks pause at Lake Ichkeul to feed. Other lakes once formed a chain across North Africa, but only Ichkeul survives from that chain.",
+    "source": "https://whc.unesco.org/en/list/8/"
+  },
+  {
+    "id": "800",
+    "name": "Uganda",
+    "point": [32.4, 1.85],
+    "clue": "Look inland on Lake Victoria’s northern shore, immediately west of Kenya.",
+    "fact": "In the west, the Rwenzori Mountains rise high enough for glaciers despite their closeness to the equator. Margherita Peak reaches more than 5,100 metres above sea level.",
+    "source": "https://whc.unesco.org/en/list/684/"
+  },
+  {
+    "id": "894",
+    "name": "Zambia",
+    "point": [27.6, -14.5],
+    "clue": "Look north of Zimbabwe for the country almost split in two by a finger of the Democratic Republic of the Congo.",
+    "fact": "At Victoria Falls, the Zambezi plunges into gorges cut through volcanic rock. The spray can be seen from more than 20 kilometres away.",
+    "source": "https://whc.unesco.org/en/list/509/"
+  },
+  {
+    "id": "716",
+    "name": "Zimbabwe",
+    "point": [29.9, -19.1],
+    "clue": "Find the landlocked country between Zambia and South Africa, with Botswana to its west and Mozambique to its east.",
+    "fact": "The ruins of Great Zimbabwe cover nearly 80 hectares. Between the eleventh and fifteenth centuries, this Shona city was an important centre of trade.",
+    "source": "https://whc.unesco.org/en/list/364/"
+  }
+]

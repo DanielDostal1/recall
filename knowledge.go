@@ -44,7 +44,12 @@ func (s *session) background() string {
 		seen[a.Lesson] = true
 		out.WriteString("\nStudied: " + l.Title + " (" + strings.Join(l.Tags, ", ") + ")")
 		if len(seen) <= 8 {
-			out.WriteString("; " + a.Mode + " response: " + excerpt(a.Answer, 400) + "; feedback: " + excerpt(a.Feedback, 400))
+			out.WriteString("; " + a.Mode + " response: " + excerpt(a.Answer, 400))
+			if a.Mode == "teach" && a.Tutor == "" {
+				out.WriteString("; self-rating: " + a.Rating)
+			} else {
+				out.WriteString("; feedback: " + excerpt(a.Feedback, 400))
+			}
 		}
 	}
 	return excerpt(out.String(), 16000)
@@ -67,7 +72,8 @@ func (s *session) chat(id string) *interview {
 
 func (s *session) nearby(req idInput) (any, error) {
 	var topic string
-	if _, l := s.lookup(req.ID); l != nil {
+	p, l := s.lookup(req.ID)
+	if l != nil {
 		topic = l.Title + ": " + l.Objective
 	} else if c := s.chat(req.ID); c != nil {
 		topic = c.Subject
@@ -88,11 +94,20 @@ Return only JSON: [{"title":"short concept name","goal":"a concrete learning goa
 		Goal   string `json:"goal"`
 		Reason string `json:"reason"`
 	}
-	if err := s.generate(task, map[string]any{"topic": topic, "existingLessons": existing}, nil, &result); err != nil {
+	prompt := task
+	if p != nil {
+		prompt = p.instruction(task)
+	}
+	if err := s.generate(prompt, map[string]any{"topic": topic, "existingLessons": existing}, nil, &result); err != nil {
 		return nil, err
 	}
 	if len(result) == 0 {
 		return nil, errors.New("the tutor found no nearby topics. Try another idea")
+	}
+	for _, idea := range result {
+		if strings.TrimSpace(idea.Title) == "" || strings.TrimSpace(idea.Goal) == "" || strings.TrimSpace(idea.Reason) == "" {
+			return nil, errors.New("the tutor returned an incomplete topic. Try again")
+		}
 	}
 	return result, nil
 }

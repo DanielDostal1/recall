@@ -4,18 +4,24 @@
   "type": "module",
   "scripts": {
     "build": "vue-tsc --noEmit && vite build",
+    "test": "node --test --test-concurrency=1",
     "dev": "vite"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.2.0",
-    "highlight.js": "^11.11.1",
     "@lucide/vue": "^1.90.0",
+    "d3-geo": "^3.1.2",
+    "highlight.js": "^11.11.1",
     "markdown-it": "^14.1.1",
-    "vue": "^3.5.0"
+    "topojson-client": "^3.1.0",
+    "vue": "^3.5.0",
+    "world-atlas": "^2.0.2"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
     "@types/markdown-it": "^14.1.2",
+    "@types/topojson-client": "^3.1.5",
     "@vitejs/plugin-vue": "^6.0.0",
     "typescript": "~6.0.3",
     "vite": "^8.0.0",

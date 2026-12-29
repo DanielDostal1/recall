@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { ArrowRight, Check, Plus, RotateCcw, X } from '@lucide/vue'
-import { attempts, busy, lesson, mode, post, reviewing, route, run } from '../store'
+import { attempts, busy, lesson, mode, path, post, reviewing, route, run } from '../store'
 import Markdown from '../components/Markdown.vue'
 
 const cards = mode.value === 'cards'
@@ -65,11 +65,11 @@ function save(rating?: string) {
   </div>
   <div v-else class="drill stack">
     <span class="eyebrow">{{ cards ? 'Card' : 'Question' }} {{ index + 1 }} / {{ items.length }}</span>
-    <Markdown class="question" :text="question.question" />
+    <Markdown class="question" :text="question.question" :lang="path.language" dir="auto" />
     <template v-if="cards">
       <button v-if="!revealed" class="btn primary" @click="revealed = true">Reveal answer</button>
       <template v-else>
-        <Markdown class="box" :text="lesson.cards![index].answer" />
+        <Markdown class="box" :text="lesson.cards![index].answer" :lang="path.language" dir="auto" />
         <h3>How well did you remember it?</h3>
         <div class="row wrap">
           <button v-for="r in ratings" :key="r" class="btn rating" :disabled="!!busy" @click="save(r)">{{ r }}</button>
@@ -81,14 +81,14 @@ function save(rating?: string) {
         class="option row" :aria-pressed="choice === i"
         :class="{ correct: revealed && i === quiz.correct, wrong: revealed && choice === i && i !== quiz.correct }"
         @click="choice = i">
-        <kbd>{{ String.fromCharCode(65 + i) }}</kbd>{{ option }}
+        <kbd>{{ String.fromCharCode(65 + i) }}</kbd><span :lang="path.language" dir="auto">{{ option }}</span>
         <Check v-if="revealed && i === quiz.correct" class="end" />
         <X v-else-if="revealed && choice === i" class="end" />
       </button>
       <button v-if="!revealed" class="btn primary" :disabled="choice === undefined || !!busy" @click="save()">Check answer</button>
       <template v-else>
         <h3>{{ choice === quiz.correct ? 'Correct' : 'Not quite' }}</h3>
-        <Markdown :text="quiz.explanation" />
+        <Markdown :text="quiz.explanation" :lang="path.language" dir="auto" />
         <button class="btn primary" @click="advance">
           {{ reviewing ? 'Review queue' : index + 1 === items.length ? 'See results' : 'Next question' }} <ArrowRight />
         </button>
@@ -100,7 +100,6 @@ function save(rating?: string) {
 <style scoped>
 .drill { margin-top: 24px }
 .drill .question { margin: 0 0 8px; font-size: 19px }
-.rating { text-transform: capitalize; min-width: 88px }
 .option { width: 100%; padding: 14px; border: 1px solid var(--border); border-radius: 8px; text-align: left; gap: 14px }
 .option:hover:not(:disabled), .option[aria-pressed="true"] { border-color: var(--accent); background: var(--tint) }
 .option:disabled { opacity: 1 }

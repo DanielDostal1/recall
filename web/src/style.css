@@ -46,13 +46,16 @@ code, kbd, pre { font-family: var(--mono) }
 kbd { border: 1px solid var(--line); padding: 1px 5px; border-radius: 4px; font-size: 11px; color: var(--muted) }
 ::selection { color: white; background: #54459b }
 ::placeholder { color: var(--subtle); opacity: 1 }
-input:not([type=checkbox]), textarea {
+input:not([type=checkbox]):not([type=range]), textarea, select {
   display: block; width: 100%; padding: 10px 12px; font-size: 14px; background: var(--bg); border: 1px solid var(--line);
   border-radius: 7px; font-weight: 400; min-width: 0;
 }
 input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent) }
 textarea { resize: vertical; line-height: 1.65 }
-label > :is(input:not([type=checkbox]), textarea) { margin-top: 7px }
+label > :is(input:not([type=checkbox]), textarea, select) { margin-top: 7px }
+select { font: inherit; text-overflow: ellipsis }
+select:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+input[type=range] { width: 100%; accent-color: var(--accent); cursor: pointer; margin: 0 }
 legend { margin-bottom: 6px }
 fieldset { min-width: 0 }
 label.choice { cursor: pointer; font-weight: 430; margin: 5px 0 }

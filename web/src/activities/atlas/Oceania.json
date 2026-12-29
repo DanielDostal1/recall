@@ -1,0 +1,114 @@
+[
+  {
+    "id": "036",
+    "name": "Australia",
+    "point": [134.2, -25.1],
+    "clue": "Find the continent south of Indonesia with a long, pointed peninsula at its northeastern corner.",
+    "fact": "Deep beneath the dry interior, layers of rock hold water under pressure in the Great Artesian Basin. In some wells, that pressure pushes water all the way to the surface without a pump.",
+    "source": "https://wetlandinfo.detsi.qld.gov.au/wetlands/ecology/processes-systems/water/catchment-stories/gab"
+  },
+  {
+    "id": "242",
+    "name": "Fiji",
+    "point": [178, -17.8],
+    "clue": "Look east of Vanuatu for a pair of large islands, the rounder one southwest of the longer one.",
+    "fact": "The rounder island is Viti Levu. In 2004, floods blocked the roads into Suva, the capital, and washed so much mud into the bay that it looked brown from space.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/floods-in-fiji-13051"
+  },
+  {
+    "id": "296",
+    "name": "Kiribati",
+    "point": [173.14694, 1.38167],
+    "clue": "Find three island groups near the equator, stretching from south of the Marshall Islands to south of Hawaii.",
+    "fact": "The International Date Line once split the country, leaving just four shared working days a week. In 1995 the government shifted the line east so all the islands could share a full working week.",
+    "source": "https://webspace.science.uu.nl/~gent0113/idl/idl_recent.htm"
+  },
+  {
+    "id": "584",
+    "name": "Marshall Islands",
+    "point": [171.27, 7.072],
+    "clue": "Look north of the equator and east of the Federated States of Micronesia for two nearly parallel chains of coral islands.",
+    "fact": "In 1946, the US Navy moved the people of Bikini Atoll to Rongerik Atoll to make way for nuclear tests. There was too little food on Rongerik to feed them.",
+    "source": "https://www.bikiniatoll.com/history.html"
+  },
+  {
+    "id": "583",
+    "name": "Micronesia",
+    "point": [158.22, 6.87],
+    "clue": "Trace the long string of islands north of Papua New Guinea between Palau and the Marshall Islands.",
+    "fact": "Off Pohnpei, builders laid heavy basalt stones on a coral reef to create the city of Nan Madol. Boats could travel between more than 90 artificial islands through tidal canals.",
+    "source": "https://www.nps.gov/places/nan-madol.htm"
+  },
+  {
+    "id": "520",
+    "name": "Naoero (Nauru)",
+    "point": [166.934, -0.526],
+    "clue": "Find the single small island just south of the equator, northeast of the Solomon Islands and west of Kiribati.",
+    "fact": "Miners dug phosphate from between the limestone pillars on the island’s central plateau. Some of the exposed pillars tower 15 metres above the ground.",
+    "source": "https://www.homeaffairs.gov.au/foi/files/2011-2014/FA140401092.PDF"
+  },
+  {
+    "id": "554",
+    "name": "New Zealand",
+    "point": [175.5, -38.8],
+    "clue": "Look southeast of Australia for two long islands separated by a narrow strait.",
+    "fact": "On the South Island, mountains force moist winds from the west to rise and drop rain. The west coast is soaking wet, yet some of the country’s driest places lie just over 100 kilometres east.",
+    "source": "https://niwa.co.nz/climate-and-weather/overview-new-zealands-climate"
+  },
+  {
+    "id": "585",
+    "name": "Palau",
+    "point": [134.56, 7.51],
+    "clue": "Head east from the southern Philippines to the small island group north of the western end of New Guinea.",
+    "fact": "Each morning, golden jellyfish swim east across Jellyfish Lake toward the sunlight. Tiny algae living inside the jellyfish use that light to make food and share it with their hosts.",
+    "source": "https://www.nationalgeographic.com/animals/invertebrates/facts/golden-jellyfish"
+  },
+  {
+    "id": "598",
+    "name": "Papua New Guinea",
+    "point": [144.3, -6.1],
+    "clue": "Across the strait from Australia’s northern tip, find the eastern half of the large island shared with Indonesia.",
+    "fact": "The country also includes New Britain, New Ireland, Bougainville and hundreds of smaller islands. Together with the mainland, they are home to more than 800 Indigenous languages.",
+    "source": "https://www.worldbank.org/en/country/png/overview"
+  },
+  {
+    "id": "882",
+    "name": "Samoa",
+    "point": [-172.45, -13.62],
+    "clue": "Look northeast of Fiji and north of Tonga for two neighbouring islands, the larger one to the west.",
+    "fact": "In 2009, drivers switched to the left side of the road so families could import cheaper used cars from Australia and New Zealand.",
+    "source": "https://www.theguardian.com/world/2009/sep/08/samoa-drivers-switch-left"
+  },
+  {
+    "id": "090",
+    "name": "Solomon Islands",
+    "point": [160.12, -9.62],
+    "clue": "Follow the double chain of islands running southeast from Papua New Guinea toward Vanuatu.",
+    "fact": "On Rennell Island, a coral reef rose above the sea. Its old lagoon is now Lake Tegano, a slightly salty lake dotted with small limestone islands.",
+    "source": "https://www.unesco.org/archives/multimedia/document-1351"
+  },
+  {
+    "id": "776",
+    "name": "Tonga",
+    "point": [-175.21, -21.2],
+    "clue": "Look east of Fiji and south of Samoa for a long, narrow chain of islands stretching roughly north to south.",
+    "fact": "When the underwater Hunga volcano erupted in January 2022, it sent waves through both air and water. A sonic boom travelled twice around Earth, and a tsunami crossed oceans.",
+    "source": "https://science.nasa.gov/svs/how-nasa-sees-the-life-cycle-of-volcanic-island-hunga-tonga-hunga-haapai"
+  },
+  {
+    "id": "798",
+    "name": "Tuvalu",
+    "point": [179.19639, -8.525],
+    "clue": "Follow the thin line of tiny islands running northwest from just north of Fiji toward Kiribati.",
+    "fact": "In the 1890s, scientists drilled more than 300 metres into Funafuti Atoll to test Darwin’s idea that coral grows around a sinking volcano. They still hadn’t reached volcanic rock.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/funafuti-atoll-tuvalu-153047/"
+  },
+  {
+    "id": "548",
+    "name": "Vanuatu",
+    "point": [166.9, -15.35],
+    "clue": "Find the Y-shaped island chain west of Fiji and southeast of the Solomon Islands.",
+    "fact": "On Ambae, people rely on rain for drinking water. In 2018, volcanic eruptions buried crops in ash and turned the rain acidic, forcing islanders to evacuate repeatedly.",
+    "source": "https://science.nasa.gov/earth/earth-observatory/the-biggest-eruption-of-2018-was-not-where-you-think-144593"
+  }
+]

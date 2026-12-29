@@ -22,11 +22,11 @@ function explore(id: string) {
 // Each lane is a path. Explicitly shared tags link it to other paths.
 const graph = computed(() => {
   const rows = vault.value.paths.map(p => p.lessons.map(l => ({
-    id: l.id, title: l.title, context: p.title, detail: l.objective,
+    id: l.id, title: l.title, context: p.title, detail: l.objective, language: p.language,
     tags: l.tags.map(tag => tag.toLowerCase()), suggested: !discussed.value.has(l.id), interview: false, goal: '',
   })))
   const conversations = vault.value.record.interviews.map(c => ({
-    id: c.id, title: c.subject, context: 'Prior knowledge', detail: 'Self-reported background',
+    id: c.id, title: c.subject, context: 'Prior knowledge', detail: 'Self-reported background', language: undefined,
     tags: c.subject.toLowerCase().split(/\s+/), suggested: false, interview: true, goal: '',
   }))
   const known = rows.flat().filter(n => !n.suggested).concat(conversations)
@@ -37,7 +37,7 @@ const graph = computed(() => {
   if (conversations.length) paths.push(conversations)
   if (nearby.value && ideas.value.length) paths.push(ideas.value.map((idea, i) => ({
     id: 'idea:' + i, title: idea.title, detail: idea.reason, goal: idea.goal, context: 'New idea',
-    tags: [], suggested: true, interview: false,
+    language: known.find(n => n.id === origin.value)?.language, tags: [], suggested: true, interview: false,
   })))
   const nodes = paths.flatMap((row, y) => row.map((n, x) => ({ ...n, x: x * 202 + 112, y: y * 112 + 62 })))
   const edges = nodes.flatMap((n, i) => nodes.slice(0, i).filter(other =>
@@ -55,8 +55,8 @@ const active = computed(() => graph.value.nodes.find(n => n.id === selected.valu
     <div><h1>Knowledge map</h1><p>Explore what you’ve practiced and how it connects across paths.</p></div>
     <button class="btn primary" @click="interviewID = ''"><MessagesSquare />Map prior knowledge</button>
   </div>
-  <div class="spread legend">
-    <small>Solid · studied or discussed</small>
+  <div class="spread wrap legend">
+    <small>Solid · studied or discussed<br />Dashed · suggestion</small>
     <label class="row choice"><input v-model="nearby" type="checkbox" />Show nearby ideas</label>
   </div>
   <div v-if="!graph.nodes.length" class="empty">
@@ -73,17 +73,24 @@ const active = computed(() => graph.value.nodes.find(n => n.id === selected.valu
             :x2="e.to.x" :y2="e.to.y" :stroke-dasharray="e.from.suggested || e.to.suggested ? '5 4' : ''" />
         </svg>
         <button v-for="n in graph.nodes" :key="n.id" :class="{ suggested: n.suggested, selected: n.id === active.id }"
-          :style="{ left: n.x + 'px', top: n.y + 'px' }" @click="selected = n.id">
-          <small class="truncate">{{ n.suggested ? 'Suggestion' : n.context }}</small><span class="truncate">{{ n.title }}</span>
+          :aria-description="n.suggested ? 'Suggestion' : undefined"
+          :style="{ left: n.x + 'px', top: n.y + 'px' }" :aria-pressed="n.id === active.id" @click="selected = n.id">
+          <small class="truncate" :lang="n.goal ? 'en' : n.language">{{ n.context }}</small>
+          <span :lang="n.language" dir="auto">{{ n.title }}</span>
         </button>
       </div>
     </div>
     <section class="stack box">
-      <h2>{{ active.title }}</h2><p>{{ active.detail }}</p>
-      <small v-if="active.tags.length">{{ active.tags.join(' · ') }}</small>
+      <div :lang="active.language" dir="auto">
+        <small v-if="!active.goal && !active.interview">{{ active.context }}</small>
+        <h2>{{ active.title }}</h2>
+      </div>
+      <p :lang="active.language" dir="auto">{{ active.detail }}</p>
+      <small v-if="active.tags.length" :lang="active.language" dir="auto">{{ active.tags.join(' · ') }}</small>
       <template v-if="active.goal">
-        <p>{{ active.goal }}</p>
-        <button class="btn" @click="editPath({ id: '', title: active.title, goal: active.goal, sources: [], lessons: [] })">
+        <p :lang="active.language" dir="auto">{{ active.goal }}</p>
+        <button class="btn" @click="editPath({ id: '', title: active.title, goal: active.goal,
+          language: active.language, sources: [], lessons: [] })">
           Plan this topic <ArrowRight />
         </button>
       </template>
@@ -96,7 +103,7 @@ const active = computed(() => graph.value.nodes.find(n => n.id === selected.valu
         <button class="btn" @click="interviewID = active.id">Continue interview <ArrowRight /></button>
       </template>
       <template v-else>
-        <p v-if="!active.suggested">{{ attempts.filter(a => a.lesson === active.id && a.answer).length }} responses recorded</p>
+        <p v-if="!active.suggested">Responses recorded · {{ attempts.filter(a => a.lesson === active.id && a.answer).length }}</p>
         <a class="btn" :href="lessonURL(active.id)">{{ active.suggested ? 'Study this idea' : 'Open lesson' }} <ArrowRight /></a>
       </template>
       <button v-if="nearby && !active.suggested" class="text-btn" :disabled="!!busy" @click="explore(active.id)">
@@ -115,6 +122,7 @@ const active = computed(() => graph.value.nodes.find(n => n.id === selected.valu
 .canvas > div { position: relative; margin: auto }
 .canvas button { display: grid; width: 168px; background: var(--surface); position: absolute; transform: translate(-50%, -50%);
   gap: 5px; padding: 14px; text-align: left; border: 1px solid var(--line); border-radius: 8px }
+.canvas button span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.35 }
 .canvas .suggested { border-style: dashed; color: var(--muted) }
 .canvas .selected, .canvas button:hover { border-color: var(--accent) }
 line { stroke: var(--accent); stroke-width: 1.5 }

@@ -2,12 +2,16 @@
 import { ref } from 'vue'
 import { ArrowDown, ArrowUp, Plus, Trash2, WandSparkles } from '@lucide/vue'
 import type { Lesson, Path } from '../types'
-import { attempts, busy, post, run, study, tutor, vault } from '../store'
+import activities from '../activities/registry.json'
+import { activityTitle } from '../activities/language'
+import { attempts, busy, lessonURL, post, run, tutor, vault } from '../store'
 import Dialog from '../components/Dialog.vue'
+import LanguagePicker from './LanguagePicker.vue'
 
 const props = defineProps<{ draft: Path }>()
 const emit = defineEmits<{ close: [] }>()
 const form = ref(props.draft)
+const language = ref<InstanceType<typeof LanguagePicker>>()
 const instructions = ref('')
 const previous = ref<Path>()
 function addLesson() {
@@ -21,6 +25,7 @@ function studied(l: Lesson) {
   return attempts.value.some(a => a.lesson === l.id) || vault.value.record.discussions?.some(d => d.lesson === l.id)
 }
 function draftPlan() {
+  if (!language.value?.reportValidity()) return
   run('Planning with ' + tutor.value.title + '…', async () => {
     const result = await post<Path>('plan', { path: form.value, instructions: instructions.value }, false)
     previous.value = form.value
@@ -31,7 +36,7 @@ function draftPlan() {
 function save() {
   run('Saving path…', async () => {
     const id = await post('path', form.value)
-    if (!props.draft.id) study(vault.value.paths.find(p => p.id === id)!.lessons[0].id)
+    if (!props.draft.id) location.hash = lessonURL(vault.value.paths.find(p => p.id === id)!.lessons[0].id)
     emit('close')
   })
 }
@@ -41,6 +46,8 @@ function save() {
   <Dialog :title="draft.id ? 'Edit learning path' : 'New learning path'" wide @close="$emit('close')">
     <form class="stack" @submit.prevent="save">
       <label>Path name<input v-model="form.title" autofocus placeholder="e.g. Databases from scratch" required /></label>
+      <LanguagePicker :key="previous ? 'draft' : 'original'" ref="language" v-model="form.language" :disabled="!!busy" />
+      <small>Applies to new drafts, exercises and tutor replies. Existing material and history stay as written.</small>
       <label>Learning goal<textarea v-model="form.goal" rows="2" placeholder="What do you want to understand?" required /></label>
       <fieldset>
         <legend>Sources</legend>
@@ -73,10 +80,20 @@ function save() {
         </div>
         <input v-model="l.objective" :aria-label="`Lesson ${i + 1} objective`" placeholder="What should you be able to do?" required />
         <details>
-          <summary>Reading, question and tags</summary>
+          <summary>Reading, question, activity and tags</summary>
           <div class="stack">
             <label>Reading or source section<textarea v-model="l.reading" rows="4" placeholder="Markdown supported" /></label>
             <label>Teach-back question<textarea v-model="l.question" rows="3" placeholder="Leave blank for a general teach-back" /></label>
+            <label>Model answer for self-check
+              <textarea v-model="l.check" rows="3" placeholder="Optional · Explain how to solve this question" />
+            </label>
+            <label>Activity
+              <select v-model="l.activity">
+                <option :value="undefined">None</option>
+                <option v-for="(_, id) in activities" :key="id" :value="id">{{ activityTitle(id, form.language) }}</option>
+              </select>
+              <small>{{ l.activity ? activities[l.activity].use : 'Only add one if it helps test a prediction or locate a place.' }}</small>
+            </label>
             <label>Related topics<input :value="l.tags.join(', ')" placeholder="Comma-separated tags"
               @change="l.tags = ($event.target as HTMLInputElement).value.split(',').map(s => s.trim()).filter(Boolean)" /></label>
           </div>
@@ -89,3 +106,7 @@ function save() {
     </form>
   </Dialog>
 </template>
+
+<style scoped>
+small { font-weight: normal }
+</style>

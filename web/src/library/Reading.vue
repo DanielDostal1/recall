@@ -33,20 +33,20 @@ onMounted(() => {
     <div v-if="discussing" class="stack">
       <form class="stack" @submit.prevent="ask">
         <label>Question about {{ lesson.title }}
-          <textarea v-model="question" placeholder="What would you like to understand better?" rows="3" required />
+          <textarea v-model="question" :lang="path.language" dir="auto" placeholder="What would you like to understand better?" rows="3" required />
         </label>
         <button class="btn primary" :disabled="!!busy || !question.trim()">Ask tutor <ArrowUp /></button>
       </form>
       <section v-for="(message, index) in [...messages].reverse()" :key="index" class="stack">
-        <div class="box verbatim">{{ message.question }}</div>
+        <div class="box verbatim" dir="auto">{{ message.question }}</div>
         <strong>{{ vault.tutors.find(t => t.id === message.tutor)?.title }}</strong>
-        <Markdown :text="message.reply" />
+        <Markdown :text="message.reply" :lang="path.language" dir="auto" />
       </section>
     </div>
     <section v-else class="stack">
-      <h2>{{ lesson.title }}</h2>
-      <Markdown :text="lesson.reading || lesson.objective" />
-      <p v-if="!path.sources.length">Add notes or a document in Sources and attach it to this path.</p>
+      <h2 :lang="path.language" dir="auto">{{ lesson.title }}</h2>
+      <Markdown :text="lesson.reading || lesson.objective" :lang="path.language" dir="auto" />
+      <p v-if="!path.sources.length && !lesson.reading">Add notes or a document in Sources and attach it to this path.</p>
       <button class="text-btn" @click="sourceOpen = false; editPath(path)"><Pencil />Edit path</button>
       <section v-for="n in notes" :key="n.id" class="reading">
         <h2>{{ n.title }}</h2>
