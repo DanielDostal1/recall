@@ -72,7 +72,8 @@ func (s *session) chat(id string) *interview {
 
 func (s *session) nearby(req idInput) (any, error) {
 	var topic string
-	if _, l := s.lookup(req.ID); l != nil {
+	p, l := s.lookup(req.ID)
+	if l != nil {
 		topic = l.Title + ": " + l.Objective
 	} else if c := s.chat(req.ID); c != nil {
 		topic = c.Subject
@@ -93,7 +94,11 @@ Return only JSON: [{"title":"short concept name","goal":"a concrete learning goa
 		Goal   string `json:"goal"`
 		Reason string `json:"reason"`
 	}
-	if err := s.generate(task, map[string]any{"topic": topic, "existingLessons": existing}, nil, &result); err != nil {
+	prompt := task
+	if p != nil {
+		prompt = p.instruction(task)
+	}
+	if err := s.generate(prompt, map[string]any{"topic": topic, "existingLessons": existing}, nil, &result); err != nil {
 		return nil, err
 	}
 	if len(result) == 0 {

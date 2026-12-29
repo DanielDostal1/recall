@@ -66,6 +66,11 @@ Lesson order can change freely. A saved answer without feedback is pending. A fo
 for the learner. The latest completed rating sets the interval for that item. **Again** schedules ten minutes;
 other ratings start at one or four days, then increase on recall up to 180 days.
 
+**Course language** is a per-path choice. Set it before asking for a draft. It follows the path into exercises,
+hints, feedback, source discussions and follow-ups. **Match my prompt** keeps automatic language choice.
+**Other language…** accepts a two- or three-letter lowercase language code and an optional uppercase region,
+such as `cs`, `sk` or `pt-BR`. A change affects future tutor output. Existing notes and exercises stay intact.
+
 The server listens on loopback. AI actions send the selected material, profile, task and learning context through
 Codex. Long inputs use excerpts (the first 90,000 characters split between attached sources). For a specific section
 of a large book, import the relevant pages or add an excerpt as a note. Web search sends just the search task and query.

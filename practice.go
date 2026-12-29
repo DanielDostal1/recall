@@ -190,7 +190,7 @@ Use again for a central misconception, hard for partial recall, good for accurat
 			Feedback string `json:"feedback"`
 			Rating   string `json:"rating"`
 		}
-		if err := s.generate(task, practiceContext{*l, a}, p.Sources, &reply); err != nil {
+		if err := s.generate(p.instruction(task), practiceContext{*l, a}, p.Sources, &reply); err != nil {
 			return nil, err
 		}
 		if strings.TrimSpace(reply.Feedback) == "" {
@@ -219,7 +219,7 @@ func (s *session) followUp(req idInput) (any, error) {
 	const task = `Ask one new teach-back question grounded in the reading.
 Explicitly refer to a specific statement or example from the last answer. Probe a gap from the feedback, or ask
 the learner to apply their reasoning to a changed situation. No answer or preamble. Use Markdown.`
-	q, err := s.prompt(task, practiceContext{*l, last}, p.Sources, false)
+	q, err := s.prompt(p.instruction(task), practiceContext{*l, last}, p.Sources, false)
 	if err != nil {
 		return nil, err
 	}
@@ -236,7 +236,7 @@ func (s *session) hint(req idInput) (any, error) {
 	if l == nil {
 		return nil, errors.New("lesson not found")
 	}
-	return s.prompt("Give a brief hint for the unanswered question. Point to a useful concept without giving the answer.",
+	return s.prompt(p.instruction("Give a brief hint. Point to a useful concept without giving the answer."),
 		practiceContext{*l, s.latest(req.ID, "teach", 0)}, p.Sources, false)
 }
 
@@ -266,7 +266,7 @@ func (s *session) discuss(req struct {
 	const task = `Answer the learner's question about the current lesson. Ground the explanation in the reading
 and refer to a section or page when available. Clearly label any extra background. Use prior knowledge for a
 specific comparison if it helps. Prefer a short worked example. Use Markdown.`
-	reply, err := s.prompt(task, map[string]any{
+	reply, err := s.prompt(p.instruction(task), map[string]any{
 		"lesson": l, "question": req.Question, "conversation": recent[max(0, len(recent)-6):],
 	}, p.Sources, false)
 	if err != nil {

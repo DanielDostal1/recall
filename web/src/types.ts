@@ -24,6 +24,7 @@ export interface Path {
   id: string
   title: string
   goal: string
+  language?: string
   sources: string[]
   lessons: Lesson[]
 }

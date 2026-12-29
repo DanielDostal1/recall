@@ -5,6 +5,7 @@ import type { Lesson, Path } from '../types'
 import activities from '../activities/registry.json'
 import { attempts, busy, post, run, study, tutor, vault } from '../store'
 import Dialog from '../components/Dialog.vue'
+import LanguagePicker from './LanguagePicker.vue'
 
 const props = defineProps<{ draft: Path }>()
 const emit = defineEmits<{ close: [] }>()
@@ -42,6 +43,8 @@ function save() {
   <Dialog :title="draft.id ? 'Edit learning path' : 'New learning path'" wide @close="$emit('close')">
     <form class="stack" @submit.prevent="save">
       <label>Path name<input v-model="form.title" autofocus placeholder="e.g. Databases from scratch" required /></label>
+      <LanguagePicker v-model="form.language" />
+      <small>Applies to new drafts, exercises and tutor replies. Existing material and history stay as written.</small>
       <label>Learning goal<textarea v-model="form.goal" rows="2" placeholder="What do you want to understand?" required /></label>
       <fieldset>
         <legend>Sources</legend>
@@ -102,7 +105,5 @@ function save() {
 </template>
 
 <style scoped>
-select { display: block; width: 100%; margin: 7px 0; padding: 9px; color: inherit; background: var(--bg);
-  border: 1px solid var(--line); border-radius: 7px; font: inherit }
 small { font-weight: normal }
 </style>

@@ -4,6 +4,7 @@ import (
 	_ "embed"
 	"errors"
 	"fmt"
+	"regexp"
 	"slices"
 	"strings"
 )
@@ -23,11 +24,23 @@ func init() {
 }
 
 type pathPlan struct {
-	ID      string   `json:"id"`
-	Title   string   `json:"title"`
-	Goal    string   `json:"goal"`
-	Sources []string `json:"sources"`
-	Lessons []lesson `json:"lessons"`
+	ID       string   `json:"id"`
+	Title    string   `json:"title"`
+	Goal     string   `json:"goal"`
+	Language string   `json:"language,omitempty"`
+	Sources  []string `json:"sources"`
+	Lessons  []lesson `json:"lessons"`
+}
+
+var languageCode = regexp.MustCompile(`^[a-z]{2,3}(-[A-Z]{2})?$`)
+var errLanguage = errors.New("choose a course language or use a language code such as cs, sk or pt-BR")
+
+func (p *pathPlan) instruction(task string) string {
+	if p.Language == "" {
+		return task
+	}
+	return task + "\nCourse language (BCP 47): " + p.Language +
+		". Write all learner-facing content in this language, regardless of the source or prompt language. Keep code, URLs, IDs and JSON keys unchanged."
 }
 
 type lesson struct {
@@ -68,6 +81,9 @@ func (w *workspace) lookup(id string) (*pathPlan, *lesson) {
 }
 
 func (w *workspace) validate(p *pathPlan) error {
+	if p.Language != "" && !languageCode.MatchString(p.Language) {
+		return errLanguage
+	}
 	if !validID.MatchString(p.ID) || strings.TrimSpace(p.Title) == "" || strings.TrimSpace(p.Goal) == "" || len(p.Lessons) == 0 {
 		return errors.New("a path needs a title, goal and at least one lesson")
 	}
@@ -101,7 +117,14 @@ func (w *workspace) validate(p *pathPlan) error {
 			if l.Check != "" {
 				return fmt.Errorf("supply the teach-back question for the model answer in %s", l.Title)
 			}
-			l.Question = "Explain **" + l.Title + "** in your own words. Use an example to show how it works."
+			switch p.Language {
+			case "cs":
+				l.Question = "Vysvětli vlastními slovy téma **" + l.Title + "**. Uveď konkrétní příklad."
+			case "sk":
+				l.Question = "Vysvetli vlastnými slovami tému **" + l.Title + "**. Uveď konkrétny príklad."
+			default:
+				l.Question = "Explain **" + l.Title + "** in your own words. Use an example to show how it works."
+			}
 		}
 		for _, c := range l.Cards {
 			if strings.TrimSpace(c.Question) == "" || strings.TrimSpace(c.Answer) == "" {
@@ -168,10 +191,13 @@ type planRequest struct {
 
 func (s *session) plan(req planRequest) (any, error) {
 	p := req.Path
+	if p.Language != "" && !languageCode.MatchString(p.Language) {
+		return nil, errLanguage
+	}
 	if strings.TrimSpace(p.Goal+p.Title+req.Instructions) == "" && len(p.Sources) == 0 {
 		return nil, errors.New("describe a topic or select a source first")
 	}
-	task := `Draft or revise the learning path in the learner's language. Apply their requested changes.
+	task := `Draft or revise the learning path. Apply the learner's requested changes.
 Use their sources and prior knowledge. Give 3-6 ordered lessons unless requested otherwise.
 Retain IDs for existing lessons, including every practiced lesson. Use "" for new IDs.
 Return only JSON: {"title":"...","goal":"...","lessons":[{"id":"","title":"...","objective":"one measurable goal",
@@ -187,10 +213,10 @@ Retain an existing attachment if it still fits. Give an observation to predict a
 questions solvable without opening the activity. Activity use is not recorded. Registry:
 ` + activityGuide
 	var draft pathPlan
-	if err := s.generate(task, req, p.Sources, &draft); err != nil {
+	if err := s.generate(p.instruction(task), req, p.Sources, &draft); err != nil {
 		return nil, err
 	}
-	draft.ID, draft.Sources = p.ID, p.Sources
+	draft.ID, draft.Sources, draft.Language = p.ID, p.Sources, p.Language
 	if len(draft.Lessons) == 0 {
 		return nil, errors.New("the tutor returned no lessons. Try refining the goal")
 	}
@@ -240,7 +266,7 @@ correct is the zero-based index of the right answer. Vary it.`
 		Cards []card     `json:"cards"`
 		Quiz  []quizItem `json:"quiz"`
 	}
-	if err := s.generate(task, l, p.Sources, &result); err != nil {
+	if err := s.generate(p.instruction(task), l, p.Sources, &result); err != nil {
 		return nil, err
 	}
 	if len(result.Cards) == 0 || len(result.Quiz) == 0 {
