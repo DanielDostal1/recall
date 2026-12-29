@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Atom, Brain, Check, ChevronRight, CodeXml, Datab
 import { busy, get, lessonURL, post, route, run, vault, visited } from '../store'
 import type { Path } from '../types'
 import activities from '../activities/registry.json'
+import { activityTitle } from '../activities/language'
 import LanguagePicker from './LanguagePicker.vue'
 import Markdown from '../components/Markdown.vue'
 
@@ -42,9 +43,10 @@ const sections = computed(() => groups.map(group => ({
   ...group,
   items: courses.value.filter(c => {
     if (!group.ids.includes(c.id)) return false
-    const [subject, icon] = subjects[c.id as keyof typeof subjects]
+    const [subject] = subjects[c.id as keyof typeof subjects]
     return [subject, c.title, c.goal, ...c.lessons.flatMap(l =>
-      [l.title, ...l.tags, l.activity && activities[l.activity].title])].join(' ').toLowerCase().includes(query.value.toLowerCase().trim())
+      [l.title, ...l.tags, l.activity && activities[l.activity].title, l.activity && activityTitle(l.activity, c.language)])]
+      .join(' ').toLowerCase().includes(query.value.toLowerCase().trim())
   }).map(c => {
     const [subject, icon] = subjects[c.id as keyof typeof subjects]
     return { ...c, subject, icon }
@@ -120,7 +122,7 @@ function add() {
     <section v-else :key="edition.language" class="outline">
       <details v-for="(l, i) in edition.lessons" :key="l.id">
         <summary :lang="edition.language"><span class="number">{{ i + 1 }}</span>{{ l.title }}
-          <small v-if="l.activity" lang="en">Activity · {{ activities[l.activity].title }}</small>
+          <small v-if="l.activity"><span lang="en">Activity · </span>{{ activityTitle(l.activity, edition.language) }}</small>
         </summary>
         <div class="stack" :lang="edition.language" dir="auto">
           <p>{{ l.objective }}</p><Markdown class="chapter" :text="l.reading" />

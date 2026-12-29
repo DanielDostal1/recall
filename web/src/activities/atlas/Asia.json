@@ -1,0 +1,386 @@
+[
+  {
+    "id": "004",
+    "name": "Afghanistan",
+    "point": [66.1, 34.2],
+    "clue": "Look east of Iran and northwest of Pakistan for a landlocked country with a thin arm reaching China.",
+    "fact": "The Bamiyan Valley was a stop on a Silk Road route linking China and India. Buddhist communities carved monasteries into its cliffs.",
+    "source": "https://whc.unesco.org/en/list/208/"
+  },
+  {
+    "id": "051",
+    "name": "Armenia",
+    "point": [44.5, 40.3],
+    "clue": "Find the small landlocked country just east of Türkiye, south of Georgia and north of Iran.",
+    "fact": "At Geghard Monastery in the upper Azat Valley, medieval builders cut entire churches and tombs into the rock of the mountainside.",
+    "source": "https://whc.unesco.org/en/list/960/"
+  },
+  {
+    "id": "031",
+    "name": "Azerbaijan",
+    "point": [47.8, 40.4],
+    "clue": "Follow the west coast of the Caspian Sea south from Russia to the country just above Iran.",
+    "fact": "At Gobustan, thousands of engravings cover boulders above a dry plain. Nearby caves sheltered people during a wetter period after the last ice age.",
+    "source": "https://whc.unesco.org/en/list/1076/"
+  },
+  {
+    "id": "048",
+    "name": "Bahrain",
+    "point": [50.56, 26.05],
+    "clue": "Look for a small group of islands in the Persian Gulf between Saudi Arabia and Qatar.",
+    "fact": "Pearling boats once sailed from the southern tip of Muharraq Island to offshore oyster beds. The trade helped shape the Gulf economy for centuries.",
+    "source": "https://whc.unesco.org/en/list/1364/"
+  },
+  {
+    "id": "050",
+    "name": "Bangladesh",
+    "point": [89.9, 24.2],
+    "clue": "Find the country at the northern end of the Bay of Bengal with India on three sides.",
+    "fact": "Where the Ganges, Brahmaputra and Meghna rivers meet the sea, tides flow between the islands of the Sundarbans. Bengal tigers roam the mangrove forests here.",
+    "source": "https://whc.unesco.org/en/list/798/"
+  },
+  {
+    "id": "064",
+    "name": "Bhutan",
+    "point": [90.5, 27.5],
+    "clue": "Of the two Himalayan countries tucked between India and China, choose the smaller one to the east.",
+    "fact": "Water from mountain rivers turns turbines to generate electricity. The country earns income by selling some of that power to neighboring India.",
+    "source": "https://www.worldbank.org/en/country/bhutan/overview"
+  },
+  {
+    "id": "096",
+    "name": "Brunei",
+    "point": [114.65, 4.55],
+    "clue": "On Borneo’s north coast, look for two small pieces of land separated by a strip of Malaysia.",
+    "fact": "In Kampong Ayer, people live in houses on stilts over the river. Wooden paths and bridges connect the homes above the water.",
+    "source": "https://www.bruneitourism.com/bruneiplaces/kampong-ayer/"
+  },
+  {
+    "id": "116",
+    "name": "Cambodia",
+    "point": [104.9, 12.6],
+    "clue": "Find the country south of Laos with a short stretch of coast between Thailand and Vietnam.",
+    "fact": "Beyond the temple of Angkor Wat lie canals, huge reservoirs and the ruins of several cities that once served as capitals of the Khmer Empire.",
+    "source": "https://whc.unesco.org/en/list/668/"
+  },
+  {
+    "id": "156",
+    "name": "China",
+    "point": [104.5, 35.6],
+    "clue": "Find the vast country stretching from the Himalayas to the Pacific coast, directly south of Mongolia.",
+    "fact": "By the 1200s, the Grand Canal linked five major river basins. Boats could carry grain across more than 2,000 kilometers of human-made waterways.",
+    "source": "https://whc.unesco.org/en/list/1443/"
+  },
+  {
+    "id": "196",
+    "name": "Cyprus",
+    "point": [33.16, 34.92],
+    "clue": "Look south of Türkiye for an island with a long pointed tip in the eastern Mediterranean.",
+    "fact": "Thousands of years ago, villagers at Choirokoitia built round houses out of stone and mud brick. The houses had flat roofs, and walls protected the village.",
+    "source": "https://whc.unesco.org/en/list/848/"
+  },
+  {
+    "id": "268",
+    "name": "Georgia",
+    "point": [43.6, 42.1],
+    "clue": "Follow the eastern shore of the Black Sea to the country between Russia and Türkiye.",
+    "fact": "In the isolated mountain villages of Upper Svaneti, families lived in stone tower houses that doubled as defensive posts when attackers came.",
+    "source": "https://whc.unesco.org/en/list/709/"
+  },
+  {
+    "id": "356",
+    "name": "India",
+    "point": [78.5, 22.7],
+    "clue": "Find the large country between Pakistan and Bangladesh whose triangular peninsula points south toward Sri Lanka.",
+    "fact": "In the southern state of Tamil Nadu, the Nilgiri Mountain Railway climbs from 326 meters to over 2,200 meters in just 46 kilometers of track.",
+    "source": "https://whc.unesco.org/en/list/944/"
+  },
+  {
+    "id": "360",
+    "name": "Indonesia",
+    "point": [113.8, -1.6],
+    "clue": "Trace the long chain of islands along the equator from Sumatra to western New Guinea, north of Australia.",
+    "fact": "On Bali, farmers cooperate to direct water through canals to terraced rice fields. Water temples help organize this system, known as subak.",
+    "source": "https://whc.unesco.org/en/list/1194/"
+  },
+  {
+    "id": "364",
+    "name": "Iran",
+    "point": [54.5, 32.4],
+    "clue": "Find the large country stretching from the southern shore of the Caspian Sea to the Persian Gulf.",
+    "fact": "Farmers in dry regions tap groundwater with tunnels called qanats. The tunnels slope gently downhill so gravity carries water for kilometers without a pump.",
+    "source": "https://whc.unesco.org/en/list/1506/"
+  },
+  {
+    "id": "368",
+    "name": "Iraq",
+    "point": [43.8, 33.2],
+    "clue": "Look between Syria and Iran for a country with a tiny stretch of coast on the Persian Gulf.",
+    "fact": "The Tigris and Euphrates feed vast marshes in the hot, dry south. Ancient Sumerian cities such as Ur grew in this watery landscape.",
+    "source": "https://whc.unesco.org/en/list/1481/"
+  },
+  {
+    "id": "376",
+    "name": "Israel",
+    "point": [34.8, 31.25],
+    "clue": "Follow the Mediterranean coast south from Lebanon to the narrow country that reaches Egypt’s Sinai Peninsula.",
+    "fact": "Caravans once crossed the Negev Desert carrying frankincense and myrrh from southern Arabia to the Mediterranean. Irrigation allowed people to farm along the trade route.",
+    "source": "https://whc.unesco.org/en/list/1107/"
+  },
+  {
+    "id": "392",
+    "name": "Japan",
+    "point": [138.1, 36.1],
+    "clue": "Look for the arc of islands in the Pacific just east of the Korean Peninsula.",
+    "fact": "Artists made Mount Fuji famous overseas through woodblock prints in the 1800s. Some show the volcano from beaches lined with pine trees.",
+    "source": "https://whc.unesco.org/en/list/1418/"
+  },
+  {
+    "id": "400",
+    "name": "Jordan",
+    "point": [36.8, 31.1],
+    "clue": "Look immediately east of the Dead Sea for a country with a tiny outlet to the Red Sea.",
+    "fact": "At Petra, the Nabataeans carved parts of their city directly into the rock. Caravans met here on routes linking Arabia, Egypt and Syria.",
+    "source": "https://whc.unesco.org/en/list/326/"
+  },
+  {
+    "id": "398",
+    "name": "Kazakhstan",
+    "point": [67.5, 48.3],
+    "clue": "Find the broad country south of Russia that stretches from the Caspian Sea east to China.",
+    "fact": "The lakes of Saryarka are rest stops for waterbirds crossing the northern grasslands. Some fly from Africa or South Asia to breed in Siberia.",
+    "source": "https://whc.unesco.org/en/list/1102/"
+  },
+  {
+    "id": "414",
+    "name": "Kuwait",
+    "point": [47.5, 29.3],
+    "clue": "Look at the northwestern end of the Persian Gulf for a small country between Iraq and Saudi Arabia.",
+    "fact": "A deep indentation in the coast forms a sheltered bay. The capital and its port sit on the bay’s southern shore.",
+    "source": "https://www.worldatlas.com/maps/kuwait"
+  },
+  {
+    "id": "417",
+    "name": "Kyrgyzstan",
+    "point": [74.6, 41.5],
+    "clue": "Find the mountainous country just south of Kazakhstan, between Uzbekistan to the west and China to the east.",
+    "fact": "The five peaks of Sulaiman-Too rise above the city of Osh. For centuries, travelers used this sacred mountain as a landmark where Silk Road routes met.",
+    "source": "https://whc.unesco.org/en/list/1230/"
+  },
+  {
+    "id": "418",
+    "name": "Laos",
+    "point": [102.6, 19.7],
+    "clue": "Find the landlocked country between Thailand and Vietnam, stretching south from China to Cambodia.",
+    "fact": "The Mekong and Nam Khan rivers meet at Luang Prabang. The old town occupies the narrow finger of land between the two rivers, ringed by mountains.",
+    "source": "https://whc.unesco.org/en/list/479/"
+  },
+  {
+    "id": "422",
+    "name": "Lebanon",
+    "point": [35.87, 33.87],
+    "clue": "Look for a short stretch of Mediterranean coast immediately north of Israel, with Syria wrapping around it.",
+    "fact": "The inland city of Baalbek was once known by the Greek name Heliopolis. In Roman times, thousands of pilgrims traveled there to worship Jupiter.",
+    "source": "https://whc.unesco.org/en/list/294/"
+  },
+  {
+    "id": "458",
+    "name": "Malaysia",
+    "point": [102.2, 4.15],
+    "clue": "Look for two parts separated by the South China Sea, one below Thailand and one on northern Borneo.",
+    "fact": "Beneath the rainforest at Gunung Mulu on Borneo, explorers have mapped hundreds of kilometers of caves. Millions of bats and small birds called swiftlets shelter inside.",
+    "source": "https://whc.unesco.org/en/list/1013/"
+  },
+  {
+    "id": "462",
+    "name": "Maldives",
+    "point": [73.509, 4.175],
+    "clue": "Look southwest of India’s southern tip for a dotted line of tiny islands running north to south.",
+    "fact": "The islands form two chains of coral rings called atolls. The country stretches across the equator, yet all its dry land together covers about 300 square kilometers.",
+    "source": "https://visitmaldives.com/en/maldives/geography"
+  },
+  {
+    "id": "496",
+    "name": "Mongolia",
+    "point": [103.8, 46.6],
+    "clue": "Find the wide landlocked country with Russia along its northern edge and China on every other side.",
+    "fact": "Pastures line both banks of the Orkhon River. Among those grazing lands lie the ruins of Karakorum, once the capital of the Mongol Empire.",
+    "source": "https://whc.unesco.org/en/list/1081/"
+  },
+  {
+    "id": "104",
+    "name": "Myanmar",
+    "point": [96.1, 21.3],
+    "clue": "Follow the Bay of Bengal east from Bangladesh to the country with a long coastal tail beside Thailand.",
+    "fact": "Where the Ayeyarwady River bends across the central plain, the ancient city of Bagan spreads out in a landscape of Buddhist temples and monasteries.",
+    "source": "https://whc.unesco.org/en/list/1588/"
+  },
+  {
+    "id": "524",
+    "name": "Nepal",
+    "point": [84.1, 28.3],
+    "clue": "Find the long, narrow strip of the Himalayas between India and China, west of Bhutan.",
+    "fact": "Mount Everest towers over Sagarmatha National Park. The park also includes deep valleys and glaciers, and its wildlife ranges from snow leopards to red pandas.",
+    "source": "https://whc.unesco.org/en/list/120/"
+  },
+  {
+    "id": "408",
+    "name": "North Korea",
+    "point": [126.6, 39.9],
+    "clue": "Find the northern half of the peninsula west of Japan, bordering China and a short stretch of Russia.",
+    "fact": "Paintings inside ancient tombs show everyday life in the Koguryo kingdom, which once extended across parts of both the peninsula and northeastern China.",
+    "source": "https://whc.unesco.org/en/list/1091/"
+  },
+  {
+    "id": "512",
+    "name": "Oman",
+    "point": [56.4, 20.6],
+    "clue": "Look at the southeastern corner of the Arabian Peninsula, facing the open sea east of Yemen.",
+    "fact": "Villages share water from springs and underground sources through channels called aflaj. Water was so valuable that people built watchtowers to guard the channels.",
+    "source": "https://whc.unesco.org/en/list/1207/"
+  },
+  {
+    "id": "586",
+    "name": "Pakistan",
+    "point": [69.6, 30.1],
+    "clue": "Follow the Indus River south to the Arabian Sea through the country immediately west of India.",
+    "fact": "Over 4,000 years ago, builders in the Indus Valley laid out the city of Mohenjo-daro with a carefully planned lower town and a raised citadel.",
+    "source": "https://whc.unesco.org/en/list/138/"
+  },
+  {
+    "id": "275",
+    "name": "Palestine",
+    "point": [35.25, 32.04],
+    "clue": "Look for the West Bank beside Jordan and the separate Gaza Strip on the Mediterranean beside Egypt.",
+    "fact": "At Battir in the West Bank, stone terraces turn hillsides into fields. Farmers irrigate some terraces for vegetables and grow olives and grapes on the dry ones.",
+    "source": "https://whc.unesco.org/en/list/1492/"
+  },
+  {
+    "id": "608",
+    "name": "Philippines",
+    "point": [121.05, 16.3],
+    "clue": "Find the cluster of Pacific islands east of Vietnam, stretching from just south of Taiwan toward Borneo.",
+    "fact": "In the northern mountains, Ifugao farmers shaped slopes into giant steps for growing rice. The edges of the fields trace the curves of the hills.",
+    "source": "https://whc.unesco.org/en/list/722/"
+  },
+  {
+    "id": "634",
+    "name": "Qatar",
+    "point": [51.2, 25.3],
+    "clue": "Look for the small thumb of land sticking north from Saudi Arabia into the Persian Gulf.",
+    "fact": "At Al Zubarah, windblown desert sand helped preserve the remains of a walled port where pearl merchants once traded across the Indian Ocean.",
+    "source": "https://whc.unesco.org/en/list/1402/"
+  },
+  {
+    "id": "682",
+    "name": "Saudi Arabia",
+    "point": [44.5, 24],
+    "clue": "Find the country covering most of the Arabian Peninsula, with the Red Sea on its western side.",
+    "fact": "At the ancient caravan city of Hegra, the Nabataeans dug wells into rocky ground to grow crops. They also carved elaborate tombs into the rock.",
+    "source": "https://whc.unesco.org/en/list/1293/"
+  },
+  {
+    "id": "702",
+    "name": "Singapore",
+    "point": [103.82, 1.35],
+    "clue": "Look just off the southern tip of the Malay Peninsula for a tiny island city facing Indonesia.",
+    "fact": "Research in the city’s Botanic Gardens changed what farmers grew far beyond the island. Scientists there helped spread rubber cultivation across Southeast Asia.",
+    "source": "https://whc.unesco.org/en/list/1483/"
+  },
+  {
+    "id": "410",
+    "name": "South Korea",
+    "point": [127.8, 36.3],
+    "clue": "Look across the sea west of Japan for the lower half of the peninsula extending from northeastern China.",
+    "fact": "On Jeju Island, ancient lava flows left tunnels underground. In some of these caves, colorful mineral deposits coat the ceilings and floors between dark lava walls.",
+    "source": "https://whc.unesco.org/en/list/1264/"
+  },
+  {
+    "id": "144",
+    "name": "Sri Lanka",
+    "point": [80.7, 7.6],
+    "clue": "Find the teardrop-shaped island just southeast of India’s southern tip, across a narrow stretch of sea.",
+    "fact": "At Sigiriya, a fifth-century king built his capital on the slopes and summit of a granite rock rising about 180 meters above the forest.",
+    "source": "https://whc.unesco.org/en/list/202/"
+  },
+  {
+    "id": "760",
+    "name": "Syria",
+    "point": [38.5, 35],
+    "clue": "Find the country directly south of Türkiye that stretches from the Mediterranean coast east to Iraq.",
+    "fact": "The desert oasis of Palmyra became a wealthy stop for caravans. Its ancient buildings combine local traditions with architectural ideas from Greece, Rome and Persia.",
+    "source": "https://whc.unesco.org/en/list/23/"
+  },
+  {
+    "id": "762",
+    "name": "Tajikistan",
+    "point": [71, 38.6],
+    "clue": "Look above Afghanistan’s thin eastern arm for a mountainous country that also touches western China.",
+    "fact": "Several great mountain ranges meet in the Pamirs. In the national park alone, researchers have counted over a thousand glaciers and hundreds of lakes.",
+    "source": "https://whc.unesco.org/en/list/1252/"
+  },
+  {
+    "id": "764",
+    "name": "Thailand",
+    "point": [101, 15.6],
+    "clue": "Find the country west of Cambodia with a long, narrow southern arm reaching down to Malaysia.",
+    "fact": "The old capital of Ayutthaya stood on an island surrounded by three rivers. Those waterways connected the inland city to the sea and international trade.",
+    "source": "https://whc.unesco.org/en/list/576/"
+  },
+  {
+    "id": "626",
+    "name": "Timor-Leste",
+    "point": [125.75, -8.8],
+    "clue": "Look northwest of Australia for the eastern half of a long island shared with Indonesia.",
+    "fact": "Oecusse lies on the north coast of the island’s western half. Indonesia surrounds it on land, so a ferry links it to the capital, Dili.",
+    "source": "https://www.timorleste.tl/destinations/oecusse"
+  },
+  {
+    "id": "792",
+    "name": "Türkiye",
+    "point": [35.2, 39],
+    "clue": "Look for the broad peninsula between the Black Sea and the Mediterranean, with a small extension into Europe.",
+    "fact": "In Cappadocia, erosion shaped the landscape around Göreme. People carved homes and churches into the rock and even built entire towns underground.",
+    "source": "https://whc.unesco.org/en/list/357/"
+  },
+  {
+    "id": "795",
+    "name": "Turkmenistan",
+    "point": [59.3, 39.2],
+    "clue": "Follow the eastern shore of the Caspian Sea south from Kazakhstan to the country just north of Iran.",
+    "fact": "The oasis of Merv supported a city along the Silk Road. Archaeologists have found traces of people living in the oasis across 4,000 years.",
+    "source": "https://whc.unesco.org/en/list/886/"
+  },
+  {
+    "id": "784",
+    "name": "United Arab Emirates",
+    "point": [54.3, 23.8],
+    "clue": "Find the country on the Persian Gulf with Saudi Arabia to its south and Oman to its east.",
+    "fact": "People settled around the desert oases of Al Ain thousands of years ago. At Hili, archaeologists found an irrigation system dating to the Iron Age.",
+    "source": "https://whc.unesco.org/en/list/1343/"
+  },
+  {
+    "id": "860",
+    "name": "Uzbekistan",
+    "point": [64.5, 41.7],
+    "clue": "Look south of Kazakhstan for a landlocked country that narrows eastward between Kyrgyzstan and Tajikistan.",
+    "fact": "In Samarkand, the remains of Ulugh Beg’s observatory survive alongside mosques and schools. The city flourished as a meeting place for cultures in the 1300s and 1400s.",
+    "source": "https://whc.unesco.org/en/list/603/"
+  },
+  {
+    "id": "704",
+    "name": "Vietnam",
+    "point": [105.3, 21.3],
+    "clue": "Trace the long S-shaped coast running south from China along the eastern side of Laos and Cambodia.",
+    "fact": "Near the mouth of the Thu Bon River, Hoi An grew into a trading port. Its buildings and street layout still show how overseas merchants influenced the town.",
+    "source": "https://whc.unesco.org/en/list/948/"
+  },
+  {
+    "id": "887",
+    "name": "Yemen",
+    "point": [47.5, 15.8],
+    "clue": "Look at the southwestern corner of the Arabian Peninsula, across a narrow strait from the Horn of Africa.",
+    "fact": "In Shibam, people built tall, narrow houses from sun-dried mud bricks. The towers stand close together inside the city walls above the Hadramaut Valley.",
+    "source": "https://whc.unesco.org/en/list/192/"
+  }
+]

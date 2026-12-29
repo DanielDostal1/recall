@@ -1,0 +1,282 @@
+[
+  {
+    "id": "028",
+    "name": "Antigua and Barbuda",
+    "point": [-61.79, 17.07],
+    "clue": "Look just north of Guadeloupe in the eastern Caribbean for two islands lined up north to south.",
+    "fact": "On Antigua, volcanic rock rises nearly 400 metres above the sea. Farther north, a broad lagoon cuts into the low, flat coral island of Barbuda.",
+    "source": "https://thecommonwealth.org/our-member-countries/antigua-and-barbuda"
+  },
+  {
+    "id": "032",
+    "name": "Argentina",
+    "point": [-64.2, -34.5],
+    "clue": "Follow the Atlantic coast south from Uruguay, keeping the long, narrow strip of Chile to your west.",
+    "fact": "The Pampas are fertile plains east of the Andes. The gauchos who herded cattle there became a symbol of life on the open grasslands.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/argentina"
+  },
+  {
+    "id": "044",
+    "name": "Bahamas",
+    "point": [-78.03, 24.7],
+    "clue": "Trace the chain of islands stretching southeast from Florida, just north of Cuba.",
+    "fact": "The chain includes nearly 700 coral islands, most of them low and flat. Only about 30 have permanent residents, so most of the dots on a detailed map are uninhabited.",
+    "source": "https://thecommonwealth.org/our-member-countries/bahamas"
+  },
+  {
+    "id": "052",
+    "name": "Barbados",
+    "point": [-59.55, 13.16],
+    "clue": "Find the lone island sticking out into the Atlantic east of Saint Vincent and southeast of Saint Lucia.",
+    "fact": "Coral reefs surround the island. Inland, the land rises in broad steps like a staircase to Mount Hillaby, 336 metres above the sea.",
+    "source": "https://thecommonwealth.org/our-member-countries/barbados"
+  },
+  {
+    "id": "084",
+    "name": "Belize",
+    "point": [-88.7, 17.15],
+    "clue": "Follow Mexico’s Caribbean coast south to the narrow strip of land just east of Guatemala.",
+    "fact": "More than half the land lies under tropical forest. The landscape ranges from swamps along the Caribbean shore to low mountains in the south.",
+    "source": "https://thecommonwealth.org/our-member-countries/belize"
+  },
+  {
+    "id": "068",
+    "name": "Bolivia",
+    "point": [-64.9, -16.9],
+    "clue": "Of South America’s two landlocked countries, choose the one touching Peru and Chile.",
+    "fact": "The southwest holds a vast salt flat called Salar de Uyuni. Elsewhere, a hike downhill from the Andes can take you into the Amazon rainforest.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/bolivia"
+  },
+  {
+    "id": "076",
+    "name": "Brazil",
+    "point": [-52, -11],
+    "clue": "Look for the huge bulge of South America that reaches east into the Atlantic.",
+    "fact": "Trace its inland border on a map and you’ll pass every other country in South America except two: Chile and Ecuador.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/brazil"
+  },
+  {
+    "id": "124",
+    "name": "Canada",
+    "point": [-107, 55],
+    "clue": "Find the broad stretch of North America between Alaska and the rest of the mainland United States.",
+    "fact": "Its coastline touches three oceans: the Pacific, the Atlantic and the Arctic. In the far north, the mainland gives way to hundreds of Arctic islands.",
+    "source": "https://thecommonwealth.org/our-member-countries/canada"
+  },
+  {
+    "id": "152",
+    "name": "Chile",
+    "point": [-71.25, -35.3],
+    "clue": "Find the long, narrow country between Argentina and the Pacific, along the western side of the Andes.",
+    "fact": "Before the Panama Canal opened, ships crossing between oceans often rounded Cape Horn in the far south. Sailors there faced powerful winds and dangerous waves.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/chile"
+  },
+  {
+    "id": "170",
+    "name": "Colombia",
+    "point": [-73.5, 4.3],
+    "clue": "Start in Panama and cross into the northwest corner of South America.",
+    "fact": "You can travel from tropical beaches to snow-covered volcanoes without leaving the country. East of the Andes, the mountains open onto wide grasslands called Los Llanos.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/colombia"
+  },
+  {
+    "id": "188",
+    "name": "Costa Rica",
+    "point": [-84.2, 10.1],
+    "clue": "Follow Central America south from Nicaragua and stop just before the land bends east into Panama.",
+    "fact": "The first rains of the season bring a burst of flowers to the tropical dry forests. Elsewhere in the country, rainforests stay humid year-round.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/costa-rica"
+  },
+  {
+    "id": "192",
+    "name": "Cuba",
+    "point": [-79.6, 22.1],
+    "clue": "Find the long, curved island south of Florida and north of Jamaica.",
+    "fact": "The island measures roughly 1,200 kilometres from tip to tip. In many places, crossing it from the north coast to the south takes you just 100 kilometres.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/cuba"
+  },
+  {
+    "id": "212",
+    "name": "Dominica",
+    "point": [-61.36, 15.43],
+    "clue": "In the eastern Caribbean island chain, find the island between Guadeloupe to the north and Martinique to the south.",
+    "fact": "In Morne Trois Pitons National Park, the trail to Boiling Lake passes bubbling mud and vents where steam escapes from the ground.",
+    "source": "https://discoverdominica.com/en/places/5/boiling-lake"
+  },
+  {
+    "id": "214",
+    "name": "Dominican Republic",
+    "point": [-70.5, 18.9],
+    "clue": "Find the island of Hispaniola between Cuba and Puerto Rico and choose the larger, eastern part.",
+    "fact": "Between 2004 and 2011, Lake Enriquillo more than doubled in area. As its shoreline moved outward, salty water flooded homes and fields.",
+    "source": "https://science.nasa.gov/photojournal/lake-enriquillo-dominican-republic/"
+  },
+  {
+    "id": "218",
+    "name": "Ecuador",
+    "point": [-78.4, -1.6],
+    "clue": "Look on South America’s Pacific coast for the small country tucked between Colombia and Peru.",
+    "fact": "The equator gives the country its name, though most of its land lies south of that line. Its Galápagos Islands sit about 960 kilometres offshore.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/ecuador"
+  },
+  {
+    "id": "222",
+    "name": "El Salvador",
+    "point": [-88.9, 13.73],
+    "clue": "Find the small country on the Pacific coast of Central America between Guatemala and Honduras.",
+    "fact": "Every other country in Central America has a Caribbean shore. This mountainous country, nicknamed the Land of Volcanoes, faces only the Pacific.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/el-salvador"
+  },
+  {
+    "id": "308",
+    "name": "Grenada",
+    "point": [-61.68, 12.12],
+    "clue": "Trace the small islands south from Saint Vincent to the larger island just northwest of Trinidad.",
+    "fact": "Volcanoes built the main island. A mountain ridge runs down its length from north to south, with steep valleys cutting into its sides and rainforest covering large areas.",
+    "source": "https://thecommonwealth.org/our-member-countries/grenada"
+  },
+  {
+    "id": "320",
+    "name": "Guatemala",
+    "point": [-90.4, 15.5],
+    "clue": "Follow Mexico’s Pacific coast southeast to the first country across the border, directly west of Belize.",
+    "fact": "An eruption more than 84,000 years ago caused a volcano to collapse. Water filled the huge hollow, called a caldera, forming Lake Atitlán.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/guatemala"
+  },
+  {
+    "id": "328",
+    "name": "Guyana",
+    "point": [-58.5, 5.2],
+    "clue": "Follow South America’s Atlantic coast east from Venezuela to the first country, just before Suriname.",
+    "fact": "Most people live on a narrow strip of low ground beside the ocean. Inland, the landscape rises into forested hills and high grasslands.",
+    "source": "https://thecommonwealth.org/our-member-countries/guyana"
+  },
+  {
+    "id": "332",
+    "name": "Haiti",
+    "point": [-72.24, 19.16],
+    "clue": "Choose the western side of Hispaniola, where two arms of land reach toward Cuba and Jamaica.",
+    "fact": "The Taíno name Hayti means “land of mountains.” In the southeast, Pic la Selle rises more than 2,700 metres above the Caribbean.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/haiti"
+  },
+  {
+    "id": "340",
+    "name": "Honduras",
+    "point": [-86.6, 14.8],
+    "clue": "Find the long north-facing Caribbean coast between Guatemala and Nicaragua.",
+    "fact": "A coral reef rings the island of Roatán off the northern coast. Across the mountainous mainland to the south, the country also has a short stretch of Pacific shoreline.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/honduras"
+  },
+  {
+    "id": "388",
+    "name": "Jamaica",
+    "point": [-77.3, 18.15],
+    "clue": "Look for the oval island directly south of Cuba and west of Haiti.",
+    "fact": "Forests and swift streams helped give the island its name. Xaymaca, the Taíno name for the island, is often translated as “land of wood and water.”",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/jamaica"
+  },
+  {
+    "id": "484",
+    "name": "Mexico",
+    "point": [-102.4, 23.8],
+    "clue": "Look south of the United States for a country with a long, thin peninsula hanging off its west coast.",
+    "fact": "Two mountain ranges flank the Central Plateau. Their Spanish names tell you which is which: Sierra Madre Occidental lies to the west and Sierra Madre Oriental to the east.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/mexico"
+  },
+  {
+    "id": "558",
+    "name": "Nicaragua",
+    "point": [-85.3, 12.9],
+    "clue": "Find the country between Honduras and Costa Rica, with a large lake near its Pacific coast.",
+    "fact": "Volcanoes supply a source of power here. Water heated deep underground turns to steam, which people use to generate electricity.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/nicaragua"
+  },
+  {
+    "id": "591",
+    "name": "Panama",
+    "point": [-80.7, 8.45],
+    "clue": "Find the narrow S-shaped strip of land connecting Costa Rica to Colombia.",
+    "fact": "When the canal opened in 1914, ships gained a shortcut between the Atlantic and Pacific. They could cross the narrow land bridge instead of sailing around South America.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/panama"
+  },
+  {
+    "id": "600",
+    "name": "Paraguay",
+    "point": [-58.4, -23.1],
+    "clue": "Look inland just south of Bolivia for the country between Brazil and Argentina.",
+    "fact": "The Paraguay River separates two landscapes. The broad Chaco plain to the west and the hills to the east both slope toward the river.",
+    "source": "https://countrystudies.us/paraguay/22.htm"
+  },
+  {
+    "id": "604",
+    "name": "Peru",
+    "point": [-75.2, -10.2],
+    "clue": "Follow South America’s Pacific coast from Ecuador down to the northern tip of Chile.",
+    "fact": "A narrow desert runs for about 2,500 kilometres along the coast. More than half the population lives in that dry strip, which includes the capital, Lima.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/peru"
+  },
+  {
+    "id": "659",
+    "name": "Saint Kitts and Nevis",
+    "point": [-62.78, 17.32],
+    "clue": "Look west of Antigua for two close islands, with the smaller round one just southeast of the larger one.",
+    "fact": "Volcanoes built both mountainous islands. Many beaches on Saint Kitts have black sand, while Nevis has silvery beaches fringed by coral reefs.",
+    "source": "https://thecommonwealth.org/our-member-countries/st-kitts-and-nevis"
+  },
+  {
+    "id": "662",
+    "name": "Saint Lucia",
+    "point": [-60.97, 13.9],
+    "clue": "Follow the eastern Caribbean island chain one step south from Martinique, stopping before Saint Vincent.",
+    "fact": "Volcanic activity built a ridge of mountains down the middle of the island. You can still see evidence of underground heat in its bubbling sulphur springs.",
+    "source": "https://thecommonwealth.org/our-member-countries/saint-lucia"
+  },
+  {
+    "id": "670",
+    "name": "Saint Vincent and the Grenadines",
+    "point": [-61.19, 13.25],
+    "clue": "Find the island southwest of Saint Lucia with a trail of smaller islands pointing toward Grenada.",
+    "fact": "A national boundary cuts across that trail. The northern islands belong to Saint Vincent and the Grenadines, while the southern islands belong to Grenada.",
+    "source": "https://thecommonwealth.org/our-member-countries/st-vincent-and-grenadines"
+  },
+  {
+    "id": "740",
+    "name": "Suriname",
+    "point": [-55.9, 4.2],
+    "clue": "On the northern coast of South America, look between Guyana to the west and French Guiana to the east.",
+    "fact": "Forests cover more than nine tenths of the land. Along the coast, flooding poses a particular danger to cities such as the capital, Paramaribo.",
+    "source": "https://www.worldbank.org/en/country/suriname/overview"
+  },
+  {
+    "id": "780",
+    "name": "Trinidad and Tobago",
+    "point": [-61.3, 10.45],
+    "clue": "Look just off Venezuela’s northeastern tip for a large, roughly square island and a smaller one to its northeast.",
+    "fact": "Three mountain ranges cross Trinidad, the larger island. Tobago has a single mountain range, with coral reefs off its shores.",
+    "source": "https://thecommonwealth.org/our-member-countries/trinidad-and-tobago"
+  },
+  {
+    "id": "840",
+    "name": "United States",
+    "point": [-98.5, 39.5],
+    "clue": "Find the broad band of North America stretching from the Pacific to the Atlantic between Canada and Mexico.",
+    "fact": "Rain falling in parts of 31 states and two Canadian provinces can reach the same river. The Mississippi and its tributaries drain this vast area.",
+    "source": "https://www.nps.gov/miss/riverfacts.htm"
+  },
+  {
+    "id": "858",
+    "name": "Uruguay",
+    "point": [-56, -32.8],
+    "clue": "Find the small country on the Atlantic coast tucked between southern Brazil and Argentina.",
+    "fact": "Low, rolling hills and wooded valleys cover much of the land. Even the summit of Cerro Catedral, the country’s highest point, stands just 514 metres above sea level.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/uruguay"
+  },
+  {
+    "id": "862",
+    "name": "Venezuela",
+    "point": [-66.3, 7.6],
+    "clue": "Follow the Caribbean coast east from Colombia to the country directly south of Trinidad.",
+    "fact": "In Canaima National Park, water spills over the rim of a flat-topped mountain called Auyán-tepui. The main plunge at Angel Falls measures 807 metres.",
+    "source": "https://www.guinnessworldrecords.com/world-records/highest-waterfall"
+  }
+]

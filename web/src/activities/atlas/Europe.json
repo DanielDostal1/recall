@@ -1,0 +1,354 @@
+[
+  {
+    "id": "008",
+    "name": "Albania",
+    "point": [20.02, 41.15],
+    "clue": "Look across the water from the heel of Italy’s boot for the narrow coastal country just north of Greece.",
+    "fact": "Follow the coast south and you pass from one sea to another. The low shores of the Adriatic give way to mountains along the Ionian Sea.",
+    "source": "https://akt.gov.al/wp-content/uploads/2019/06/NATURE-AND-ADVENTURE-compressed.pdf"
+  },
+  {
+    "id": "020",
+    "name": "Andorra",
+    "point": [1.57, 42.54],
+    "clue": "Look for a tiny country in the eastern Pyrenees, between Spain and France near the Mediterranean end of their border.",
+    "fact": "The Madriu-Perafita-Claror Valley alone covers nearly a tenth of the country. Stone paths and terraced fields mark this landscape carved by ice.",
+    "source": "https://whc.unesco.org/en/list/1160/"
+  },
+  {
+    "id": "040",
+    "name": "Austria",
+    "point": [14.2, 47.55],
+    "clue": "Find the long Alpine country just south of Germany that narrows to a thin tail pointing west toward Switzerland.",
+    "fact": "Between 1848 and 1854, workers built 14 tunnels and 16 viaducts to carry trains over the Semmering mountain pass.",
+    "source": "https://whc.unesco.org/en/list/785/"
+  },
+  {
+    "id": "112",
+    "name": "Belarus",
+    "point": [28, 53.55],
+    "clue": "Find the landlocked country directly north of Ukraine, between Poland and Russia.",
+    "fact": "European bison roam the Białowieża Forest on both sides of the Polish border. Rain falling here can drain toward two distant seas, the Baltic and the Black Sea.",
+    "source": "https://whc.unesco.org/en/list/33/"
+  },
+  {
+    "id": "056",
+    "name": "Belgium",
+    "point": [4.67, 50.65],
+    "clue": "Follow the North Sea coast northeast from France to the small country just before the Netherlands.",
+    "fact": "The land rises from near sea level to the wooded Ardennes plateau. Even the highest point there, Botrange, falls just short of 700 meters.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/belgium"
+  },
+  {
+    "id": "070",
+    "name": "Bosnia and Herzegovina",
+    "point": [17.8, 44.1],
+    "clue": "Look across the Adriatic from Italy for the roughly triangular country tucked inside Croatia’s crescent.",
+    "fact": "It looks landlocked at first glance. Beyond the mountains, a narrow strip of land reaches the Adriatic Sea between two stretches of Croatian coast.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/bosnia-and-herzegovina"
+  },
+  {
+    "id": "100",
+    "name": "Bulgaria",
+    "point": [25.2, 42.6],
+    "clue": "Follow the Black Sea’s western shore south from Romania to the country just north of Türkiye.",
+    "fact": "The Rose Valley south of the Balkan Mountains is actually two river valleys. Growers there harvest roses for the oil in their petals.",
+    "source": "https://www.visitplovdiv.com/en/node/544"
+  },
+  {
+    "id": "191",
+    "name": "Croatia",
+    "point": [15.45, 44.75],
+    "clue": "Trace the long crescent opposite Italy that wraps around Bosnia and Herzegovina to the west and north.",
+    "fact": "The two arms of the crescent have very different landscapes. Mountains rise beside the island-studded Adriatic coast, while flat plains stretch along the Hungarian border.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/croatia"
+  },
+  {
+    "id": "203",
+    "name": "Czechia",
+    "point": [15.45, 49.8],
+    "clue": "Look for the country that bulges west into Germany between Poland to the north and Austria to the south.",
+    "fact": "A flood wrecked Prague’s Judith Bridge in 1342. Fifteen years later, work began on its replacement across the Vltava River, the Charles Bridge.",
+    "source": "https://prague.eu/en/objevujte/charles-bridge-karluv-most/"
+  },
+  {
+    "id": "208",
+    "name": "Denmark",
+    "point": [9.3, 56.15],
+    "clue": "Find the peninsula pointing north from Germany and the islands that almost bridge the gap to Sweden.",
+    "fact": "The border with Germany cuts across the Jutland Peninsula. The land north of that line forms the mainland of a country with more than 400 islands.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/denmark"
+  },
+  {
+    "id": "233",
+    "name": "Estonia",
+    "point": [25.6, 58.7],
+    "clue": "Look across the water from Finland’s south coast for the Baltic country just north of Latvia and west of Russia.",
+    "fact": "Many streets in Tallinn’s Old Town still follow routes laid out when the city belonged to a medieval trading network called the Hanseatic League.",
+    "source": "https://www.visittallinn.ee/eng/visitor/ideas-tips/tips-and-guides/tallinn-old-town"
+  },
+  {
+    "id": "246",
+    "name": "Finland",
+    "point": [26.3, 63.1],
+    "clue": "Follow the Baltic Sea to its northern end and look on the eastern shore, between Sweden and Russia.",
+    "fact": "The “land of a thousand lakes” has more than 180,000. One of them, Lake Saimaa, is home to a rare seal that lives in fresh water.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/finland"
+  },
+  {
+    "id": "250",
+    "name": "France",
+    "point": [2.4, 46.7],
+    "clue": "Find the broad, roughly hexagonal country north of Spain with coasts on both the Atlantic and the Mediterranean.",
+    "fact": "Wide plains give farmers fertile ground in the north and west. In the south, extinct volcanoes rise from the plateau called the Massif Central.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/france"
+  },
+  {
+    "id": "276",
+    "name": "Germany",
+    "point": [10.4, 51.1],
+    "clue": "Look directly south of Denmark for the large country between France and Poland.",
+    "fact": "A journey inland from the North Sea starts on a broad, flat plain. Farther south, the Rhine, Main and Danube carve valleys through wooded hills.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/germany"
+  },
+  {
+    "id": "300",
+    "name": "Greece",
+    "point": [22.1, 39.55],
+    "clue": "Look east of Italy for a jagged peninsula with a scattering of islands stretching toward Türkiye.",
+    "fact": "Three seas frame the mountainous mainland. The Ionian lies to the west, the Aegean to the east and the open Mediterranean to the south.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/greece"
+  },
+  {
+    "id": "348",
+    "name": "Hungary",
+    "point": [19.55, 47.15],
+    "clue": "Look east of Austria for the inland country directly south of Slovakia and west of Romania.",
+    "fact": "In Budapest, the Danube separates the hills of Buda from the flat ground of Pest. A suspension bridge linked the two banks in 1849, before the cities united in 1873.",
+    "source": "https://whc.unesco.org/en/list/400/"
+  },
+  {
+    "id": "352",
+    "name": "Iceland",
+    "point": [-18.8, 64.9],
+    "clue": "Look far out in the North Atlantic for the island between Greenland and Norway, northwest of Britain.",
+    "fact": "In 2010, travelers far from the island felt the effects of a volcanic eruption. Ash from Eyjafjallajökull disrupted flights across Europe for weeks.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/iceland"
+  },
+  {
+    "id": "372",
+    "name": "Ireland",
+    "point": [-8, 53.25],
+    "clue": "Look just west of Great Britain for the country that covers all but the northeastern corner of the next island.",
+    "fact": "Moving ice sheets once scraped soil from parts of the island, exposing broad slabs of bare rock known as limestone pavement.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/ireland"
+  },
+  {
+    "id": "380",
+    "name": "Italy",
+    "point": [12.5, 43],
+    "clue": "Look for the boot-shaped peninsula stretching into the Mediterranean, with the island of Sicily just off its toe.",
+    "fact": "The Alps form a mountain barrier across the top of the boot. A second range, the Apennines, runs down the length of the peninsula.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/italy"
+  },
+  {
+    "id": "428",
+    "name": "Latvia",
+    "point": [25.6, 56.8],
+    "clue": "Find the middle of the three Baltic states, where a deep gulf cuts into the coast between Estonia and Lithuania.",
+    "fact": "From the west bank of the Daugava River, you can see the church towers of medieval Riga rising above the low roofs on the opposite bank.",
+    "source": "https://whc.unesco.org/en/list/852/"
+  },
+  {
+    "id": "438",
+    "name": "Liechtenstein",
+    "point": [9.55, 47.15],
+    "clue": "Find the tiny sliver on Switzerland’s eastern edge, squeezed between the Rhine and the mountains of western Austria.",
+    "fact": "Both neighbors are landlocked too. To reach the sea by road from here, you have to cross at least two international borders.",
+    "source": "https://www.guinnessworldrecords.com/world-records/96109-smallest-double-landlocked-country"
+  },
+  {
+    "id": "440",
+    "name": "Lithuania",
+    "point": [23.9, 55.25],
+    "clue": "Find the southernmost of the three Baltic states, just south of Latvia and touching Poland at its southwestern corner.",
+    "fact": "A narrow ribbon of sand dunes separates the Curonian Lagoon from the Baltic Sea. The 98-kilometer strip crosses the border into Russia.",
+    "source": "https://whc.unesco.org/en/list/994/"
+  },
+  {
+    "id": "442",
+    "name": "Luxembourg",
+    "point": [6.1, 49.8],
+    "clue": "Look just north of France for a small country wedged between Belgium to the west and Germany to the east.",
+    "fact": "The capital grew on a steep rock where the Alzette and Pétrusse rivers meet. The cliffs gave the city’s defenders a natural fortress.",
+    "source": "https://whc.unesco.org/en/list/699/"
+  },
+  {
+    "id": "470",
+    "name": "Malta",
+    "point": [14.43, 35.88],
+    "clue": "Find Sicily off the toe of Italy’s boot, then look just south for a tiny group of islands.",
+    "fact": "More than 4,000 years ago, islanders built temples by standing huge slabs of stone on end and laying more blocks across the top.",
+    "source": "https://whc.unesco.org/en/list/132/"
+  },
+  {
+    "id": "498",
+    "name": "Moldova",
+    "point": [28.65, 47.2],
+    "clue": "Look for the narrow country wedged between Romania and Ukraine that stops just short of the Black Sea.",
+    "fact": "Seagoing ships can still reach it. They sail about 134 kilometers up the Danube from the Black Sea to the port of Giurgiulești.",
+    "source": "https://gifp.md/en/"
+  },
+  {
+    "id": "492",
+    "name": "Monaco",
+    "point": [7.418, 43.746],
+    "clue": "Follow France’s Mediterranean coast east past Nice and look for a tiny seaside strip just before the Italian border.",
+    "fact": "In 1966, workers began making room for a new neighborhood by extending the coast into the Mediterranean. The district they built is called Fontvieille.",
+    "source": "https://monacolife.net/getting-to-know-monaco-fontvieille-a-neighbourhood-reclaimed-from-the-sea/"
+  },
+  {
+    "id": "499",
+    "name": "Montenegro",
+    "point": [19.26, 42.79],
+    "clue": "Follow the Adriatic coast south from Croatia to the small country just before Albania.",
+    "fact": "Boats entering the inner Bay of Kotor pass through a narrow channel into two connected bays. Mountains rise nearly 1,500 meters above the water.",
+    "source": "https://whc.unesco.org/en/list/125/"
+  },
+  {
+    "id": "528",
+    "name": "Netherlands",
+    "point": [5.65, 52.1],
+    "clue": "Find the low North Sea coast between Belgium and Germany, with a chain of islands curling along its northern edge.",
+    "fact": "For centuries, people have built dikes to hold back rivers and the sea. Canals and pumping stations help drain the land behind them.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/netherlands"
+  },
+  {
+    "id": "807",
+    "name": "North Macedonia",
+    "point": [21.72, 41.6],
+    "clue": "Look immediately north of Greece for the inland country between Albania to the west and Bulgaria to the east.",
+    "fact": "The border with Albania runs through Lake Ohrid. Its waters are home to fish found nowhere else in the world, including two kinds of trout.",
+    "source": "https://whc.unesco.org/en/list/99/"
+  },
+  {
+    "id": "578",
+    "name": "Norway",
+    "point": [9.4, 61.2],
+    "clue": "Trace the long, jagged coast west of Sweden, then follow it around the northern tip of Scandinavia toward Russia.",
+    "fact": "Glaciers cut deep valleys through the mountains. Seawater now fills many of those valleys, forming narrow inlets with steep walls called fjords.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/norway"
+  },
+  {
+    "id": "616",
+    "name": "Poland",
+    "point": [19.25, 52.1],
+    "clue": "Look east of Germany for the broad country with a long Baltic coast and Ukraine on its southeastern border.",
+    "fact": "One of its seven neighbors is Russia. Their shared border runs along Kaliningrad, a piece of Russian territory separated from the rest of Russia.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/poland"
+  },
+  {
+    "id": "620",
+    "name": "Portugal",
+    "point": [-8, 39.7],
+    "clue": "Look along the Atlantic edge of the Iberian Peninsula for the narrow country immediately west of Spain.",
+    "fact": "Most people live near the coast. Follow it south from Porto past Lisbon and it eventually turns east, giving the country a second stretch of Atlantic beaches.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/portugal"
+  },
+  {
+    "id": "642",
+    "name": "Romania",
+    "point": [24.9, 45.9],
+    "clue": "Find the large country on the western edge of the Black Sea between Ukraine and Bulgaria.",
+    "fact": "Where the Danube meets the Black Sea, it spreads into a delta full of lakes and marshes. More than 300 kinds of birds use these wetlands.",
+    "source": "https://whc.unesco.org/en/list/588/"
+  },
+  {
+    "id": "643",
+    "name": "Russia",
+    "point": [44.5, 56.5],
+    "clue": "Look for the vast country along Europe’s eastern edge that stretches across northern Asia to the Pacific.",
+    "fact": "Its territory spans eleven time zones. Its coastlines reach three oceans: the Arctic, the Pacific and, through smaller seas, the Atlantic.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/russia"
+  },
+  {
+    "id": "674",
+    "name": "San Marino",
+    "point": [12.46, 43.94],
+    "clue": "Look for a tiny country surrounded by Italy, just inland from the Adriatic coast on the eastern side of the boot.",
+    "fact": "Look closely at the flag and you’ll see three towers on a shield. They represent Guaita, Cesta and Montale on Mount Titano.",
+    "source": "https://www.sanmarinosite.com/en/history/flag-coat-of-arms/"
+  },
+  {
+    "id": "688",
+    "name": "Serbia",
+    "point": [20.9, 44.1],
+    "clue": "Look directly south of Hungary for the inland country with Bosnia and Herzegovina to its west and Bulgaria to its east.",
+    "fact": "In Belgrade, you can walk along the banks of two rivers. The Sava flows into the Danube here, and both riverfronts have paths lined with parks.",
+    "source": "https://www.serbia.travel/en/belgrade/"
+  },
+  {
+    "id": "703",
+    "name": "Slovakia",
+    "point": [19.4, 48.7],
+    "clue": "Find the long, narrow country directly between Poland and Hungary, stretching east from Czechia to Ukraine.",
+    "fact": "Two national parks meet in the Tatra Mountains, one on each side of the Polish border. Together they protect alpine meadows, lakes and rocky peaks.",
+    "source": "https://www.unesco.org/en/mab/tatra"
+  },
+  {
+    "id": "705",
+    "name": "Slovenia",
+    "point": [14.85, 46.1],
+    "clue": "Look just east of Italy at the top of the Adriatic Sea, between Austria and Croatia.",
+    "fact": "Postojna Cave is big enough for a railway. The underground line opened in 1872, and today visitors ride a train for 3.7 kilometers.",
+    "source": "https://www.postojnska-jama.eu/en/postojna-cave/"
+  },
+  {
+    "id": "724",
+    "name": "Spain",
+    "point": [-3.6, 40.2],
+    "clue": "Find the large country south of France that fills most of the peninsula shared with Portugal.",
+    "fact": "To find two of its island groups, look in different directions. The Balearic Islands lie east in the Mediterranean and the Canaries southwest off Africa’s Atlantic coast.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/spain"
+  },
+  {
+    "id": "752",
+    "name": "Sweden",
+    "point": [15, 60.5],
+    "clue": "Look for the long country running down the eastern side of the Scandinavian Peninsula, between Norway and the Baltic Sea.",
+    "fact": "In summer, the farther north you travel, the longer the daylight lasts. In the Arctic north you can see the sun even at midnight.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/sweden"
+  },
+  {
+    "id": "756",
+    "name": "Switzerland",
+    "point": [8.2, 46.85],
+    "clue": "Find the compact Alpine country directly north of Italy, with France to its west and Austria to its east.",
+    "fact": "Most people live on a plateau tucked between two mountain ranges, the high Alps to the south and the Jura to the northwest.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/switzerland"
+  },
+  {
+    "id": "804",
+    "name": "Ukraine",
+    "point": [31.4, 49.1],
+    "clue": "Find the broad country along the northern shore of the Black Sea, east of Poland and south of Belarus.",
+    "fact": "From Kyiv, the Dnipro River bends far to the east before turning back toward the Black Sea. The river route is about twice the straight-line distance.",
+    "source": "https://www.encyclopediaofukraine.com/display.asp?linkpath=pages%5CD%5CN%5CDniproRiver.htm"
+  },
+  {
+    "id": "826",
+    "name": "United Kingdom",
+    "point": [-1.6, 52.5],
+    "clue": "Find the large island directly across the English Channel from France, plus the northeastern corner of the island to its west.",
+    "fact": "England, Scotland and Wales share the island of Great Britain. Northern Ireland, the fourth part of the country, lies across the narrow North Channel.",
+    "source": "https://kids.nationalgeographic.com/geography/countries/article/united-kingdom"
+  },
+  {
+    "id": "336",
+    "name": "Vatican City (Holy See)",
+    "point": [12.435, 41.903],
+    "clue": "Look inside Rome, halfway down the western side of Italy’s boot, for a tiny state entirely surrounded by the city.",
+    "fact": "There is so little space within its borders that many offices of the Holy See occupy buildings elsewhere in Rome.",
+    "source": "https://www.vaticanstate.va/en/state-and-government/general-informations/geography.html"
+  }
+]

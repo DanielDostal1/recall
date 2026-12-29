@@ -11,6 +11,10 @@
     "title": "Follow a blood cell",
     "use": "Trace blood through the chambers, lungs and body in normal postnatal circulation. Compare direction with oxygen content."
   },
+  "oxygen-body": {
+    "title": "Oxygen on a climb",
+    "use": "Locate organs involved in exercise and use the Fick principle to compare oxygen delivered and consumed in three steady cycling examples."
+  },
   "base-rates": {
     "title": "How reliable is a flag?",
     "use": "Reason from base rate, true-positive rate and false-positive rate to the share of flags that are true, using counts."
@@ -26,6 +30,10 @@
   "manila-1734": {
     "title": "A map of the Philippines, 1734",
     "use": "Inspect four details on the Murillo Velarde and Bagay chart. Practice separating what a colonial map shows from claims it cannot settle."
+  },
+  "saint-domingue": {
+    "title": "From revolt to independence",
+    "use": "Read a 1786 map of the plain behind Cap-Français and put the Haitian Revolution, local emancipation, French abolition and independence in sequence."
   },
   "half-life": {
     "title": "An isotope clock",

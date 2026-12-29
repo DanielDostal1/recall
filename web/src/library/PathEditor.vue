@@ -3,6 +3,7 @@ import { ref } from 'vue'
 import { ArrowDown, ArrowUp, Plus, Trash2, WandSparkles } from '@lucide/vue'
 import type { Lesson, Path } from '../types'
 import activities from '../activities/registry.json'
+import { activityTitle } from '../activities/language'
 import { attempts, busy, post, run, study, tutor, vault } from '../store'
 import Dialog from '../components/Dialog.vue'
 import LanguagePicker from './LanguagePicker.vue'
@@ -87,7 +88,7 @@ function save() {
             <label>Activity
               <select v-model="l.activity">
                 <option :value="undefined">None</option>
-                <option v-for="(entry, id) in activities" :key="id" :value="id">{{ entry.title }}</option>
+                <option v-for="(_, id) in activities" :key="id" :value="id">{{ activityTitle(id, form.language) }}</option>
               </select>
               <small>{{ l.activity ? activities[l.activity].use : 'Only add one if it helps test a prediction or locate a place.' }}</small>
             </label>
