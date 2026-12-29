@@ -94,7 +94,7 @@ function percent(fraction: number) {
         <div role="status" aria-atomic="true">
           <div class="spread wrap">
             <strong>{{ t.share }}</strong>
-            <b v-if="batch.share !== null" class="answer">{{ percent(batch.share) }}</b>
+            <b v-if="batch.share !== null" class="share">{{ percent(batch.share) }}</b>
           </div>
           <template v-if="batch.share !== null">
             <div class="bar" aria-hidden="true"><div :style="{ width: `${batch.share * 100}%` }"></div></div>
@@ -124,10 +124,10 @@ caption, tbody th { text-align: left }
 caption { font-weight: 580; padding-bottom: 5px }
 th, td { padding: 5px 0; border-bottom: 1px solid var(--line) }
 thead th { font-size: 13px; font-weight: 450; color: var(--muted) }
-.true, .answer { color: var(--teal) }
+.true, .share { color: var(--teal) }
 .false { color: var(--red) }
 .missed { color: var(--accent) }
-.answer { font-size: 24px }
+.share { font-size: 24px }
 .bar { margin: 6px 0 10px; background: var(--red); border-radius: 3px; overflow: hidden }
 .bar div { height: 14px; background: var(--teal) }
 .formula { font: 14px var(--mono) }

@@ -79,8 +79,8 @@ const copy = {
 const t = computed(() => copy[lang.value])
 const id = useId()
 const stops = [
-  [200, 348], [74, 287], [148, 151], [153, 229], [50, 103],
-  [200, 52], [350, 103], [252, 151], [247, 229], [326, 287],
+  [200, 348], [74, 302], [148, 151], [153, 229], [50, 103],
+  [200, 52], [350, 103], [252, 151], [247, 229], [326, 302],
 ]
 // Keep keyboard navigation spatial so Tab doesn't give away the next stop.
 const mapOrder = [5, 4, 6, 2, 7, 3, 8, 1, 9, 0]

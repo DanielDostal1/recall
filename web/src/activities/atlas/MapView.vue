@@ -32,8 +32,10 @@ const europe = computed(() => props.region === 'Europe')
 const map = computed(() => shapes.value && project(shapes.value, europe.value))
 const points = computed(() => map.value?.points.filter(p => props.pool.has(p.id)) ?? [])
 const selected = computed(() => points.value.find(p => p.id === props.selected))
+const wrong = computed(() => props.wrong !== props.selected && points.value.find(p => p.id === props.wrong))
 const world = { x: 500, y: 270, zoom: 1 }
 const view = ref(world)
+const dot = computed(() => Math.min(12, 2.5 + view.value.zoom * .7))
 const transform = computed(() =>
   `translate(500px, 270px) scale(${view.value.zoom}) translate(${-view.value.x}px, ${-view.value.y}px)`)
 
@@ -49,6 +51,10 @@ function reset() {
 watch([map, () => props.region, () => props.selected, () => props.playing], () => {
   const point = selected.value
   if (!point) return reset()
+  if (wrong.value) {
+    const { x, y, zoom } = frame([point, wrong.value])
+    return move(x, y, zoom)
+  }
   move(point.x, point.y, Math.max(europe.value ? 1.5 : 1.8, Math.min(8, 118 / Math.sqrt(point.area))))
 })
 
@@ -66,18 +72,18 @@ let moved = false
 function begin(e: PointerEvent) {
   if (!e.isPrimary || e.button !== 0) return
   moved = false
-  if (view.value.zoom > 1) {
-    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: view.value.x, oy: view.value.y }
-  }
+  drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: view.value.x, oy: view.value.y }
 }
 function pan(e: PointerEvent) {
   if (!drag || drag.id !== e.pointerId) return
   const dx = e.clientX - drag.x
   const dy = e.clientY - drag.y
   if (!moved && Math.hypot(dx, dy) < 5) return
+  moved = true
+  if (view.value.zoom === 1) return
   const svg = e.currentTarget as SVGSVGElement
   svg.setPointerCapture(e.pointerId)
-  moved = dragging.value = true
+  dragging.value = true
   const units = 1000 / svg.getBoundingClientRect().width / view.value.zoom
   move(drag.ox - dx * units, drag.oy - dy * units, view.value.zoom)
 }
@@ -88,6 +94,13 @@ function end() {
 function select(id: string) {
   const c = props.pool.get(id)
   if (c && !moved) emit('choose', c)
+}
+function chooseDot(p: typeof points.value[number]) {
+  if (moved) return
+  // Separate overlapping markers before judging a guess.
+  if (points.value.some(q => q !== p && Math.hypot(q.x - p.x, q.y - p.y) * view.value.zoom < dot.value * 2)) {
+    move(p.x, p.y, view.value.zoom * 4)
+  } else select(p.id)
 }
 </script>
 
@@ -107,11 +120,15 @@ function select(id: string) {
             <title v-if="!playing && pool.has(p.id)">{{ pool.get(p.id)!.name }}</title>
           </path>
           <template v-for="p in points" :key="p.id">
-            <circle v-if="p.area * view.zoom ** 2 < 72" :cx="p.x" :cy="p.y" :r="(view.zoom > 1 ? 5 : 3) / view.zoom"
-              :data-country="p.id" :fill="fill(p.id)" class="land target dot" @click="select(p.id)">
+            <circle v-if="p.area * view.zoom ** 2 < Math.PI * dot ** 2" :cx="p.x" :cy="p.y" :r="dot / view.zoom"
+              :data-country="p.id" :fill="fill(p.id)" class="land target" @click="chooseDot(p)">
               <title v-if="!playing">{{ pool.get(p.id)!.name }}</title>
             </circle>
           </template>
+          <g v-if="wrong" :transform="`translate(${wrong.x} ${wrong.y}) scale(${1/view.zoom})`" pointer-events="none">
+            <circle r="12" fill="#111826" stroke="var(--red)" stroke-width="2" />
+            <path d="M-5 -5L5 5M-5 5L5 -5" stroke="var(--red)" stroke-width="3" />
+          </g>
           <g v-if="selected" :transform="`translate(${selected.x} ${selected.y}) scale(${1/view.zoom})`" pointer-events="none">
             <circle r="13" fill="none" stroke="#111826" stroke-width="5" />
             <circle r="13" fill="none" stroke="#f7fcff" stroke-width="2.5" />
@@ -137,7 +154,7 @@ svg { width: 100%; display: block; user-select: none }
 .zoomed { cursor: grab; touch-action: none }
 .dragging { cursor: grabbing }
 .land { stroke: #1c2537; stroke-width: .8; stroke-linejoin: round; vector-effect: non-scaling-stroke }
-.land.dot { stroke-width: 1.2 }
+circle.land { stroke-width: 1.2 }
 .target { cursor: pointer }
 .dragging .target { pointer-events: none }
 .tools { position: absolute; bottom: 10px; right: 10px; background: var(--sidebar);

@@ -177,7 +177,7 @@ const pins = [
           <div class="spread wrap">{{ t.venous }} <b>{{ ride.venous }} mL O₂/L</b></div>
           <div class="spread wrap balance"><strong>{{ t.balance }}</strong> mL O₂/min</div>
           <div class="spread wrap">{{ t.delivery }} <b>{{ flow }} × {{ arterial }} = {{ flow * arterial }}</b></div>
-          <div class="spread wrap back">{{ t.back }} <b>{{ flow }} × {{ ride.venous }} = {{ flow * ride.venous }}</b></div>
+          <div class="spread wrap returned">{{ t.back }} <b>{{ flow }} × {{ ride.venous }} = {{ flow * ride.venous }}</b></div>
           <div class="spread wrap used">{{ t.used }} <b>{{ flow }} × ({{ arterial }} − {{ ride.venous }}) = {{ flow * extracted }}</b></div>
           <div class="bar" aria-hidden="true" :style="{ width: `${100 * flow / 12}%` }">
             <div :style="{ width: `${100 * extracted / arterial}%` }" />
@@ -208,7 +208,7 @@ p strong { color: var(--accent) }
 .spread { row-gap: 1px }
 b { font-weight: 530; margin-left: auto }
 .balance { margin-top: 5px; border-top: 1px solid var(--line); padding-top: 12px }
-.back { color: #96caff }
+.returned { color: #96caff }
 .used { color: var(--teal); font-weight: 580 }
 .bar { background: #96caff; border-radius: 4px; overflow: hidden; margin: 3px 0 }
 .bar div { height: 9px; background: var(--teal); border-right: 2px solid var(--surface) }
