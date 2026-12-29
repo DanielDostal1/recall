@@ -46,7 +46,7 @@ onMounted(() => {
     <section v-else class="stack">
       <h2>{{ lesson.title }}</h2>
       <Markdown :text="lesson.reading || lesson.objective" />
-      <p v-if="!path.sources.length">Add notes or a document in Sources and attach it to this path.</p>
+      <p v-if="!path.sources.length && !lesson.reading">Add notes or a document in Sources and attach it to this path.</p>
       <button class="text-btn" @click="sourceOpen = false; editPath(path)"><Pencil />Edit path</button>
       <section v-for="n in notes" :key="n.id" class="reading">
         <h2>{{ n.title }}</h2>

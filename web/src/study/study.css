@@ -27,6 +27,9 @@
 .prose pre:not(.snippet pre) { background: var(--surface); padding: 16px }
 .prose table { display: block; max-width: 100%; overflow: auto; border-collapse: collapse }
 .prose :is(td, th) { padding: 6px 10px; border: 1px solid var(--line) }
+.chapter { font-size: 16px; max-width: 68ch; line-height: 1.75 }
+.chapter blockquote { margin: 16px 0; border-left: 2px solid var(--accent); padding-inline: 16px }
+.lesson-reading { gap: 24px }
 .question { margin-top: 14px; font-size: 16px; letter-spacing: -.004em; line-height: 1.65; color: #e1e2ea }
 .snippet {
   background: #17181d; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin: 20px 0;
@@ -88,6 +91,8 @@
   .composer textarea { height: 80px; min-height: 80px }
 }
 @media (max-width: 650px) {
+  .study-tabs { gap: 15px; flex-wrap: wrap; row-gap: 0 }
+  .study-tabs .lucide { display: none }
   .page-head { flex-wrap: wrap; gap: 12px }
   .page-head p { font-size: 14px }
   .tabs { gap: 20px; margin: 16px 0 22px }
