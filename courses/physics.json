@@ -19,7 +19,7 @@
         {"question":"When does adding the absolute changes between sampled positions on a line give the exact distance?","answer":"When motion never reverses within any sampling interval. Otherwise the sum misses some travel."}
       ],
       "quiz": [
-        {"question":"A lift goes up 6 m in 2 s, waits 3 s, then rises 4 m in 5 s. What is its average speed over the recording?","choices":["1.9 m/s","1.0 m/s","About 1.43 m/s"],"correct":1,"explanation":"The lift covers 10 m in 10 s. Dividing by 7 s leaves out the wait; averaging the two moving speeds gives each equal time."},
+        {"question":"A lift goes up 6 m in 2 s, waits 3 s, then rises 4 m in 5 s. What is its average speed over the recording?","choices":["1.0 m/s","About 1.43 m/s","1.9 m/s"],"correct":0,"explanation":"The lift covers 10 m in 10 s. Dividing by 7 s leaves out the wait; averaging the two moving speeds gives each equal time."},
         {"question":"A robot moves from −8 m to −2 m in 3 s. You move the origin 10 m to the right, keeping right positive. What average velocity do you now report?","choices":["−2 m/s","−4/3 m/s","+2 m/s"],"correct":2,"explanation":"Both readings decrease by 10 m. From −18 m to −12 m is still a change of +6 m in 3 s."}
       ]
     },
@@ -37,8 +37,8 @@
         {"question":"How do you get displacement from two velocities and elapsed time under constant acceleration?","answer":"Multiply the mean of the initial and final signed velocities by elapsed time. The velocity changes evenly in time."}
       ],
       "quiz": [
-        {"question":"A trolley changes from −3 to −9 m/s over 2 s. What was its average acceleration?","choices":["−3 m/s²","+3 m/s²","−6 m/s²"],"correct":0,"explanation":"The change is −9 − (−3) = −6 m/s, spread over 2 s. The trolley gains speed in the negative direction."},
-        {"question":"A carriage changes uniformly from +4 to −2 m/s over 6 s. What is its displacement?","choices":["+18 m","−6 m","+6 m"],"correct":2,"explanation":"The signed mean is (+4 − 2)/2 = +1 m/s. Multiplying by 6 s gives +6 m. Using both speeds as positive ignores the reversal."}
+        {"question":"A trolley changes from −3 to −9 m/s over 2 s. What was its average acceleration?","choices":["−6 m/s²","−3 m/s²","+3 m/s²"],"correct":1,"explanation":"The change is −9 − (−3) = −6 m/s, spread over 2 s. The trolley gains speed in the negative direction."},
+        {"question":"A carriage changes uniformly from +4 to −2 m/s over 6 s. What is its displacement?","choices":["−6 m","+6 m","+18 m"],"correct":1,"explanation":"The signed mean is (+4 − 2)/2 = +1 m/s. Multiplying by 6 s gives +6 m. Using both speeds as positive ignores the reversal."}
       ]
     },
     {
@@ -56,7 +56,7 @@
       ],
       "quiz": [
         {"question":"A loaded sled has twice its previous mass and experiences three times its previous net force in the same direction. How does its acceleration compare?","choices":["Six times as large","Two thirds as large","One and a half times as large"],"correct":2,"explanation":"Force is divided by mass. The acceleration changes by a factor of 3/2, since the extra mass reduces the effect of the stronger force."},
-        {"question":"A shelf pushes upward on a resting book. Which force is its third-law partner?","choices":["The book pushing down on the shelf","Earth pulling down on the book","The book pulling up on Earth"],"correct":0,"explanation":"Swap the two participants in the contact interaction. Earth's pull balances the support on the book but belongs to a separate gravitational pair."}
+        {"question":"A shelf pushes upward on a resting book. Which force is its third-law partner?","choices":["The book pulling up on Earth","Earth pulling down on the book","The book pushing down on the shelf"],"correct":2,"explanation":"Swap the two participants in the contact interaction. Earth's pull balances the support on the book but belongs to a separate gravitational pair."}
       ]
     },
     {
@@ -75,8 +75,8 @@
         {"question":"What becomes zero at the peak of an oblique throw under gravity alone?","answer":"The vertical velocity. Horizontal velocity persists and acceleration still points downward."}
       ],
       "quiz": [
-        {"question":"Two balls return to launch height under gravity alone. Both start with 5 m/s upward; their forward velocities are 3 and 9 m/s. How do their flights compare?","choices":["The faster one stays up three times as long","Equal times; the faster one goes three times as far","Equal ranges; the faster one lands sooner"],"correct":1,"explanation":"The upward components set identical flight times. The faster ball covers three times as much horizontal distance in that time."},
-        {"question":"Double launch speed at a fixed 40° angle, landing at launch height with constant gravity and no drag. What happens to range?","choices":["It quadruples","It doubles","It stays the same"],"correct":0,"explanation":"Both velocity components double. Twice the forward velocity acts for twice the time, multiplying range by four."}
+        {"question":"Two balls return to launch height under gravity alone. Both start with 5 m/s upward; their forward velocities are 3 and 9 m/s. How do their flights compare?","choices":["Equal times; the faster one goes three times as far","The faster one stays up three times as long","Equal ranges; the faster one lands sooner"],"correct":0,"explanation":"The upward components set identical flight times. The faster ball covers three times as much horizontal distance in that time."},
+        {"question":"Double launch speed at a fixed 40° angle, landing at launch height with constant gravity and no drag. What happens to range?","choices":["It stays the same","It doubles","It quadruples"],"correct":2,"explanation":"Both velocity components double. Twice the forward velocity acts for twice the time, multiplying range by four."}
       ]
     },
     {
@@ -93,8 +93,8 @@
         {"question":"Why does doubling speed quadruple braking distance for a fixed mass under the same constant net opposing force?","answer":"The initial kinetic energy quadruples, while the same number of joules is removed per metre."}
       ],
       "quiz": [
-        {"question":"A puck has 45 J of kinetic energy. A constant net force of 9 N opposes it for 3 m. How much kinetic energy remains?","choices":["27 J","36 J","18 J"],"correct":2,"explanation":"The force does −9 × 3 = −27 J of work. The 27 J is the loss, leaving 45 − 27 = 18 J."},
-        {"question":"A tray travels 7 m horizontally at constant height. Your hand exerts a purely upward 20 N force on it throughout. How much work does that force do on the tray?","choices":["140 J","0 J","−140 J"],"correct":1,"explanation":"There is no displacement along the upward force. The physical effort of carrying the tray doesn't change this work calculation."}
+        {"question":"A puck has 45 J of kinetic energy. A constant net force of 9 N opposes it for 3 m. How much kinetic energy remains?","choices":["18 J","27 J","36 J"],"correct":0,"explanation":"The force does −9 × 3 = −27 J of work. The 27 J is the loss, leaving 45 − 27 = 18 J."},
+        {"question":"A tray travels 7 m horizontally at constant height. Your hand exerts a purely upward 20 N force on it throughout. How much work does that force do on the tray?","choices":["−140 J","0 J","140 J"],"correct":1,"explanation":"There is no displacement along the upward force. The physical effort of carrying the tray doesn't change this work calculation."}
       ]
     },
     {
@@ -112,7 +112,7 @@
       ],
       "quiz": [
         {"question":"A 3 kg block and a 1 kg block slide from rest through the same vertical drop with no losses or rotation. How do their final speeds compare?","choices":["Equal","The heavier is three times as fast","The heavier is √3 times as fast"],"correct":0,"explanation":"Setting mgh = mv²/2 cancels mass. The heavier block gains three times the energy but also requires three times the energy for the same speed."},
-        {"question":"A block starts up a smooth slope with 30 J of kinetic energy. At a marker it has gained 18 J of potential energy and lost 4 J to air resistance. How much kinetic energy remains?","choices":["12 J","16 J","8 J"],"correct":2,"explanation":"Both the climb and the air resistance draw on the initial 30 J. Subtract 18 J and 4 J; counting only the climb would give 12 J."}
+        {"question":"A block starts up a smooth slope with 30 J of kinetic energy. At a marker it has gained 18 J of potential energy and lost 4 J to air resistance. How much kinetic energy remains?","choices":["8 J","12 J","16 J"],"correct":0,"explanation":"Both the climb and the air resistance draw on the initial 30 J. Subtract 18 J and 4 J; counting only the climb would give 12 J."}
       ]
     },
     {
@@ -129,8 +129,8 @@
         {"question":"Why does a longer catch lower the magnitude of the average net force for a fixed impulse?","answer":"The same momentum change is divided by a longer contact time. The peak force still depends on how force varies during the catch."}
       ],
       "quiz": [
-        {"question":"A 2 kg cart moves left at 3 m/s. A net impulse of 8 N·s acts to the right. What is its new velocity?","choices":["7 m/s right","1 m/s right","1 m/s left"],"correct":1,"explanation":"Taking right positive, the momentum changes from −6 to −6 + 8 = +2 kg·m/s. Divide by 2 kg to get +1 m/s."},
-        {"question":"Two brakes stop identical carts from the same velocity in the same time with no other horizontal forces. What must match for the brakes?","choices":["Peak force","Stopping distance","Average horizontal force"],"correct":2,"explanation":"Equal momentum changes over equal times fix the average force. One brake can act more strongly early on, changing the distance and peak force."}
+        {"question":"A 2 kg cart moves left at 3 m/s. A net impulse of 8 N·s acts to the right. What is its new velocity?","choices":["1 m/s left","1 m/s right","7 m/s right"],"correct":1,"explanation":"Taking right positive, the momentum changes from −6 to −6 + 8 = +2 kg·m/s. Divide by 2 kg to get +1 m/s."},
+        {"question":"Two brakes stop identical carts from the same velocity in the same time with no other horizontal forces. What must match for the brakes?","choices":["Peak force","Average horizontal force","Stopping distance"],"correct":1,"explanation":"Equal momentum changes over equal times fix the average force. One brake can act more strongly early on, changing the distance and peak force."}
       ]
     },
     {
@@ -148,7 +148,7 @@
         {"question":"Which energy determines braking distance immediately after a sticking collision on a level track?","answer":"The joined mass's remaining kinetic energy. With only a constant opposing brake, divide that energy by the braking force magnitude."}
       ],
       "quiz": [
-        {"question":"A 2 kg glider moving right at 3 m/s sticks to a 3 kg glider moving left at 2 m/s. External impulse is negligible. What happens immediately afterward?","choices":["They stay at rest together","They move left at 0.5 m/s","They move right at 2.4 m/s"],"correct":0,"explanation":"The momenta are +6 and −6 kg·m/s. They cancel even though the masses differ. Adding their magnitudes would predict spurious motion."},
+        {"question":"A 2 kg glider moving right at 3 m/s sticks to a 3 kg glider moving left at 2 m/s. External impulse is negligible. What happens immediately afterward?","choices":["They move right at 2.4 m/s","They move left at 0.5 m/s","They stay at rest together"],"correct":2,"explanation":"The momenta are +6 and −6 kg·m/s. They cancel even though the masses differ. Adding their magnitudes would predict spurious motion."},
         {"question":"On a level track a moving cart sticks to an identical stationary cart with negligible external impulse. The pair then meets the same constant braking force that would stop the original moving cart alone in 8 m. How far does the pair travel under braking? Ignore rotation and other resistance.","choices":["2 m","4 m","8 m"],"correct":1,"explanation":"The mass doubles and momentum stays the same through impact, so speed halves. The pair has 2 × (1/2)² = 1/2 the original kinetic energy. The same force removes it in half the distance."}
       ]
     }

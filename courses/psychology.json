@@ -20,7 +20,7 @@
       ],
       "quiz": [
         {"question":"A proofreader catches every spelling error. What is the strongest inference about whether she noticed a contradictory date?","choices":["She noticed it if she read both dates.","Spelling accuracy leaves that question open.","She missed it because spelling used her attention."],"correct":1,"explanation":"Comparing dates requires information that correct spelling decisions need not use. Neither detection nor omission follows from the score."},
-        {"question":"A map reader overlooks a new ferry while tracing rail lines. Which observation most directly weakens the idea that the ferry symbol was too faint to see?","choices":["The reader traced the line beside the ferry.","The reader has used this map series for years.","The reader finds it when asked, at the same contrast and scale."],"correct":2,"explanation":"Directed search demonstrates visibility under the same display conditions. Gaze location and expertise alone cannot establish that."}
+        {"question":"A map reader overlooks a new ferry while tracing rail lines. Which observation most directly weakens the idea that the ferry symbol was too faint to see?","choices":["The reader finds it when asked, at the same contrast and scale.","The reader has used this map series for years.","The reader traced the line beside the ferry."],"correct":0,"explanation":"Directed search demonstrates visibility under the same display conditions. Gaze location and expertise alone cannot establish that."}
       ]
     },
     {
@@ -37,7 +37,7 @@
         {"question":"When does an external record help even if the procedure is familiar?","answer":"When a particular value or step must survive other processing and cannot be recovered from the routine alone."}
       ],
       "quiz": [
-        {"question":"A pianist remembers a familiar chord sequence from three symbols. What would best demonstrate that these symbols work as chunks for a student?","choices":["The student can reconstruct the notes from each symbol.","The student copies the symbols without error.","The student recognises the teacher's handwriting."],"correct":0,"explanation":"Recovering the constituent notes shows that the compact cue gives access to the required pattern. Copying can bypass that knowledge."},
+        {"question":"A pianist remembers a familiar chord sequence from three symbols. What would best demonstrate that these symbols work as chunks for a student?","choices":["The student copies the symbols without error.","The student can reconstruct the notes from each symbol.","The student recognises the teacher's handwriting."],"correct":1,"explanation":"Recovering the constituent notes shows that the compact cue gives access to the required pattern. Copying can bypass that knowledge."},
         {"question":"Two packing routines begin with the same three steps and end differently. Why might recording only the first step be a poor reminder?","choices":["The routines contain too many actions to become familiar.","Writing a step prevents rehearsal of the ending.","The cue fits both endings."],"correct":2,"explanation":"Even well-learned routines need a distinguishing cue when the task requires a particular ending."}
       ]
     },
@@ -55,8 +55,8 @@
         {"question":"What risk does corrective feedback address after multiple-choice practice?","answer":"A plausible wrong alternative seen during practice may later come to mind as the answer."}
       ],
       "quiz": [
-        {"question":"Which exercise most directly practises producing a definition from memory?","choices":["Underline its essential words.","Write it from the term alone, then compare.","Choose the clearer of two accurate definitions."],"correct":1,"explanation":"The term alone requires generation. Comparing supplied definitions can be valuable while leaving independent production untested."},
-        {"question":"Imagine two groups randomly assigned to self-testing or rereading for equal time. Neither sees corrections. A week later the self-testing group recalls more. Which conclusion fits this result?","choices":["Retrieval can benefit retention without corrections.","Corrections would have reduced the testing benefit.","Rereading would also lose on an immediate test."],"correct":0,"explanation":"The comparison supports a possible benefit without feedback. It did not vary feedback or measure immediate performance."}
+        {"question":"Which exercise most directly practises producing a definition from memory?","choices":["Underline its essential words.","Choose the clearer of two accurate definitions.","Write it from the term alone, then compare."],"correct":2,"explanation":"The term alone requires generation. Comparing supplied definitions can be valuable while leaving independent production untested."},
+        {"question":"Imagine two groups randomly assigned to self-testing or rereading for equal time. Neither sees corrections. A week later the self-testing group recalls more. Which conclusion fits this result?","choices":["Rereading would also lose on an immediate test.","Corrections would have reduced the testing benefit.","Retrieval can benefit retention without corrections."],"correct":2,"explanation":"The comparison supports a possible benefit without feedback. It did not vary feedback or measure immediate performance."}
       ]
     },
     {
@@ -73,7 +73,7 @@
         {"question":"How does the best spacing gap tend to change as the desired retention interval grows?","answer":"It tends to grow too, although excessively long gaps can reduce performance."}
       ],
       "quiz": [
-        {"question":"A rehearsal occurs on days 2 and 8. The performance is on day 18. Which pair gives practice gap, then retention interval?","choices":["6 days, 16 days","8 days, 10 days","6 days, 10 days"],"correct":2,"explanation":"Subtract adjacent dates: 8 − 2 = 6 and 18 − 8 = 10. Sixteen days spans both intervals."},
+        {"question":"A rehearsal occurs on days 2 and 8. The performance is on day 18. Which pair gives practice gap, then retention interval?","choices":["6 days, 10 days","6 days, 16 days","8 days, 10 days"],"correct":0,"explanation":"Subtract adjacent dates: 8 − 2 = 6 and 18 − 8 = 10. Sixteen days spans both intervals."},
         {"question":"A two-day gap beats a one-day gap on a vocabulary test. What would be a defensible prediction about a ten-day gap at the same test delay?","choices":["It should yield five times the gain.","It could fall beyond the best gap.","It should match the two-day result."],"correct":1,"explanation":"A local improvement tells us little about where the curve turns. Longer gaps can eventually hurt."}
       ]
     },
@@ -92,7 +92,7 @@
       ],
       "quiz": [
         {"question":"A learner sorts bird photos correctly by alternating two species names. Which change best checks use of visual features?","choices":["Use unfamiliar photos in an unpredictable order.","Show the same sequence after a longer break.","Reverse the sequence and announce the first species."],"correct":0,"explanation":"New pictures and unpredictable order remove two shortcuts: memorised photos and position. A delay leaves the pattern intact."},
-        {"question":"A teacher cites results from comparing paintings to justify alternating paragraphs of two history chapters. What is the strongest objection?","choices":["Text practice cannot be spaced within a session.","Benefits vary by material and were unclear for explanatory text.","Mixing helps only when pictures have identical subjects."],"correct":1,"explanation":"Evidence from one kind of category learning may not transfer to connected prose. The evidence also gives no identical-subject requirement."}
+        {"question":"A teacher cites results from comparing paintings to justify alternating paragraphs of two history chapters. What is the strongest objection?","choices":["Text practice cannot be spaced within a session.","Mixing helps only when pictures have identical subjects.","Benefits vary by material and were unclear for explanatory text."],"correct":2,"explanation":"Evidence from one kind of category learning may not transfer to connected prose. The evidence also gives no identical-subject requirement."}
       ]
     },
     {
@@ -110,7 +110,7 @@
       ],
       "quiz": [
         {"question":"One deck gets a uniform 50% forecast and exactly half is recalled. What can the forecast do?","choices":["Identify which half needs work.","Demonstrate overconfidence on the whole deck.","Match the group rate while leaving all cards tied."],"correct":2,"explanation":"Calibration at a single probability can be good even when the forecasts give no ranking."},
-        {"question":"For 40 questions rated 75% likely, 24 are answered correctly. What is the observed bias in that group?","choices":["15 percentage points overconfident","25 percentage points overconfident","15 percentage points underconfident"],"correct":0,"explanation":"24/40 is 60%. The forecast exceeds the observed rate by 75 − 60 = 15 percentage points."}
+        {"question":"For 40 questions rated 75% likely, 24 are answered correctly. What is the observed bias in that group?","choices":["15 percentage points underconfident","15 percentage points overconfident","25 percentage points overconfident"],"correct":1,"explanation":"24/40 is 60%. The forecast exceeds the observed rate by 75 − 60 = 15 percentage points."}
       ]
     },
     {
@@ -128,7 +128,7 @@
       ],
       "quiz": [
         {"question":"A detector flags 18 of 20 flawed entries and 12 of 180 sound entries. Which fraction of flags is genuine?","choices":["18/20","18/30","18/200"],"correct":1,"explanation":"There are 18 + 12 flags. Dividing by 20 instead measures coverage of flawed entries."},
-        {"question":"Two collections have the same 80% detection rate and 5% false-alarm rate. Defects are rarer in collection B. What happens to the fraction of flags that are genuine in B?","choices":["It rises.","It stays at 80%.","It falls."],"correct":2,"explanation":"A smaller share of defects leaves fewer true detections relative to false alarms. The 80% is conditional on a defect."}
+        {"question":"Two collections have the same 80% detection rate and 5% false-alarm rate. Defects are rarer in collection B. What happens to the fraction of flags that are genuine in B?","choices":["It falls.","It stays at 80%.","It rises."],"correct":0,"explanation":"A smaller share of defects leaves fewer true detections relative to false alarms. The 80% is conditional on a defect."}
       ]
     },
     {
@@ -147,7 +147,7 @@
       ],
       "quiz": [
         {"question":"A learner always practises method A first and B at the end of a tiring evening. What change most directly tackles that rival explanation?","choices":["Balance which method comes first across evenings.","Add more evenings in the same order.","Give both methods the same number of questions."],"correct":0,"explanation":"Balancing order distributes late-session fatigue. Equal counts and extra repetitions leave the link between method and fatigue intact."},
-        {"question":"After equal practice time, a diagram group draws the practised diagrams better. The goal is to explain unfamiliar machines. Which additional outcome best measures that goal?","choices":["Confidence while copying a new diagram","Accuracy of explanations for unseen machines","Time to redraw the diagrams from memory"],"correct":1,"explanation":"A fresh explanation requires the intended use. Better reproduction of training diagrams could coexist with weak application."}
+        {"question":"After equal practice time, a diagram group draws the practised diagrams better. The goal is to explain unfamiliar machines. Which additional outcome best measures that goal?","choices":["Confidence while copying a new diagram","Time to redraw the diagrams from memory","Accuracy of explanations for unseen machines"],"correct":2,"explanation":"A fresh explanation requires the intended use. Better reproduction of training diagrams could coexist with weak application."}
       ]
     }
   ]

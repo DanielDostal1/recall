@@ -20,7 +20,7 @@
       ],
       "quiz": [
         {"question": "A map has north pointing right. A pier is due east of a lighthouse. Where does it appear relative to the lighthouse?", "choices": ["Above it", "Below it", "To its right"], "correct": 1, "explanation": "East is a quarter turn clockwise from north. Clockwise from the right edge points down the page."},
-        {"question": "A 600 m walk involves a two-minute crossing wait. A 720 m walk has no wait. At 80 m/min, which gets you there sooner?", "choices": ["The 720 m walk by 30 seconds", "The 600 m walk by 90 seconds", "Both take nine minutes"], "correct": 0, "explanation": "The shorter walk takes 7.5 + 2 = 9.5 minutes. The longer walk takes 9 minutes. The 90-second saving in walking time cannot cover the wait."}
+        {"question": "A 600 m walk involves a two-minute crossing wait. A 720 m walk has no wait. At 80 m/min, which gets you there sooner?", "choices": ["Both take nine minutes", "The 600 m walk by 90 seconds", "The 720 m walk by 30 seconds"], "correct": 2, "explanation": "The shorter walk takes 7.5 + 2 = 9.5 minutes. The longer walk takes 9 minutes. The 90-second saving in walking time cannot cover the wait."}
       ]
     },
     {
@@ -38,8 +38,8 @@
         {"question": "Why does a scale bar survive uniform resizing?", "answer": "The drawn bar and the mapped features change length by the same factor."}
       ],
       "quiz": [
-        {"question": "An equal-area map shows an island covering one quarter as much paper as a peninsula. Which comparison follows?", "choices": ["Its coastline is one quarter as long.", "Its width is half as great.", "Its ground area is one quarter as large."], "correct": 2, "explanation": "Area ratios survive. Neither coastline length nor width follows from area, even before accounting for shape distortion."},
-        {"question": "An unchanged 1:20,000 plan shows two straight path segments of 3 cm and 4 cm meeting at a right angle. How far along the path?", "choices": ["1.4 km", "1.0 km", "14 km"], "correct": 0, "explanation": "Add the segments: 7 cm at 200 m per centimetre gives 1,400 m. The 5 cm diagonal would skip the bend."}
+        {"question": "An equal-area map shows an island covering one quarter as much paper as a peninsula. Which comparison follows?", "choices": ["Its ground area is one quarter as large.", "Its width is half as great.", "Its coastline is one quarter as long."], "correct": 0, "explanation": "Area ratios survive. Neither coastline length nor width follows from area, even before accounting for shape distortion."},
+        {"question": "An unchanged 1:20,000 plan shows two straight path segments of 3 cm and 4 cm meeting at a right angle. How far along the path?", "choices": ["1.0 km", "1.4 km", "14 km"], "correct": 1, "explanation": "Add the segments: 7 cm at 200 m per centimetre gives 1,400 m. The 5 cm diagonal would skip the bend."}
       ]
     },
     {
@@ -58,7 +58,7 @@
         {"question": "Why can a European country list based on UN M49 differ from a political grouping?", "answer": "M49 groups countries and areas for statistics. Political groupings use their own membership rules."}
       ],
       "quiz": [
-        {"question": "A label has slipped off the Baltic state with land borders to both other Baltic states. Where does it belong?", "choices": ["Estonia", "Lithuania", "Latvia"], "correct": 2, "explanation": "Latvia links Estonia in the north to Lithuania in the south. Lithuania is the one touching Poland."},
+        {"question": "A label has slipped off the Baltic state with land borders to both other Baltic states. Where does it belong?", "choices": ["Estonia", "Latvia", "Lithuania"], "correct": 1, "explanation": "Latvia links Estonia in the north to Lithuania in the south. Lithuania is the one touching Poland."},
         {"question": "Two pins mark Slovakia and Slovenia. Both cards say ‘borders Austria’. Which extra clue uniquely identifies the southern pin?", "choices": ["Shares a border with Hungary", "Shares a border with Croatia", "Lacks a sea coast"], "correct": 1, "explanation": "Slovenia is south of Austria and borders Croatia. Hungary touches both candidates; the landlocked one is Slovakia."},
         {"question": "Which pairing follows the UN M49 convention for the Europe practice list?", "choices": ["Include Russia, omit Cyprus", "Include Cyprus, omit Russia", "Include both Russia and Türkiye"], "correct": 0, "explanation": "M49 assigns Russia to Europe and Cyprus and Türkiye to Western Asia. A statistical grouping can cut across familiar cultural or political associations."}
       ]
@@ -79,8 +79,8 @@
         {"question": "What does a chain of neighbouring countries establish for overland trade?", "answer": "A possible sequence of territories. Crossings, permissions, infrastructure and costs determine whether the route works."}
       ],
       "quiz": [
-        {"question": "Which pair could each reach a port on the same ocean through a single foreign neighbour, judging by borders alone?", "choices": ["Bolivia via Peru and Nepal via India", "Malawi via Mozambique and Nepal via India", "Paraguay via Chile and Zambia via Mozambique"], "correct": 1, "explanation": "Mozambique and India both face the Indian Ocean. Peru faces the Pacific, and Paraguay has no Chilean border."},
-        {"question": "A sketch starts at a Pacific port in Peru, moves inland to Bolivia and then southeast to another landlocked neighbour. Which label fits the final stop?", "choices": ["Chile", "Mozambique", "Paraguay"], "correct": 2, "explanation": "Paraguay is inland southeast of Bolivia. Chile has a Pacific coast, and Mozambique is in Africa."}
+        {"question": "Which pair could each reach a port on the same ocean through a single foreign neighbour, judging by borders alone?", "choices": ["Bolivia via Peru and Nepal via India", "Paraguay via Chile and Zambia via Mozambique", "Malawi via Mozambique and Nepal via India"], "correct": 2, "explanation": "Mozambique and India both face the Indian Ocean. Peru faces the Pacific, and Paraguay has no Chilean border."},
+        {"question": "A sketch starts at a Pacific port in Peru, moves inland to Bolivia and then southeast to another landlocked neighbour. Which label fits the final stop?", "choices": ["Chile", "Paraguay", "Mozambique"], "correct": 1, "explanation": "Paraguay is inland southeast of Bolivia. Chile has a Pacific coast, and Mozambique is in Africa."}
       ]
     },
     {
@@ -97,8 +97,8 @@
         {"question": "How does total ascent differ from net elevation change?", "answer": "Total ascent adds all uphill gains. Net change subtracts all descents from those gains."}
       ],
       "quiz": [
-        {"question": "A path crosses the 210, 220, 230 and 240 m contours in order over 150 horizontal metres. What is its average grade between the first and last?", "choices": ["20%", "26.7%", "5%"], "correct": 0, "explanation": "The four lines enclose three 10 m intervals. The rise is 30 m over 150 m, giving 20%."},
-        {"question": "A hillside has very tightly spaced contours. A path follows the 700 m contour exactly for 300 m. What is the path doing?", "choices": ["Climbing steeply across the hillside", "Descending gradually along the slope", "Traversing the hillside at constant elevation"], "correct": 2, "explanation": "The land slopes steeply across the contours. Following one contour keeps the path at the same elevation."}
+        {"question": "A path crosses the 210, 220, 230 and 240 m contours in order over 150 horizontal metres. What is its average grade between the first and last?", "choices": ["5%", "20%", "26.7%"], "correct": 1, "explanation": "The four lines enclose three 10 m intervals. The rise is 30 m over 150 m, giving 20%."},
+        {"question": "A hillside has very tightly spaced contours. A path follows the 700 m contour exactly for 300 m. What is the path doing?", "choices": ["Traversing the hillside at constant elevation", "Descending gradually along the slope", "Climbing steeply across the hillside"], "correct": 0, "explanation": "The land slopes steeply across the contours. Following one contour keeps the path at the same elevation."}
       ]
     },
     {
@@ -116,8 +116,8 @@
         {"question": "What observations distinguish a seasonal rain shadow from one storm's path?", "answer": "Compare many years of same-season precipitation on opposite slopes at similar elevations, alongside rain-bearing wind directions."}
       ],
       "quiz": [
-        {"question": "Moist winds blow from the northeast across a ridge towards the southwest. Where would you first look for a rain shadow?", "choices": ["On the northeast slope", "On the southwest slope", "At the first point of uplift"], "correct": 1, "explanation": "The southwest side is downwind, where air may descend and warm. The northeast side gets the initial lift."},
-        {"question": "A dry air mass cools on ascent but remains below saturation all the way to the crest. What follows from this mechanism?", "choices": ["The lift alone has produced no condensation.", "Rain must begin as the air descends.", "A wet windward climate has been demonstrated."], "correct": 0, "explanation": "Cooling must reach saturation for condensation in this model. Descent usually warms the air, and one crossing cannot establish climate."}
+        {"question": "Moist winds blow from the northeast across a ridge towards the southwest. Where would you first look for a rain shadow?", "choices": ["On the northeast slope", "At the first point of uplift", "On the southwest slope"], "correct": 2, "explanation": "The southwest side is downwind, where air may descend and warm. The northeast side gets the initial lift."},
+        {"question": "A dry air mass cools on ascent but remains below saturation all the way to the crest. What follows from this mechanism?", "choices": ["A wet windward climate has been demonstrated.", "Rain must begin as the air descends.", "The lift alone has produced no condensation."], "correct": 2, "explanation": "Cooling must reach saturation for condensation in this model. Descent usually warms the air, and one crossing cannot establish climate."}
       ]
     },
     {
@@ -135,7 +135,7 @@
       ],
       "quiz": [
         {"question": "A crest separates two valleys whose streams merge before entering a lake. Which statement fits a gauge at the lake inlet below the merger?", "choices": ["The crest excludes the smaller valley.", "Only the valley nearest the gauge contributes.", "The crest divides two parts of the gauge's catchment."], "correct": 2, "explanation": "Both streams reach the gauge. A divide between tributaries can be internal to a larger drainage basin."},
-        {"question": "Water from a car park reaches a stream across a mapped surface divide. What is the most useful first check?", "choices": ["Compare the widths of the valleys.", "Trace the car park's storm drains.", "Move the outlet farther upstream."], "correct": 1, "explanation": "Pipes can carry water across a topographic divide. Valley width and a different study outlet do not explain the observed connection."}
+        {"question": "Water from a car park reaches a stream across a mapped surface divide. What is the most useful first check?", "choices": ["Trace the car park's storm drains.", "Compare the widths of the valleys.", "Move the outlet farther upstream."], "correct": 0, "explanation": "Pipes can carry water across a topographic divide. Valley width and a different study outlet do not explain the observed connection."}
       ]
     },
     {
@@ -172,7 +172,7 @@
         {"question": "What trade-off can a maximum-coverage clinic site conceal?", "answer": "Serving the largest number within a cutoff can leave a smaller group with very long journeys."}
       ],
       "quiz": [
-        {"question": "A town of 600 on 2 km² annexes 8 km² with 400 residents. What density should the new map show for the combined town?", "choices": ["175 people/km²", "100 people/km²", "300 people/km²"], "correct": 1, "explanation": "The combined 1,000 residents occupy 10 km². Averaging the two old densities equally gives 175 and overweights the smaller area."},
+        {"question": "A town of 600 on 2 km² annexes 8 km² with 400 residents. What density should the new map show for the combined town?", "choices": ["100 people/km²", "175 people/km²", "300 people/km²"], "correct": 0, "explanation": "The combined 1,000 residents occupy 10 km². Averaging the two old densities equally gives 175 and overweights the smaller area."},
         {"question": "Two villages have 800 and 500 residents. Site A takes them 19 and 45 minutes; site B takes them 21 and 15. Which choice maximises coverage within 20 minutes, and which minimises the longest journey?", "choices": ["A for coverage, B for longest journey", "B for coverage, A for longest journey", "B for both goals"], "correct": 0, "explanation": "A covers 800 versus B's 500. B's worst trip is 21 minutes versus A's 45. A small miss at the cutoff can change the coverage ranking."}
       ]
     }

@@ -19,8 +19,8 @@
         {"question": "Why can a healthy process be suspected in an asynchronous system?", "answer": "Processing or delivery can take longer than any chosen finite timeout."}
       ],
       "quiz": [
-        {"question": "A worker's memory contains a job whose disk write has yet to start. Power fails and the worker restarts. Which model directly accounts for the missing job?", "choices": ["Crash-stop", "Crash-recovery", "Message reordering alone"], "correct": 1, "explanation": "The same worker returns with volatile state lost. Crash-stop excludes its return; network order doesn't explain the memory loss."},
-        {"question": "A client stops waiting at second 4. There is no cancellation mechanism. The server first receives the request at second 7. Which outcome is possible?", "choices": ["The server executes it at second 8", "The client timer has already erased it from the network", "Delivery proves the server replied before second 4"], "correct": 0, "explanation": "The timer changes local client behavior. A delayed request can still reach the server and take effect."}
+        {"question": "A worker's memory contains a job whose disk write has yet to start. Power fails and the worker restarts. Which model directly accounts for the missing job?", "choices": ["Crash-stop", "Message reordering alone", "Crash-recovery"], "correct": 2, "explanation": "The same worker returns with volatile state lost. Crash-stop excludes its return; network order doesn't explain the memory loss."},
+        {"question": "A client stops waiting at second 4. There is no cancellation mechanism. The server first receives the request at second 7. Which outcome is possible?", "choices": ["Delivery proves the server replied before second 4", "The client timer has already erased it from the network", "The server executes it at second 8"], "correct": 2, "explanation": "The timer changes local client behavior. A delayed request can still reach the server and take effect."}
       ]
     },
     {
@@ -57,8 +57,8 @@
         {"question": "How does deleting duplicate records limit a retry guarantee?", "answer": "An old retry may be treated as a first attempt once its record expires."}
       ],
       "quiz": [
-        {"question": "Two simultaneous transactions see no record for the same key. Both can commit independently. What is missing?", "choices": ["Longer record retention", "A new key for the slower attempt", "Enforced uniqueness during commit"], "correct": 2, "explanation": "Checking first leaves a race. Enforcing a single winner for that key prevents both transactions from committing their effects."},
-        {"question": "A label is printed, then a database transaction saving the request ID aborts. What can a retry do?", "choices": ["Recover the ID from the aborted transaction", "Print a second label", "Cancel the first physical print"], "correct": 1, "explanation": "Paper output was outside the transaction. An absent database record cannot establish that no label was printed."}
+        {"question": "Two simultaneous transactions see no record for the same key. Both can commit independently. What is missing?", "choices": ["Enforced uniqueness during commit", "A new key for the slower attempt", "Longer record retention"], "correct": 0, "explanation": "Checking first leaves a race. Enforcing a single winner for that key prevents both transactions from committing their effects."},
+        {"question": "A label is printed, then a database transaction saving the request ID aborts. What can a retry do?", "choices": ["Print a second label", "Recover the ID from the aborted transaction", "Cancel the first physical print"], "correct": 0, "explanation": "Paper output was outside the transaction. An absent database record cannot establish that no label was printed."}
       ]
     },
     {
@@ -75,8 +75,8 @@
         {"question": "How can a client use its last write position to get read-your-writes on a single log?", "answer": "Require a replica whose applied prefix includes that position on the same history."}
       ],
       "quiz": [
-        {"question": "A primary waits for follower X to apply a change. A fresh read at Y still sees the previous value. What does that establish?", "choices": ["X violated its contract", "The observation is compatible with the contract", "Y has lost its durable log"], "correct": 1, "explanation": "The acknowledgment only constrains X. Y might even have saved the update and still be waiting to replay it."},
-        {"question": "A client needs its write at 20. Which follower can serve it immediately on the same log?", "choices": ["Saved 21, applied 20", "Saved 22, applied 19", "Saved 20, applied 18"], "correct": 0, "explanation": "Applied position determines visibility. The longest saved prefix can still lag in replay."}
+        {"question": "A primary reports success after waiting for follower X to apply a change. A fresh read at Y still sees the previous value. What can you conclude?", "choices": ["X broke its promise to apply the change", "Y lost the update from its durable log", "The read is consistent with the promise"], "correct": 2, "explanation": "The acknowledgment only constrains X. Y might even have saved the update and still be waiting to replay it."},
+        {"question": "A client needs its write at 20. Which follower can serve it immediately on the same log?", "choices": ["Saved 20, applied 18", "Saved 21, applied 20", "Saved 22, applied 19"], "correct": 1, "explanation": "Applied position determines visibility. The longest saved prefix can still lag in replay."}
       ]
     },
     {
@@ -93,8 +93,8 @@
         {"question": "What time bound on staleness follows from eventual convergence alone?", "answer": "None. Replicas must eventually agree under the stated propagation and quiescence assumptions."}
       ],
       "quiz": [
-        {"question": "A register starts at 0. Its only write of 1 spans 1–9. Two reads span 2–7 and 4–5, returning 0 and 1 respectively. Which placement works?", "choices": ["Write at 1.5, reads at 3 and 4.5", "Write at 8, reads at 3 and 4.5", "Write at 3.5, reads at 3 and 4.5"], "correct": 2, "explanation": "The 0 read must precede the write and the 1 read must follow it. Their response order doesn't force their effect order."},
-        {"question": "A client finishes writing red before it starts writing gold. After the gold write finishes, a different client reads red once. There are no other writes. Which promise has already failed?", "choices": ["Linearizability", "Eventual convergence", "The writer's read-your-writes guarantee"], "correct": 0, "explanation": "The calls don't overlap, so the only legal order is red, gold, read. The read must return gold. A different client's observation doesn't test the writer's session guarantee, and convergence could still occur."}
+        {"question": "A register starts at 0. Its only write of 1 spans 1–9. Two reads span 2–7 and 4–5, returning 0 and 1 respectively. Which placement works?", "choices": ["Write at 1.5, reads at 3 and 4.5", "Write at 3.5, reads at 3 and 4.5", "Write at 8, reads at 3 and 4.5"], "correct": 1, "explanation": "The 0 read must precede the write and the 1 read must follow it. Their response order doesn't force their effect order."},
+        {"question": "A client finishes writing red before it starts writing gold. After the gold write finishes, a different client reads red once. There are no other writes. Which promise has already failed?", "choices": ["The writer's read-your-writes guarantee", "Eventual convergence", "Linearizability"], "correct": 2, "explanation": "The calls don't overlap, so the only legal order is red, gold, read. The read must return gold. A different client's observation doesn't test the writer's session guarantee, and convergence could still occur."}
       ]
     },
     {
@@ -129,8 +129,8 @@
         {"question": "Why does a CAP argument allow a partition to last forever?", "answer": "If contact always returned, waiting for recovery could still meet an eventual-response requirement with no deadline."}
       ],
       "quiz": [
-        {"question": "All partitions in a model heal after some finite but unknown time. A read always waits for healing and then completes. Which claim follows?", "choices": ["Every such read meets a fixed deadline", "The read can meet eventual completion", "The read must return a stale value"], "correct": 1, "explanation": "Each wait ends in this model, though no uniform bound follows. A permanent split is excluded by assumption."},
-        {"question": "A five-node register serves all requests on the connected side of three and rejects writes on the working side of two. Which observation directly refutes CAP availability?", "choices": ["Three nodes can coordinate", "The sides differ in size", "A working node refuses a valid write"], "correct": 2, "explanation": "The definition quantifies over each request to a non-failing node. Serving most replicas doesn't satisfy it."}
+        {"question": "All partitions in a model heal after some finite but unknown time. A read always waits for healing and then completes. Which claim follows?", "choices": ["The read can meet eventual completion", "Every such read meets a fixed deadline", "The read must return a stale value"], "correct": 0, "explanation": "Each wait ends in this model, though no uniform bound follows. A permanent split is excluded by assumption."},
+        {"question": "A five-node register serves all requests on the connected side of three and rejects writes on the working side of two. Which observation directly refutes CAP availability?", "choices": ["Three nodes can coordinate", "A working node refuses a valid write", "The sides differ in size"], "correct": 1, "explanation": "The definition quantifies over each request to a non-failing node. Serving most replicas doesn't satisfy it."}
       ]
     },
     {
@@ -148,7 +148,7 @@
         {"question": "What does FLP rule out for deterministic consensus with one possible crash in a fully asynchronous system?", "answer": "A guarantee of termination in every allowed execution. Many executions may still finish."}
       ],
       "quiz": [
-        {"question": "A six-member Raft cluster splits 3–3. Each side starts a new election with no prior votes in that term. What can happen during the split?", "choices": ["Neither side can elect a leader", "Each side elects a leader for that term", "The side with the longer log wins automatically"], "correct": 0, "explanation": "A strict majority of six is four. Log freshness affects votes but cannot replace missing voters."},
+        {"question": "A six-member Raft cluster splits 3–3. Each side starts a new election with no prior votes in that term. What can happen during the split?", "choices": ["Each side elects a leader for that term", "Neither side can elect a leader", "The side with the longer log wins automatically"], "correct": 1, "explanation": "A strict majority of six is four. Log freshness affects votes but cannot replace missing voters."},
         {"question": "A Raft cluster keeps splitting votes. No command commits and no conflicting command is applied. Which symptom is visible?", "choices": ["Two leaders elected in one term", "A loss of progress", "Conflicting committed histories"], "correct": 1, "explanation": "Repeated elections delay progress. The trace shows no conflicting decisions and supplies no evidence of a safety violation."}
       ]
     },
@@ -166,7 +166,7 @@
         {"question": "How can a read use the ordinary Raft log to obtain a linearizable result?", "answer": "Commit the read as a command and capture the result when applying that slot after its preceding prefix."}
       ],
       "quiz": [
-        {"question": "A three-node leader records a new command only on its own disk, then crashes without replying. The other two elect a leader and replace that slot. What was lost?", "choices": ["A committed command", "A majority decision", "An uncommitted proposal"], "correct": 2, "explanation": "Only one of three had the new entry. An append alone doesn't establish commitment, and a conflicting new leader prefix can replace it."},
+        {"question": "A three-node leader records a new command only on its own disk, then crashes without replying. The other two elect a leader and replace that slot. What was lost?", "choices": ["An uncommitted proposal", "A majority decision", "A committed command"], "correct": 0, "explanation": "Only one of three had the new entry. An append alone doesn't establish commitment, and a conflicting new leader prefix can replace it."},
         {"question": "A new leader applies a committed increment, but the request ID lived only in the former leader's memory. A matching retry arrives. What is still possible?", "choices": ["A second increment in another committed slot", "Two different commands committed at the original slot", "Recovery of the ID from the increment amount alone"], "correct": 0, "explanation": "Consensus orders commands. Without retained identity, two slots can represent the same intent even while every replica agrees on both."}
       ]
     }

@@ -20,7 +20,7 @@
       ],
       "quiz": [
         {"question":"Page 4 is cached. A one-page cache receives page requests 4, 7, 7, 4. How many loads?", "choices":["One","Two","Three"],"correct":1,"explanation":"The first 4 and second 7 hit. Switching to 7 and back to 4 costs two loads."},
-        {"question":"After a timetable correction, train 30 moves from (1,7) to (1,9). What changed?", "choices":["The slot only, within the same page","The page only, within the same table","The train's logical key and page"],"correct":0,"explanation":"The first coordinate is still 1. The new version has slot 9, while the key remains 30."}
+        {"question":"After a timetable correction, train 30 moves from (1,7) to (1,9). What changed?", "choices":["The train's logical key and page","The page only, within the same table","The slot only, within the same page"],"correct":2,"explanation":"The first coordinate is still 1. The new version has slot 9, while the key remains 30."}
       ]
     },
     {
@@ -37,8 +37,8 @@
         {"question":"How can an index insert cause a parent page to split?", "answer":"A leaf split needs a new parent pointer. That pointer may overflow the parent."}
       ],
       "quiz": [
-        {"question":"Which ascending B-tree directly supplies all sales for one day in price order across all stations?", "choices":["(station, day, price)","(day, station, price)","(day, price, station)"],"correct":2,"explanation":"Fixing day leaves price as the next ordering key. A station before price groups sales by station first."},
-        {"question":"An ascending index on (train, minute) holds distinct minutes for trains 7, 8 and 9, with no nulls. Which single entry gives train 8's latest minute?", "choices":["The last entry for train 8","The first entry for train 8","The last entry of the entire index"],"correct":0,"explanation":"Within train 8, minutes increase. The global last entry belongs to train 9."}
+        {"question":"Which ascending B-tree directly supplies all sales for one day in price order across all stations?", "choices":["(day, price, station)","(day, station, price)","(station, day, price)"],"correct":0,"explanation":"Fixing day leaves price as the next ordering key. A station before price groups sales by station first."},
+        {"question":"An ascending index on (train, minute) holds distinct minutes for trains 7, 8 and 9, with no nulls. Which single entry gives train 8's latest minute?", "choices":["The last entry of the entire index","The first entry for train 8","The last entry for train 8"],"correct":2,"explanation":"Within train 8, minutes increase. The global last entry belongs to train 9."}
       ]
     },
     {
@@ -55,8 +55,8 @@
         {"question":"What does standalone `ANALYZE trips` give the PostgreSQL planner?", "answer":"Statistics about the table and its values, used to estimate row counts and plan costs."}
       ],
       "quiz": [
-        {"question":"Two reports each match 200 rows. One touches 2 heap pages and the other 180. Which fact changes the cost of fetching the matches?", "choices":["Their identical output counts","Their different page locality","Their identical column names"],"correct":1,"explanation":"A row count alone hides how many pages must be visited. Nearby rows can reuse a page."},
-        {"question":"A plan ends at estimated cost 85. What does that establish?", "choices":["It needs 85 page loads","It ran in 85 milliseconds","Its estimated total cost is 85 planner units"],"correct":2,"explanation":"The score combines multiple kinds of work. Plain EXPLAIN supplies no measured runtime."}
+        {"question":"Two reports each match 200 rows. One touches 2 heap pages and the other 180. Which fact changes the cost of fetching the matches?", "choices":["Their identical output counts","Their identical column names","Their different page locality"],"correct":2,"explanation":"A row count alone hides how many pages must be visited. Nearby rows can reuse a page."},
+        {"question":"A plan ends at estimated cost 85. What does that establish?", "choices":["It needs 85 page loads","It costs 85 planner units","It ran in 85 milliseconds"],"correct":1,"explanation":"The score combines multiple kinds of work. Plain EXPLAIN supplies no measured runtime."}
       ]
     },
     {
@@ -74,8 +74,8 @@
         {"question":"Why take care with `EXPLAIN ANALYZE UPDATE ...`?", "answer":"It executes the update to measure it. Plain `EXPLAIN` only plans it."}
       ],
       "quiz": [
-        {"question":"A scan emits an average of 6 rows over 12 loops. Each loop discards another 4 rows. Roughly how many rows reach its parent?", "choices":["72","120","6"],"correct":0,"explanation":"Only emitted rows reach the parent: 6 × 12. The discarded rows contribute work but no output."},
-        {"question":"An outer scan expected 10 rows and produced 500. An inner probe expected and returned one per loop. What explains the extra probes?", "choices":["The inner result grew fiftyfold","The outer scan supplied fifty times as many drivers","The inner estimate already counted all loops"],"correct":1,"explanation":"In this simple loop the outer row count sets the probe count. Each individual probe behaved as expected."}
+        {"question":"A scan emits an average of 6 rows over 12 loops. Each loop discards another 4 rows. Roughly how many rows reach its parent?", "choices":["6","72","120"],"correct":1,"explanation":"Only emitted rows reach the parent: 6 × 12. The discarded rows contribute work but no output."},
+        {"question":"An outer scan expected 10 rows and produced 500. An inner probe expected and returned one per loop. What explains the extra probes?", "choices":["The outer scan supplied fifty times as many drivers","The inner result grew fiftyfold","The inner estimate already counted all loops"],"correct":0,"explanation":"In this simple loop the outer row count sets the probe count. Each individual probe behaved as expected."}
       ]
     },
     {
@@ -92,7 +92,7 @@
         {"question":"Why can't a nonnegative balance check ensure conservation across a transfer?", "answer":"Both balances can stay nonnegative while an omitted debit or credit changes their sum."}
       ],
       "quiz": [
-        {"question":"An autocommitted debit takes 10 down to 7. A new transaction adds 3 elsewhere and rolls back. What remains of the debit?", "choices":["It is reversed to 10","It waits for another commit","It remains at 7"],"correct":2,"explanation":"The debit belonged to a completed transaction. The rollback reaches only the later credit."},
+        {"question":"An autocommitted debit takes 10 down to 7. A new transaction adds 3 elsewhere and rolls back. What remains of the debit?", "choices":["It remains at 7","It waits for another commit","It is reversed to 10"],"correct":0,"explanation":"The debit belonged to a completed transaction. The rollback reaches only the later credit."},
         {"question":"A unique office starts with exactly 3 seats. A debit uses seats >= 3 and subtracts 3 RETURNING seats. What indicates success?", "choices":["One result row containing 0","No result rows","One result row containing 3"],"correct":0,"explanation":"Equality passes the guard. RETURNING reports the new balance; a returned zero differs from zero rows."}
       ]
     },
@@ -112,7 +112,7 @@
       ],
       "quiz": [
         {"question":"A plain Read Committed scan starts while the fare is 8. Another session commits fare 9 before the scan reaches that row. Which fare does this scan see?", "choices":["9 because the row was visited later","8 from the statement snapshot","Neither until a second scan"],"correct":1,"explanation":"Visibility is set at statement start. The next statement can see 9."},
-        {"question":"A changes 6 seats to 4. B at Read Committed waits to subtract 2 where seats >= 2. A commits. What does B return with RETURNING seats?", "choices":["No row","4","2"],"correct":2,"explanation":"Four still qualifies. B subtracts from the updated version, so its result is 2."}
+        {"question":"A changes 6 seats to 4. B at Read Committed waits to subtract 2 where seats >= 2. A commits. What does B return with RETURNING seats?", "choices":["No row","2","4"],"correct":1,"explanation":"Four still qualifies. B subtracts from the updated version, so its result is 2."}
       ]
     },
     {
@@ -130,7 +130,7 @@
         {"question":"What must a retry after SQLSTATE `40001` include?", "answer":"The entire transaction, including the reads and application logic that select the writes."}
       ],
       "quiz": [
-        {"question":"At Repeatable Read, A issues only BEGIN. B changes a price from 4 to 7 and commits. A reads it, B commits 8, A reads again. What does A see?", "choices":["7 then 7","4 then 4","7 then 8"],"correct":0,"explanation":"A's first query establishes the snapshot after 7 commits. The later 8 stays outside it."},
+        {"question":"At Repeatable Read, A issues only BEGIN. B changes a price from 4 to 7 and commits. A reads it, B commits 8, A reads again. What does A see?", "choices":["4 then 4","7 then 7","7 then 8"],"correct":1,"explanation":"A's first query establishes the snapshot after 7 commits. The later 8 stays outside it."},
         {"question":"Two backup engines are ready. Each of two dispatchers tries to disable a different one, but only if both are ready. No one else changes them. Which observation alone proves a serialization anomaly?", "choices":["Both began before either finished","Both read the same initial count","Both committed and neither engine remains ready"],"correct":2,"explanation":"Either serial order leaves a ready engine. Overlap or matching initial reads alone cannot establish that both decisions took effect."}
       ]
     },
@@ -149,8 +149,8 @@
         {"question":"What promise does asynchronous commit relax?", "answer":"A success reply can precede durable commit, so a crash may erase recently acknowledged work."}
       ],
       "quiz": [
-        {"question":"A storage trace shows a changed page persisted before the corresponding WAL change record was durable. Which rule failed?", "choices":["Write-ahead ordering","Snapshot stability","The index's key order"],"correct":0,"explanation":"A page must wait for the WAL describing its changes. Snapshot timing concerns readers."},
-        {"question":"A crash destroys the only disk, including all local WAL. Which preparation supports recovery to a chosen time after a backup?", "choices":["More frequent checkpoints on that disk","A separate physical backup and continuous archived WAL through the target","Synchronous commit on that disk alone"],"correct":1,"explanation":"Redo needs surviving input. A prior backup supplies a starting state and the archived log supplies subsequent changes."}
+        {"question":"A storage trace shows a changed page persisted before the corresponding WAL change record was durable. Which rule failed?", "choices":["The index's key order","Snapshot stability","Write-ahead ordering"],"correct":2,"explanation":"A page must wait for the WAL describing its changes. Snapshot timing concerns readers."},
+        {"question":"You have an off-site physical backup. A crash destroys the database disk and its local WAL. What else do you need to recover to a chosen time after the backup?", "choices":["An off-site WAL archive with no gaps through the target","A checkpoint on that disk at the target time","A list of transactions committed since the backup"],"correct":0,"explanation":"Restore the backup and replay the archived WAL to the target. A list of transaction IDs lacks the changes needed for redo, and a checkpoint on the lost disk cannot help."}
       ]
     },
     {
@@ -168,8 +168,8 @@
         {"question":"Does a foreign key from receipt to sale ensure every sale has a receipt?", "answer":"No. It enforces the reference from receipt to sale. The creation workflow must also require a receipt."}
       ],
       "quiz": [
-        {"question":"A committed sale has (trip 6, seat 3, request 80). A new sale proposes (trip 7, seat 3, request 80). Which sale constraint conflicts?", "choices":["Only the composite primary key","Both unique keys","Only the request ID constraint"],"correct":2,"explanation":"Trip 7 makes the seat pair distinct. Request 80 is already used across all trips."},
-        {"question":"A failed retry reports a uniqueness violation. After rollback, a fresh lookup shows the requested seat belongs to a different request and your own ID is absent. What can you conclude?", "choices":["Your original sale succeeded","The seat is taken by another request","The receipt proves your payment failed"],"correct":1,"explanation":"The seat key can conflict independently of the request ID. The other sale establishes occupancy and says nothing about an external charge."}
+        {"question":"A committed sale has (trip 6, seat 3, request 80). A new sale proposes (trip 7, seat 3, request 80). Which sale constraint conflicts?", "choices":["Only the request ID constraint","Both unique keys","Only the composite primary key"],"correct":0,"explanation":"Trip 7 makes the seat pair distinct. Request 80 is already used across all trips."},
+        {"question":"A failed retry reports a uniqueness violation. After rollback, a fresh lookup shows the requested seat belongs to a different request and your own ID is absent. What can you conclude?", "choices":["Your original sale succeeded","The receipt proves your payment failed","The seat is taken by another request"],"correct":2,"explanation":"The seat key can conflict independently of the request ID. The other sale establishes occupancy and says nothing about an external charge."}
       ]
     }
   ]

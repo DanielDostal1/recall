@@ -20,7 +20,7 @@
       ],
       "quiz": [
         {"question":"A direct TCP request goes from `192.0.2.1:49160` to `192.0.2.7:9000`. Which port receives the reply at the client?","choices":["9000","49160","A new port chosen by the server"],"correct":1,"explanation":"The reply reverses the endpoints. Port 9000 is the server's source port on the return trip."},
-        {"question":"An app changes `/today` to `/tomorrow` on the same host and port. What must change?","choices":["The HTTP request target","The server IP address","The client TCP port"],"correct":0,"explanation":"The path selects a different target. The same connection can carry the next request."}
+        {"question":"An app changes `/today` to `/tomorrow` on the same host and port. What must change?","choices":["The server IP address","The HTTP request target","The client TCP port"],"correct":1,"explanation":"The path selects a different target. The same connection can carry the next request."}
       ]
     },
     {
@@ -37,7 +37,7 @@
         {"question":"What is the remaining TTL of a cached DNS answer after a cache hit?","answer":"The received TTL minus elapsed time since it was cached. A hit alone doesn't reset it."}
       ],
       "quiz": [
-        {"question":"An answer arrives at 14:02:50 with TTL 100 seconds. It is reused at 14:03:30. Under exact-expiry caching, when does it expire?","choices":["14:03:50","14:05:10","14:04:30"],"correct":2,"explanation":"Add 1 minute 40 seconds to arrival. Adding it to the later hit would incorrectly extend the entry."},
+        {"question":"An answer arrives at 14:02:50 with TTL 100 seconds. It is reused at 14:03:30. Under exact-expiry caching, when does it expire?","choices":["14:03:50","14:04:30","14:05:10"],"correct":1,"explanation":"Add 1 minute 40 seconds to arrival. Adding it to the later hit would incorrectly extend the entry."},
         {"question":"A resolver has an unexpired referral but no address for a station name. What can the referral save it?","choices":["Some steps in finding the authoritative server","The need to obtain an address for a new direct connection","The TCP setup to the station server"],"correct":0,"explanation":"A referral provides directions for DNS lookup. It supplies neither the final station record nor an open application connection."}
       ]
     },
@@ -56,7 +56,7 @@
       ],
       "quiz": [
         {"question":"Routes are `203.0.113.0/24` via X, `203.0.0.0/16` via Y and a default via Z. Where does `203.1.113.4` go?","choices":["X","Y","Z"],"correct":2,"explanation":"The second number differs, so neither specific prefix matches. A matching third number can't repair an earlier mismatch."},
-        {"question":"Two packets have the same destination IP but different TCP ports. A router uses only destination IP prefixes and its table is unchanged, with a unique best match. What follows?","choices":["They need separate routes","They take the same next hop","They belong to the same TCP connection"],"correct":1,"explanation":"The lookup has identical inputs. Different ports distinguish endpoints but play no role in this table."}
+        {"question":"Two packets have the same destination IP but different TCP ports. A router uses only destination IP prefixes and its table is unchanged, with a unique best match. What follows?","choices":["They take the same next hop","They need separate routes","They belong to the same TCP connection"],"correct":0,"explanation":"The lookup has identical inputs. Different ports distinguish endpoints but play no role in this table."}
       ]
     },
     {
@@ -73,8 +73,8 @@
         {"question":"Why can several packets cross two store-and-forward links faster than sequential end-to-end trips suggest?","answer":"While the second link sends one packet, the first link can already send the next."}
       ],
       "quiz": [
-        {"question":"A 500-byte frame starts immediately on a 2 Mb/s link with 5 ms propagation. When does its last bit arrive?","choices":["7 ms","5.25 ms","2 ms"],"correct":0,"explanation":"4,000 bits take 2 ms to launch. The last bit then travels for 5 ms. Using bytes as bits gives 5.25 ms."},
-        {"question":"Two frames are ready at time zero. Each takes 3 ms to send on each of two store-and-forward links. Ignore propagation and processing. When does the second finish?","choices":["6 ms","12 ms","9 ms"],"correct":2,"explanation":"The first reaches the router at 3 ms. From 3 to 6 ms both links work. The second frame uses the final link from 6 to 9 ms."}
+        {"question":"A 500-byte frame starts immediately on a 2 Mb/s link with 5 ms propagation. When does its last bit arrive?","choices":["2 ms","5.25 ms","7 ms"],"correct":2,"explanation":"4,000 bits take 2 ms to launch. The last bit then travels for 5 ms. Using bytes as bits gives 5.25 ms."},
+        {"question":"Two frames are ready at time zero. Each takes 3 ms to send on each of two store-and-forward links. Ignore propagation and processing. When does the second finish?","choices":["6 ms","9 ms","12 ms"],"correct":1,"explanation":"The first reaches the router at 3 ms. From 3 to 6 ms both links work. The second frame uses the final link from 6 to 9 ms."}
       ]
     },
     {
@@ -91,7 +91,7 @@
         {"question":"How much setup time does an ordinary TCP handshake add before a client can send its first request?","answer":"About one RTT. The request can travel with the third handshake message."}
       ],
       "quiz": [
-        {"question":"The receiver expects 90 and has buffered 100–119. Bytes 90–99 arrive. What can it cumulatively acknowledge?","choices":["100","120","119"],"correct":1,"explanation":"The gap is closed through 119 inclusive. The ACK names the next expected byte."},
+        {"question":"The receiver expects 90 and has buffered 100–119. Bytes 90–99 arrive. What can it cumulatively acknowledge?","choices":["100","119","120"],"correct":2,"explanation":"The gap is closed through 119 inclusive. The ACK names the next expected byte."},
         {"question":"The server TCP has acknowledged the entire request, but the client has no response yet. What is established?","choices":["The server TCP received the request bytes","The application finished the request","The response was lost on its way back"],"correct":0,"explanation":"TCP acknowledges receipt. The application may still be waiting to read or process those bytes."}
       ]
     },
@@ -109,8 +109,8 @@
         {"question":"How many data bytes must stay outstanding to sustain a target rate over an RTT in a simple steady model?","answer":"Multiply the target in bytes per second by RTT in seconds."}
       ],
       "quiz": [
-        {"question":"A receiver advertises zero, `cwnd` is 12,000 bytes and nothing is outstanding. Which change alone creates room for ordinary new data?","choices":["Doubling cwnd","Halving the RTT","Advertising 4,000 bytes of receive space"],"correct":2,"explanation":"The smaller window is zero until the receiver opens it. A faster path can't free receiver space."},
-        {"question":"A steady transfer is limited by an unchanged 16,000-byte window. RTT falls from 80 to 40 ms. What happens to its estimated rate ceiling?","choices":["It stays at 1.6 Mb/s","It rises to 3.2 Mb/s","It falls to 0.8 Mb/s"],"correct":1,"explanation":"The same byte allowance turns over twice as fast: 128,000 bits divided by 0.040 seconds."}
+        {"question":"A receiver advertises zero, `cwnd` is 12,000 bytes and nothing is outstanding. Which change alone creates room for ordinary new data?","choices":["Advertising 4,000 bytes of receive space","Cutting round-trip time in half","Raising cwnd to 24,000 bytes"],"correct":0,"explanation":"The smaller window is zero until the receiver opens it. A faster path can't free receiver space."},
+        {"question":"A steady transfer is limited by an unchanged 16,000-byte window. RTT falls from 80 to 40 ms. What happens to its estimated rate ceiling?","choices":["It falls to 0.8 Mb/s","It stays at 1.6 Mb/s","It rises to 3.2 Mb/s"],"correct":2,"explanation":"The same byte allowance turns over twice as fast: 128,000 bits divided by 0.040 seconds."}
       ]
     },
     {
@@ -127,8 +127,8 @@
         {"question":"Why can a client receive `200 OK` and still have an incomplete response?","answer":"The status arrives before the body. The connection can end before the declared body length arrives."}
       ],
       "quiz": [
-        {"question":"A GET 200 response uses only `Content-Length` for framing. Its entire body is `ČD` in UTF-8, with a two-byte Č and one-byte D. What length fits?","choices":["3","2","4"],"correct":0,"explanation":"The two characters occupy three bytes. The empty line ending the headers contributes nothing to the body length."},
-        {"question":"A direct HTTP request returns a complete 404 response. Which conclusion fits the evidence?","choices":["The TCP handshake failed","The name had no usable address","An HTTP server replied about the requested target"],"correct":2,"explanation":"A complete HTTP reply demonstrates an exchange. The status concerns the target and doesn't establish a connection failure."}
+        {"question":"A GET 200 response uses only `Content-Length` for framing. Its entire body is `ČD` in UTF-8, with a two-byte Č and one-byte D. What length fits?","choices":["2","3","4"],"correct":1,"explanation":"The two characters occupy three bytes. The empty line ending the headers contributes nothing to the body length."},
+        {"question":"A direct HTTP request returns a complete 404 response. Which conclusion fits the evidence?","choices":["An HTTP server replied about the requested target","The name had no usable address","The TCP handshake failed"],"correct":0,"explanation":"A complete HTTP reply demonstrates an exchange. The status concerns the target and doesn't establish a connection failure."}
       ]
     },
     {
@@ -146,7 +146,7 @@
       ],
       "quiz": [
         {"question":"In a sequential trace, request sent / first byte / last byte changes from `40 / 90 / 210` to `40 / 190 / 310` ms. Which interval grew?","choices":["First byte to last byte","Request sent to first byte","Start to request sent"],"correct":1,"explanation":"The wait for the first byte rises from 50 to 150 ms. Delivery still takes 120 ms despite the later finish."},
-        {"question":"A complete 60,000-byte body takes 120 ms after the first byte, with negligible header time. A stable 40,000-byte effective TCP window and 40 ms RTT are reported. What does the steady model suggest?","choices":["Delivery matches the 4 Mb/s window ceiling","Delivery exceeds the 2 Mb/s window ceiling","Delivery falls below the 8 Mb/s window ceiling"],"correct":2,"explanation":"The body averages 480,000 bits / 0.120 s = 4 Mb/s. The window permits about 320,000 bits / 0.040 s = 8 Mb/s. The ceiling alone doesn't explain the lower rate."}
+        {"question":"A complete 60,000-byte body takes 120 ms after the first byte, with negligible header time. A stable 40,000-byte effective TCP window and 40 ms RTT are reported. What does the steady model suggest?","choices":["Delivery exceeds the 2 Mb/s window ceiling","Delivery matches the 4 Mb/s window ceiling","Delivery falls below the 8 Mb/s window ceiling"],"correct":2,"explanation":"The body averages 480,000 bits / 0.120 s = 4 Mb/s. The window permits about 320,000 bits / 0.040 s = 8 Mb/s. The ceiling alone doesn't explain the lower rate."}
       ]
     }
   ]

@@ -19,8 +19,8 @@
         {"question":"How can you bound support in a population when some votes are unknown?","answer":"For the lower bound, count only known yes votes. For the upper bound, count every unknown vote as a yes too. Divide each count by the full population size."}
       ],
       "quiz": [
-        {"question":"A festival estimates satisfaction among all ticket buyers by interviewing every tenth person leaving after the encore. Which change directly addresses missing early leavers?","choices":["Interview every fifth person after the encore","Draw buyers from all ticket records and contact them later","Choose the first interview after the encore by lottery"],"correct":1,"explanation":"The ticket records include early leavers. Changing the spacing or starting point at the exit still restricts the sample to people who stayed."},
-        {"question":"Of 80 staff, 48 return a poll and 37 vote yes. What's the largest possible share in favour among all staff?","choices":["77.1%","46.25%","86.25%"],"correct":2,"explanation":"All 32 unknown votes could be yes, giving 69/80. The 77.1% figure describes respondents; 46.25% is the lower bound."}
+        {"question":"A festival estimates satisfaction among all ticket buyers by interviewing every tenth person leaving after the encore. Which change directly addresses missing early leavers?","choices":["Draw buyers from all ticket records and contact them later","Interview every fifth person after the encore","Choose the first interview after the encore by lottery"],"correct":0,"explanation":"The ticket records include early leavers. Changing the spacing or starting point at the exit still restricts the sample to people who stayed."},
+        {"question":"Of 80 staff, 48 return a poll and 37 vote yes. What's the largest possible share in favour among all staff?","choices":["46.25%","77.1%","86.25%"],"correct":2,"explanation":"All 32 unknown votes could be yes, giving 69/80. The 77.1% figure describes respondents; 46.25% is the lower bound."}
       ]
     },
     {
@@ -37,8 +37,8 @@
         {"question":"What summary directly measures how often a maximum acceptable wait was met?","answer":"The number of waits at or below the limit divided by the total number observed."}
       ],
       "quiz": [
-        {"question":"One of ten invoices, already the largest, is corrected upwards by €70. What changes?","choices":["Mean rises €7; median unchanged","Mean rises €70; median unchanged","Mean and median both rise €7"],"correct":0,"explanation":"The total rises €70 spread across ten invoices. The fifth and sixth sorted values stay fixed."},
-        {"question":"A courier's delivery times in hours are 8, 2, 5, 2, 6, 1. Which pair gives the median and the share delivered within five hours inclusive?","choices":["4 hours and 4/6","3.5 hours and 4/6","3.5 hours and 3/6"],"correct":1,"explanation":"Sorted times are 1, 2, 2, 5, 6, 8. The middle pair averages 3.5; the delivery at exactly five hours counts. Four hours is the mean."}
+        {"question":"One of ten invoices, already the largest, is corrected upwards by €70. What changes?","choices":["Mean and median both rise €7","Mean rises €70; median unchanged","Mean rises €7; median unchanged"],"correct":2,"explanation":"The total rises €70 spread across ten invoices. The fifth and sixth sorted values stay fixed."},
+        {"question":"A courier's delivery times in hours are 8, 2, 5, 2, 6, 1. Which pair gives the median and the share delivered within five hours inclusive?","choices":["3.5 hours and 3/6","3.5 hours and 4/6","4 hours and 4/6"],"correct":1,"explanation":"Sorted times are 1, 2, 2, 5, 6, 8. The middle pair averages 3.5; the delivery at exactly five hours counts. Four hours is the mean."}
       ]
     },
     {
@@ -55,7 +55,7 @@
         {"question":"Why can the number of incidents rise while incidents per trip fall?","answer":"Trip volume can grow faster than the incident count. The count measures workload; the rate adjusts for exposure."}
       ],
       "quiz": [
-        {"question":"A yearly cancellation risk drops from 5% to 4%. Which headline preserves both scales?","choices":["Down 1% relatively, 10 fewer per 1,000","Down 25% relatively, 1 fewer per 1,000","Down 20% relatively, 10 fewer per 1,000"],"correct":2,"explanation":"One percentage point equals 10 per 1,000. Divide by the original 5% to get 20%; dividing by 4% answers the reverse question."},
+        {"question":"A yearly cancellation risk drops from 5% to 4%. Which headline preserves both scales?","choices":["Down 1% relatively, 10 fewer per 1,000","Down 20% relatively, 10 fewer per 1,000","Down 25% relatively, 1 fewer per 1,000"],"correct":1,"explanation":"One percentage point equals 10 per 1,000. Divide by the original 5% to get 20%; dividing by 4% answers the reverse question."},
         {"question":"Lift A stopped unexpectedly 6 times in 3,000 operating hours. B stopped 4 times in 1,000 hours. Which comparison fits an engineer budgeting callouts per operating hour?","choices":["A has half B's rate","A has 50% more per hour","B has half A's rate"],"correct":0,"explanation":"A has 2 stops per 1,000 hours versus B's 4. Comparing 6 with 4 alone ignores the longer operating time."}
       ]
     },
@@ -73,8 +73,8 @@
         {"question":"When can you simply add two probabilities to get the chance of either event or both?","answer":"When their overlap has probability zero. Otherwise subtract the overlap once because addition counts it twice."}
       ],
       "quiz": [
-        {"question":"Three independent orders each have an 80% chance of arriving today. What's the chance at least one arrives later, assuming all will arrive?","choices":["60%","48.8%","51.2%"],"correct":1,"explanation":"All three arrive today with probability 0.8 × 0.8 × 0.8 = 0.512. Subtract from one. Adding three 20% chances counts some orders' joint delays repeatedly."},
-        {"question":"On 70% of days a path is clear. On clear-path days the ferry runs 90% of the time. How often can you use both that day?","choices":["80%","90%","63%"],"correct":2,"explanation":"The 90% applies within the 70% of days with a clear path. Multiplying gives 63%; no independence assumption is needed."}
+        {"question":"Three independent orders each have an 80% chance of arriving today. What's the chance at least one arrives later, assuming all will arrive?","choices":["48.8%","51.2%","60%"],"correct":0,"explanation":"All three arrive today with probability 0.8 × 0.8 × 0.8 = 0.512. Subtract from one. Adding three 20% chances counts some orders' joint delays repeatedly."},
+        {"question":"On 70% of days a path is clear. On clear-path days the ferry runs 90% of the time. How often can you use both that day?","choices":["63%","80%","90%"],"correct":0,"explanation":"The 90% applies within the 70% of days with a clear path. Multiplying gives 63%; no independence assumption is needed."}
       ]
     },
     {
@@ -93,8 +93,8 @@
         {"question":"How can a rare condition generate mostly false alerts despite a low false positive rate?","answer":"Even a tiny fraction of the much larger unaffected group can outnumber the true alerts."}
       ],
       "quiz": [
-        {"question":"An audit finds 30 real faults, 24 flagged. Another 16 flags were false. What share of flags represented faults?","choices":["60%","80%","40%"],"correct":0,"explanation":"There were 24 + 16 = 40 flags. The genuine share is 24/40. Dividing 24 by 30 gives the detection rate among faults."},
-        {"question":"A machine checks 2,000 bottles for loose caps. Exactly 10% have loose caps and the rest are tight. It flags 3% of tightly capped bottles. How many false alerts does the model predict?","choices":["6","60","54"],"correct":2,"explanation":"The false positive rate applies to the 1,800 tight caps, giving 0.03 × 1,800 = 54. Using all bottles includes the loose caps."}
+        {"question":"An audit finds 30 real faults, 24 flagged. Another 16 flags were false. What share of flags represented faults?","choices":["40%","60%","80%"],"correct":1,"explanation":"There were 24 + 16 = 40 flags. The genuine share is 24/40. Dividing 24 by 30 gives the detection rate among faults."},
+        {"question":"A machine checks 2,000 bottles for loose caps. Exactly 10% have loose caps and the rest are tight. It flags 3% of tightly capped bottles. How many false alerts does the model predict?","choices":["6","54","60"],"correct":1,"explanation":"The false positive rate applies to the 1,800 tight caps, giving 0.03 × 1,800 = 54. Using all bottles includes the loose caps."}
       ]
     },
     {
@@ -111,8 +111,8 @@
         {"question":"Why can a very narrow confidence interval still be misleading?","answer":"It can measure sampling precision around a systematically biased estimate or describe a population different from the one of interest."}
       ],
       "quiz": [
-        {"question":"A trial estimates a change in mean sleep time with a 95% interval from −15 to +25 minutes. A gain of 20 minutes matters. What does the interval support?","choices":["A worthwhile gain is ruled out","Both no change and a worthwhile gain remain compatible","95% of sleepers gained at most 25 minutes"],"correct":1,"explanation":"Both zero and +20 lie inside the interval. Its target is an average change, so it doesn't locate individual sleepers."},
-        {"question":"A policy needs at least a 3 percentage point increase in participation. Which 95% interval for the increase lies wholly on the worthwhile side?","choices":["3.2 to 4.1 points","0.1 to 8.0 points","−1 to 9 points"],"correct":0,"explanation":"Only the first lower endpoint clears three. A high upper endpoint alone leaves smaller effects in play."}
+        {"question":"A trial estimates a change in mean sleep time with a 95% interval from −15 to +25 minutes. A gain of 20 minutes matters. What does the interval support?","choices":["Both no change and a worthwhile gain remain compatible","A worthwhile gain is ruled out","95% of sleepers gained at most 25 minutes"],"correct":0,"explanation":"Both zero and +20 lie inside the interval. Its target is an average change, so it doesn't locate individual sleepers."},
+        {"question":"A policy needs at least a 3 percentage point increase in participation. Which 95% interval for the increase lies wholly on the worthwhile side?","choices":["−1 to 9 points","0.1 to 8.0 points","3.2 to 4.1 points"],"correct":2,"explanation":"Only the interval starting at 3.2 clears the threshold at both ends. A high upper endpoint alone leaves smaller effects in play."}
       ]
     },
     {
@@ -130,8 +130,8 @@
         {"question":"What questions do random sampling and random assignment address?","answer":"Sampling concerns who represents the population. Assignment concerns whether the intervention can explain an outcome difference."}
       ],
       "quiz": [
-        {"question":"A random sample of employees chooses whether to work remotely. Remote workers report less stress. Which concern remains?","choices":["Random sampling makes the work choice random","The stress gap estimates the effect of an offer","Job flexibility could affect both choice and stress"],"correct":2,"explanation":"Employees still choose where to work. A flexible job might allow remote work and reduce stress independently."},
-        {"question":"A lottery offers free museum passes to half of 400 applicants. Which comparison estimates the effect of the offer on annual visits?","choices":["All 200 winners versus all 200 others","Pass users versus people who never used a pass","Winners who visited versus losers who visited"],"correct":0,"explanation":"The offer was randomized. Restricting the groups by use or by visiting selects people after assignment and may separate them by enthusiasm."}
+        {"question":"A random sample of employees chooses whether to work remotely. Remote workers report less stress. Which concern remains?","choices":["Random sampling makes the work choice random","Job flexibility could affect both choice and stress","The stress gap estimates the effect of an offer"],"correct":1,"explanation":"Employees still choose where to work. A flexible job might allow remote work and reduce stress independently."},
+        {"question":"A lottery offers free museum passes to half of 400 applicants. Which comparison estimates the effect of the offer on annual visits?","choices":["Winners who visited versus losers who visited","Pass users versus people who never used a pass","All 200 winners versus all 200 others"],"correct":2,"explanation":"The offer was randomized. Restricting the groups by use or by visiting selects people after assignment and may separate them by enthusiasm."}
       ]
     },
     {

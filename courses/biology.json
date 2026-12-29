@@ -19,8 +19,8 @@
         {"question":"Why can the concentration gradient alone fail to predict ion movement through an open channel?", "answer":"Ions carry charge. The voltage across the membrane can reinforce or oppose the concentration gradient."}
       ],
       "quiz": [
-        {"question":"Two well-mixed compartments contain 12 units of a freely diffusible neutral solute in 4 L and 8 units in 2 L respectively. Which way is initial net diffusion?", "choices":["From the 4 L side to the 2 L side","From the 2 L side to the 4 L side","Neither way, since the solute crosses freely"], "correct":1, "explanation":"The smaller side has 4 units/L versus 3 units/L. Concentration determines direction even though the larger side holds more solute."},
-        {"question":"A model membrane becomes more permeable to CO₂ while dissolved CO₂ remains higher inside. What changes immediately, all else equal?", "choices":["Net outward transfer increases","Net transfer turns inward","Outward crossings continue while inward crossings cease"], "correct":0, "explanation":"A more permeable path increases traffic in both directions. The greater concentration inside still favours outward movement overall."}
+        {"question":"Two well-mixed compartments contain 12 units of a freely diffusible neutral solute in 4 L and 8 units in 2 L respectively. Which way is initial net diffusion?", "choices":["From the 2 L side to the 4 L side","From the 4 L side to the 2 L side","Neither way, since the solute crosses freely"], "correct":0, "explanation":"The smaller side has 4 units/L versus 3 units/L. Concentration determines direction even though the larger side holds more solute."},
+        {"question":"A model membrane becomes more permeable to CO₂ while dissolved CO₂ remains higher inside. What changes immediately, all else equal?", "choices":["Outward crossings continue while inward crossings cease","Net transfer turns inward","Net outward transfer increases"], "correct":2, "explanation":"A more permeable path increases traffic in both directions. The greater concentration inside still favours outward movement overall."}
       ]
     },
     {
@@ -37,8 +37,8 @@
         {"question":"Why do many small, thin-walled air sacs help gas exchange?", "answer":"They provide a large total area for diffusion and a short distance across the barrier."}
       ],
       "quiz": [
-        {"question":"At a tissue capillary, blood O₂ and CO₂ pressures are 85 and 41 mmHg. Tissue values are 30 and 49 respectively. Which way do the gases diffuse overall?", "choices":["Both into tissue","O₂ into blood and CO₂ into tissue","O₂ into tissue and CO₂ into blood"], "correct":2, "explanation":"O₂ goes from 85 to 30 and CO₂ from 49 to 41. Compare each gas across the wall, never one gas against another."},
-        {"question":"A model sac has equal O₂ pressures in air and blood, but higher CO₂ pressure in blood. What does doubling the exchange area immediately do at those pressures?", "choices":["Increases net CO₂ transfer into air only","Increases net transfer of both gases into air","Increases net O₂ transfer into blood only"], "correct":0, "explanation":"More area helps CO₂ cross down its pressure difference. There is no O₂ difference to drive net transfer, even with more area."}
+        {"question":"At a tissue capillary, blood O₂ and CO₂ pressures are 85 and 41 mmHg. Tissue values are 30 and 49 respectively. Which way do the gases diffuse overall?", "choices":["O₂ into tissue and CO₂ into blood","O₂ into blood and CO₂ into tissue","Both into tissue"], "correct":0, "explanation":"O₂ goes from 85 to 30 and CO₂ from 49 to 41. Compare each gas across the wall, never one gas against another."},
+        {"question":"A model sac has equal O₂ pressures in air and blood, but higher CO₂ pressure in blood. What does doubling the exchange area immediately do at those pressures?", "choices":["Increases net transfer of both gases into air","Increases net CO₂ transfer into air only","Increases net O₂ transfer into blood only"], "correct":1, "explanation":"More area helps CO₂ cross down its pressure difference. There is no O₂ difference to drive net transfer, even with more area."}
       ]
     },
     {
@@ -92,7 +92,7 @@
         {"question":"How does haemoglobin help sustain oxygen diffusion out of blood in working tissue?", "answer":"As dissolved oxygen leaves and its pressure falls, haemoglobin releases oxygen into the dissolved pool."}
       ],
       "quiz": [
-        {"question":"In a model, binding capacity falls by 20% while saturation stays at 80%. What happens to the amount of bound oxygen per litre?", "choices":["It falls by 16%","It falls by 20%","It stays the same"], "correct":1, "explanation":"The same fraction of a capacity now 0.8 times as large gives 0.8 times the previous bound amount. The baseline was already at 80% saturation."},
+        {"question":"In a model, binding capacity falls by 20% while saturation stays at 80%. What happens to the amount of bound oxygen per litre?", "choices":["It falls by 20%","It falls by 16%","It stays the same"], "correct":0, "explanation":"The same fraction of a capacity now 0.8 times as large gives 0.8 times the previous bound amount. The baseline was already at 80% saturation."},
         {"question":"Blood enters a muscle at 96% saturation and leaves at 66%. Binding capacity stays at 200 mL O₂/L. How much bound oxygen was released per litre?", "choices":["60 mL","68 mL","132 mL"], "correct":0, "explanation":"The occupied fraction falls by 0.30, releasing 0.30 × 200 = 60 mL/L. The 132 mL/L value is what remains bound."}
       ]
     },
@@ -147,7 +147,7 @@
       ],
       "quiz": [
         {"question":"Two separate voltage changes in a rested model nerve fibre each approach threshold but end just below it. The fibre resets between them. What travels down the fibre?", "choices":["Two smaller action potentials","One full action potential","No action potential"], "correct":2, "explanation":"Neither change reaches threshold, and the reset prevents them adding together. A near miss does not produce a smaller travelling spike."},
-        {"question":"In a model, pressure falls and sensory firing decreases normally, but the heart cannot change rate. Which remaining reflex effect helps oppose the fall?", "choices":["Small arteries narrow","Small arteries widen","Sensory spikes grow taller"], "correct":0, "explanation":"Narrowing increases vascular resistance and supports pressure. Widening would reinforce the fall. The sensory change is encoded in frequency."}
+        {"question":"In a model, pressure falls and sensory firing decreases normally, but the heart cannot change rate. Which remaining reflex effect helps oppose the fall?", "choices":["Small arteries widen","Small arteries narrow","Sensory spikes grow taller"], "correct":1, "explanation":"Narrowing increases vascular resistance and supports pressure. Widening would reinforce the fall. The sensory change is encoded in frequency."}
       ]
     },
     {
@@ -167,7 +167,7 @@
       ],
       "quiz": [
         {"question":"At steady exercise, output is 8 L/min and oxygen use is 640 mL/min. Arterial content is 190 mL O₂/L. What is mixed venous content?", "choices":["80 mL O₂/L","110 mL O₂/L","150 mL O₂/L"], "correct":1, "explanation":"Each litre gives up 640/8 = 80 mL O₂. That is extraction. The remaining content is 190 − 80 = 110 mL O₂/L."},
-        {"question":"Between two steady stages, heart rate rises by 25%, stroke volume falls by 20%, and oxygen extraction per litre rises by 50%. How does whole-body oxygen use change?", "choices":["It rises by 55%","It stays constant","It rises by 50%"], "correct":2, "explanation":"Output changes by a factor of 1.25 × 0.80 = 1. With unchanged flow, the 1.5-fold extraction gives 1.5-fold use. Adding percentage changes misses their different bases."}
+        {"question":"Between two steady stages, heart rate rises by 25%, stroke volume falls by 20%, and oxygen extraction per litre rises by 50%. How does whole-body oxygen use change?", "choices":["It stays constant","It rises by 50%","It rises by 55%"], "correct":1, "explanation":"Output changes by a factor of 1.25 × 0.80 = 1. With unchanged flow, the 1.5-fold extraction gives 1.5-fold use. Adding percentage changes misses their different bases."}
       ]
     }
   ]

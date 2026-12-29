@@ -37,7 +37,7 @@
         {"question":"Why can the busiest minute underestimate required capacity?","answer":"Its average can smooth away shorter bursts that build queues and breach deadlines."}
       ],
       "quiz": [
-        {"question":"A timetable gets 4,800 views in two minutes. Each fetches two 15 kB responses. What is the average payload rate?","choices":["0.6 MB/s","9.6 MB/s","1.2 MB/s"],"correct":2,"explanation":"40 views/s × 2 × 15 kB = 1,200 kB/s. The figure 9.6 would be in megabits/s."},
+        {"question":"A timetable gets 4,800 views in two minutes. Each fetches two 15 kB responses. What is the average payload rate?","choices":["0.6 MB/s","1.2 MB/s","9.6 MB/s"],"correct":1,"explanation":"40 views/s × 2 × 15 kB = 1,200 kB/s. The figure 9.6 would be in megabits/s."},
         {"question":"A store retains a 200-byte record for every attempt, including failures. Of 50,000 attempts, 4,000 succeed. How much raw attempt data accumulates?","choices":["0.8 MB","10 MB","10.8 MB"],"correct":1,"explanation":"All 50,000 attempts contribute once. Counting successful attempts again would double-count them."}
       ]
     },
@@ -55,8 +55,8 @@
         {"question":"Why put visitor first in a B-tree index for one visitor's bookings by date?","answer":"Equal visitor values occupy a contiguous range, with dates ordered within it."}
       ],
       "quiz": [
-        {"question":"Each theatre numbers seats from 1 at each performance. Performance IDs are globally unique. Which booking key permits reuse while preventing double sales?","choices":["Performance ID and seat number","Theatre ID and seat number","Performance ID, seat number and buyer ID"],"correct":0,"explanation":"Performance fixes the scope of numbering. Adding buyer would permit different buyers to claim the same place."},
-        {"question":"A booking table enforces unique required desk-day pairs. Desk 900 does not exist, yet a booking for it commits. What rule is missing?","choices":["A unique booking ID","A desk-first lookup index","A foreign key to the desk catalogue"],"correct":2,"explanation":"A previously unused pair can still name an imaginary desk. A foreign key checks membership in the catalogue."}
+        {"question":"Each theatre numbers seats from 1 at each performance. Performance IDs are globally unique. Which booking key permits reuse while preventing double sales?","choices":["Theatre ID and seat number","Performance ID and seat number","Performance ID, seat number and buyer ID"],"correct":1,"explanation":"Performance fixes the scope of numbering. Adding buyer would permit different buyers to claim the same place."},
+        {"question":"A booking table enforces unique required desk-day pairs. Desk 900 does not exist, yet a booking for it commits. What rule is missing?","choices":["A foreign key to the desk catalogue","A desk-first lookup index","A unique booking ID"],"correct":0,"explanation":"A previously unused pair can still name an imaginary desk. A foreign key checks membership in the catalogue."}
       ]
     },
     {
@@ -73,8 +73,8 @@
         {"question":"Why can't a cached availability display authorise a sale?","answer":"Another sale may commit after the snapshot. The final claim must enforce the current occupancy rule."}
       ],
       "quiz": [
-        {"question":"A cache handles 500 requests/s. Hits fall from 90% to 80%. Each miss reads once. How does database demand change?","choices":["It grows by 10%","It doubles","It grows by 50%"],"correct":1,"explanation":"The miss fraction rises from 10% to 20%, taking reads from 50/s to 100/s."},
-        {"question":"A page gets a hit every second. Each hit resets a 20-second expiry. There is no invalidation. How long can an old copy survive?","choices":["Indefinitely while hits continue","Up to 20 seconds after the edit","Up to 21 seconds after the edit"],"correct":0,"explanation":"This timer measures inactivity. The page never sits idle long enough to expire."}
+        {"question":"A cache handles 500 requests/s. Hits fall from 90% to 80%. Each miss reads once. How does database demand change?","choices":["It grows by 10%","It grows by 50%","It doubles"],"correct":2,"explanation":"The miss fraction rises from 10% to 20%, taking reads from 50/s to 100/s."},
+        {"question":"A page gets a hit every second. Each hit resets a 20-second expiry. There is no invalidation. How long can an old copy survive?","choices":["Up to 20 seconds after the edit","Indefinitely while hits continue","Up to 21 seconds after the edit"],"correct":1,"explanation":"This timer measures inactivity. The page never sits idle long enough to expire."}
       ]
     },
     {
@@ -109,8 +109,8 @@
         {"question":"Why add randomness to increasing retry delays?","answer":"Clients that failed together are less likely to hit the recovering service together again."}
       ],
       "quiz": [
-        {"question":"A café allows repeat orders. Which key best identifies a retry after the phone reconnects?","choices":["Customer and menu items","Customer and a fresh ID on every transmission","Customer and an ID kept for this order"],"correct":2,"explanation":"An intentional second identical order needs its own identity. A fresh transmission ID would also split genuine retries."},
-        {"question":"A worker marks a message sent before calling the mail provider. It crashes between those steps. What failure has this introduced?","choices":["The booking rolls back","The receipt can be skipped entirely","The provider sends twice immediately"],"correct":1,"explanation":"Recovery sees a completed job even though no send was attempted. Moving the marker earlier trades duplicate risk for loss."}
+        {"question":"A café allows repeat orders. Which key best identifies a retry after the phone reconnects?","choices":["Customer and an ID kept for this order","Customer and a fresh ID on every transmission","Customer and menu items"],"correct":0,"explanation":"An intentional second identical order needs its own identity. A fresh transmission ID would also split genuine retries."},
+        {"question":"A worker marks a message sent before calling the mail provider. It crashes between those steps. What failure has this introduced?","choices":["The receipt can be skipped entirely","The booking rolls back","The provider sends twice immediately"],"correct":0,"explanation":"Recovery sees a completed job even though no send was attempted. Moving the marker earlier trades duplicate risk for loss."}
       ]
     },
     {
@@ -127,8 +127,8 @@
         {"question":"When can a uniqueness rule be enforced independently on each shard?","answer":"When every pair of rows that could violate the rule must reach the same shard, and that shard enforces it."}
       ],
       "quiz": [
-        {"question":"Five shards each handle 90 writes/s. One tenant accounts for 30% of 350 writes/s. Routing by tenant, what is the minimum load on its shard?","choices":["105 writes/s","70 writes/s","90 writes/s"],"correct":0,"explanation":"The tenant alone contributes 105 writes/s. The average of 70 hides that overload."},
-        {"question":"A badge number must be unique within a conference. Which routing key guarantees competing claims meet locally, even from different attendees?","choices":["Attendee ID","Conference ID and badge number","Conference ID and attendee ID"],"correct":1,"explanation":"Competing claims share conference and badge. Including attendee in the routing decision can separate them."}
+        {"question":"Five shards each handle 90 writes/s. One tenant accounts for 30% of 350 writes/s. Routing by tenant, what is the minimum load on its shard?","choices":["70 writes/s","90 writes/s","105 writes/s"],"correct":2,"explanation":"The tenant alone contributes 105 writes/s. The average of 70 hides that overload."},
+        {"question":"A badge number must be unique within a conference. Which routing key guarantees competing claims meet locally, even from different attendees?","choices":["Attendee ID","Conference ID and attendee ID","Conference ID and badge number"],"correct":2,"explanation":"Competing claims share conference and badge. Including attendee in the routing decision can separate them."}
       ]
     },
     {
@@ -145,8 +145,8 @@
         {"question":"How can a booking trace show where a database delay occurs?","answer":"Time the wait for a free connection separately from query execution. A long wait tells you where this request stalled; slow queries holding other connections could still be the cause."}
       ],
       "quiz": [
-        {"question":"Which observation directly signals saturation of a connection pool?","choices":["A rise in requests per second","A drop in average response size","A growing line of requests waiting for a free connection"],"correct":2,"explanation":"Waiting for a scarce resource exposes pressure on it. More traffic alone might fit comfortably."},
-        {"question":"A service returns immediate errors instead of slow successes. Which dashboard could misleadingly suggest improvement?","choices":["Mean time to any reply","Fraction of correct replies among attempts","Errors per thousand attempts"],"correct":0,"explanation":"Fast errors pull the mean down. Outcome measures reveal the loss of useful responses."}
+        {"question":"Which observation directly signals saturation of a connection pool?","choices":["More requests waiting for a connection","More connections open but idle","More queries arriving each second"],"correct":0,"explanation":"Waiting for a scarce resource exposes pressure on it. More traffic alone might fit comfortably."},
+        {"question":"A service returns immediate errors instead of slow successes. Which dashboard could misleadingly suggest improvement?","choices":["Fraction of correct replies among attempts","Mean time to any reply","Errors per thousand attempts"],"correct":1,"explanation":"Fast errors pull the mean down. Outcome measures reveal the loss of useful responses."}
       ]
     },
     {
@@ -163,7 +163,7 @@
         {"question":"What should a rehearsal of a lost booking reply verify?","answer":"A retry with the same identity and inputs returns the same decision without a second booking or receipt obligation."}
       ],
       "quiz": [
-        {"question":"A service passes a test at 500 reads/s plus 50 writes/s. Tomorrow's mix is 200 reads/s plus 150 writes/s. What follows?","choices":["The lower total establishes enough capacity","Test the new mix because write demand triples","Add three database shards before testing"],"correct":1,"explanation":"The test establishes one combination. The lower total may still impose more write work, and it gives no shard count."},
+        {"question":"A service passes a test at 500 reads/s plus 50 writes/s. Tomorrow's mix is 200 reads/s plus 150 writes/s. What follows?","choices":["The lower total establishes enough capacity","Add three database shards before testing","Test the new mix because write demand triples"],"correct":2,"explanation":"The test establishes one combination. The lower total may still impose more write work, and it gives no shard count."},
         {"question":"Bookings meet their target while the receipt backlog grows by 6 jobs/s. The provider has spare capacity and the worker is fully busy. Which change most directly tests the bottleneck?","choices":["Cache the programme for longer","Split bookings by workshop","Increase worker capacity and measure net drainage"],"correct":2,"explanation":"The worker is the observed limit. A sustained increase above six extra completions/s would start reducing the backlog at unchanged arrivals."}
       ]
     }

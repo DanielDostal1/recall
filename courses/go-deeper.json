@@ -37,8 +37,8 @@
         {"question":"What must the closer of a shared output channel know?","answer":"All sends have finished and nobody else will close it."}
       ],
       "quiz": [
-        {"question":"An open channel of capacity three holds one value. With no receiver, how many more sends can complete before a send blocks?","choices":["Three","One","Two"],"correct":2,"explanation":"One slot is occupied. Capacity counts all slots, including the occupied one."},
-        {"question":"An open, empty channel of booleans has no current sender. What does a plain two-result receive do?","choices":["Waits for a send or closure","Returns false and true","Returns false and false"],"correct":0,"explanation":"The second result distinguishes exhaustion from data. It does not turn a receive into a poll."}
+        {"question":"An open channel of capacity three holds one value. With no receiver, how many more sends can complete before a send blocks?","choices":["One","Two","Three"],"correct":1,"explanation":"One slot is occupied. Capacity counts all slots, including the occupied one."},
+        {"question":"An open, empty channel of booleans has no current sender. What does a plain two-result receive do?","choices":["Returns false and false","Returns false and true","Waits for a send or closure"],"correct":2,"explanation":"The second result distinguishes exhaustion from data. It does not turn a receive into a poll."}
       ]
     },
     {
@@ -56,7 +56,7 @@
       ],
       "quiz": [
         {"question":"A worker writes x, sends a token into an empty buffered channel and continues unrelated work. A reader takes the token and reads x. With no other writes, what orders the read?","choices":["The reader must wait for worker exit","The send precedes completion of the receive","The buffer must first reach capacity"],"correct":1,"explanation":"The write precedes the send and the read follows the matching receive. The worker may still be busy."},
-        {"question":"A worker writes x under mutex A. A reader uses mutex B. No other synchronization exists. What follows?","choices":["The read is safe if B was created first","The locks exclude each other while x is shared","The accesses lack a shared ordering mechanism"],"correct":2,"explanation":"Different mutexes allow simultaneous holders. Both accesses need to participate in the same synchronization protocol."}
+        {"question":"A worker writes x under mutex A. A reader uses mutex B. No other synchronization exists. What follows?","choices":["The accesses lack a shared ordering mechanism","The locks exclude each other while x is shared","The read is safe if B was created first"],"correct":0,"explanation":"Different mutexes allow simultaneous holders. Both accesses need to participate in the same synchronization protocol."}
       ]
     },
     {
@@ -73,7 +73,7 @@
         {"question":"Why can a cancellation check before a plain send be insufficient?","answer":"Cancellation may arrive after the check while the send is stuck. Put both operations in the same select."}
       ],
       "quiz": [
-        {"question":"A stage ranges over an open input that has gone silent. Only its output send checks cancellation. Where is the missing escape?","choices":["At the input receive","After closing the output","Immediately after the output send"],"correct":0,"explanation":"Range waits for another value or closure. It cannot reach the output select until input arrives."},
+        {"question":"A stage ranges over an open input that has gone silent. Only its output send checks cancellation. Where is the missing escape?","choices":["After closing the output","At the input receive","Immediately after the output send"],"correct":1,"explanation":"Range waits for another value or closure. It cannot reach the output select until input arrives."},
         {"question":"A worker is inside a slow call that ignores context. Its owner cancels. What can the owner infer?","choices":["The call will immediately return an error","The worker has run its deferred cleanup","The call may keep the worker busy"],"correct":2,"explanation":"The cancellation signal needs a cooperating operation. It cannot force an arbitrary call to return."}
       ]
     },
@@ -92,7 +92,7 @@
       ],
       "quiz": [
         {"question":"Eight workers share an unbuffered input. Each processes a received job before receiving again. What is the maximum number of simultaneous processing calls?","choices":["Zero","One","Eight"],"correct":2,"explanation":"Zero buffer means no queued entries. Each worker can still take and process its own job."},
-        {"question":"An importer acquires one of six permits inside each new goroutine. Each holds its permit through a database call. Which quantity has a bound of six?","choices":["Records retained by all goroutines","Simultaneous permitted database calls","Goroutines waiting for permits"],"correct":1,"explanation":"Acquiring inside the goroutine limits entry into the protected operation. Launching and retaining inputs can continue."}
+        {"question":"An importer acquires one of six permits inside each new goroutine. Each holds its permit through a database call. Which quantity has a bound of six?","choices":["Simultaneous permitted database calls","Records retained by all goroutines","Goroutines waiting for permits"],"correct":0,"explanation":"Acquiring inside the goroutine limits entry into the protected operation. Launching and retaining inputs can continue."}
       ]
     },
     {
@@ -110,7 +110,7 @@
       ],
       "quiz": [
         {"question":"A bubble worker is waiting for a real remote server. Why might synctest.Wait keep waiting?","choices":["The server can unblock it from outside the bubble","All network reads count as completed tasks","Wait cancels external operations first"],"correct":0,"explanation":"A real external event can change the worker's state. This wait is not durably blocked within the bubble."},
-        {"question":"A test successfully sends to an initially empty buffered input of capacity one. What has it established?","choices":["The worker entered its output select","The input accepted the value","The worker finished processing the value"],"correct":1,"explanation":"The queue can accept a send before a worker even starts. An unbuffered handoff gives stronger evidence of receipt."}
+        {"question":"A test successfully sends to an initially empty buffered input of capacity one. What has it established?","choices":["The worker entered its output select","The worker finished processing the value","The input accepted the value"],"correct":2,"explanation":"The queue can accept a send before a worker even starts. An unbuffered handoff gives stronger evidence of receipt."}
       ]
     },
     {
@@ -127,8 +127,8 @@
         {"question":"How can extra copying reduce live heap size?","answer":"A small independent copy can replace the last long-lived view into a much larger allocation."}
       ],
       "quiz": [
-        {"question":"A short-lived parser allocates 50 MiB per second and retains almost nothing. Which measure directly describes that 50 MiB per second?","choices":["Live heap size","Allocation rate","Peak resident memory"],"correct":1,"explanation":"The time denominator measures allocation traffic. It says little by itself about how much remains reachable."},
-        {"question":"A cache copies a prefix, but an undrained channel still holds a slice into the original array. What can keep the array live?","choices":["The copied bytes matching the original","The capacity of the independent copy","The queued slice referencing the array"],"correct":2,"explanation":"Reachability follows references. Equal byte contents in independent storage create no connection."}
+        {"question":"A short-lived parser allocates 50 MiB per second and retains almost nothing. Which measure directly describes that 50 MiB per second?","choices":["Allocation rate","Live heap size","Peak resident memory"],"correct":0,"explanation":"The time denominator measures allocation traffic. It says little by itself about how much remains reachable."},
+        {"question":"A cache copies a prefix, but an undrained channel still holds a slice into the original array. What can keep the array live?","choices":["The copied bytes matching the original","The queued slice referencing the array","The capacity of the independent copy"],"correct":1,"explanation":"Reachability follows references. Equal byte contents in independent storage create no connection."}
       ]
     },
     {
@@ -164,7 +164,7 @@
       ],
       "quiz": [
         {"question":"A service spends most CPU cycles parsing, but requests take seconds with almost no CPU use. Which evidence best locates currently stuck requests?","choices":["A longer CPU sample of the parser","Current goroutine stacks during the stall","Cumulative bytes allocated by parsing"],"correct":1,"explanation":"CPU samples describe active work. A stack snapshot can show requests waiting elsewhere even when the parser dominates those samples."},
-        {"question":"After a fix, repeated identical batches leave stable live bytes and worker counts, while cumulative allocated bytes increase. Which interpretation fits?","choices":["Temporary allocation continues across batches","Live storage must grow by the cumulative increase","Every new allocation represents a leaked worker"],"correct":0,"explanation":"Cumulative bytes count even reclaimed allocations. Stable live storage and worker counts are consistent with successful cleanup under this workload."}
+        {"question":"After a fix, repeated identical batches leave stable live bytes and worker counts, while cumulative allocated bytes increase. Which interpretation fits?","choices":["Every new allocation represents a leaked worker","Live storage must grow by the cumulative increase","Temporary allocation continues across batches"],"correct":2,"explanation":"Cumulative bytes count even reclaimed allocations. Stable live storage and worker counts are consistent with successful cleanup under this workload."}
       ]
     }
   ]

@@ -19,8 +19,8 @@
         {"question": "What does Afonso's mention of captured relatives add to his appeal?", "answer": "It shows how far he claimed seizures reached into protected households, including his own."}
       ],
       "quiz": [
-        {"question": "Suppose a governor complains that independent traders undermine his gifts to officers. Which finding most directly supports the proposed mechanism?", "choices": ["The governor spends more on ceremonies each year", "Officers who bypass his stores begin declining service", "Traders buy cloth from several overseas suppliers"], "correct": 1, "explanation": "The proposed link runs from independent access to weaker obligations. Ceremony costs and supply routes leave the officers' behavior unexplained."},
-        {"question": "A port petition claims that merchants have emptied a valley. Which evidence would best test the scale of population loss?", "choices": ["Comparable household lists before and after the alleged seizures", "Copies of the petition circulated among neighboring courts", "The prices merchants paid for captives from the region"], "correct": 0, "explanation": "Comparable lists can reveal a change in numbers, though departures could have several causes. Repetition measures circulation of the claim."}
+        {"question": "Suppose a governor complains that independent traders undermine his gifts to officers. Which finding most directly supports the proposed mechanism?", "choices": ["The governor spends more on ceremonies each year", "Traders buy cloth from several overseas suppliers", "Officers who bypass his stores begin declining service"], "correct": 2, "explanation": "The proposed link runs from independent access to weaker obligations. Ceremony costs and supply routes leave the officers' behavior unexplained."},
+        {"question": "A port petition claims that merchants have emptied a valley. Which evidence would best test the scale of population loss?", "choices": ["The prices merchants paid for captives from the region", "Copies of the petition circulated among neighboring courts", "Comparable household lists before and after the alleged seizures"], "correct": 2, "explanation": "Comparable lists can reveal a change in numbers, though departures could have several causes. Repetition measures circulation of the claim."}
       ]
     },
     {
@@ -37,7 +37,7 @@
         {"question": "How did food brought by families subsidize silver production at Potosí?", "answer": "Households bore part of the cost of sustaining the workforce, reducing what producers needed to provide."}
       ],
       "quiz": [
-        {"question": "Suppose a district's draft quota is unchanged but arrivals fall. Which finding would most directly support evasion through migration?", "choices": ["Silver output per shift has fallen", "A new overseer raises the daily ore target", "Missing recruits appear as exempt newcomers in nearby settlements"], "correct": 2, "explanation": "The linked records show how a change of residence could remove an obligation. Output and targets alone cannot locate absent recruits."},
+        {"question": "Suppose a district's draft quota is unchanged but arrivals fall. Which finding would most directly support evasion through migration?", "choices": ["Silver output per shift has fallen", "Missing recruits appear as exempt newcomers in nearby settlements", "A new overseer raises the daily ore target"], "correct": 1, "explanation": "The linked records show how a change of residence could remove an obligation. Output and targets alone cannot locate absent recruits."},
         {"question": "A hypothetical tax cut leaves more draft pay in workers' hands. Which change fits the claim that workers took extra shifts to meet expenses?", "choices": ["Fewer hired shifts between compulsory turns", "Longer official rotations in every district", "A fall in the number legally liable for service"], "correct": 0, "explanation": "With other conditions stable, a smaller cash shortfall reduces the need for extra earnings. A tax cut need not change recruitment rules."}
       ]
     },
@@ -56,8 +56,8 @@
         {"question": "What does the construction of most Manila galleons reveal about Spanish maritime power?", "answer": "It depended on shipbuilding and maintenance skills and materials in the Philippines."}
       ],
       "quiz": [
-        {"question": "A hypothetical Mexican inventory records Chinese bowls purchased from a local dealer. Which journey does the entry establish?", "choices": ["The dealer traveled to China", "The bowls reached Mexico", "The bowls passed through Manila"], "correct": 1, "explanation": "Origin and destination are known. A familiar route remains a hypothesis until evidence connects these bowls to it."},
-        {"question": "A later harbor engraving shows a busy dock. Which discovery best tests whether that dock existed a century earlier?", "choices": ["A second print copied from the engraving", "A later guide praising the dock's capacity", "Dated repair bills identifying the site in the earlier period"], "correct": 2, "explanation": "Repairs at the identified site require a structure already there. A copy repeats the later artist's view."}
+        {"question": "A hypothetical Mexican inventory records Chinese bowls purchased from a local dealer. Which journey does the entry establish?", "choices": ["The dealer traveled to China", "The bowls passed through Manila", "The bowls reached Mexico"], "correct": 2, "explanation": "Origin and destination are known. A familiar route remains a hypothesis until evidence connects these bowls to it."},
+        {"question": "A later harbor engraving shows a busy dock. Which discovery best tests whether that dock existed a century earlier?", "choices": ["Dated repair bills identifying the site in the earlier period", "A later guide praising the dock's capacity", "A second print copied from the engraving"], "correct": 0, "explanation": "Repairs at the identified site require a structure already there. A copy repeats the later artist's view."}
       ]
     },
     {
@@ -74,8 +74,8 @@
         {"question": "Why distinguish Cugoano's report of disclosure from his judgment of the woman involved?", "answer": "Her own account is missing, and violence aboard constrained the choices available to her."}
       ],
       "quiz": [
-        {"question": "An imagined port record confirms the vessel transfer described in a memoir. What gains the strongest support?", "choices": ["The sequence of travel", "The author's account of private conversations", "The frequency of similar resistance across voyages"], "correct": 0, "explanation": "Independent confirmation applies to the shared detail. It cannot verify every episode or tell us how typical one voyage was."},
-        {"question": "A survivor recalls that only water carriers could visit two guarded rooms. What would best explain their central role in organizing a protest?", "choices": ["Their access proves they held senior rank", "Their duties brought separated groups into contact", "Their work put them beyond punishment"], "correct": 1, "explanation": "Access creates a chance to coordinate. A limited permission says little about rank or safety."}
+        {"question": "An imagined port record confirms the vessel transfer described in a memoir. What gains the strongest support?", "choices": ["The frequency of similar resistance across voyages", "The author's account of private conversations", "The sequence of travel"], "correct": 2, "explanation": "Independent confirmation applies to the shared detail. It cannot verify every episode or tell us how typical one voyage was."},
+        {"question": "A survivor recalls that only water carriers could visit two guarded rooms. What would best explain their central role in organizing a protest?", "choices": ["Their duties brought separated groups into contact", "Their access proves they held senior rank", "Their work put them beyond punishment"], "correct": 0, "explanation": "Access creates a chance to coordinate. A limited permission says little about rank or safety."}
       ]
     },
     {
@@ -94,8 +94,8 @@
         {"question": "What did military discipline on plantations in areas governed by Louverture reveal about emancipation?", "answer": "People could gain legal freedom while officials still constrained their control over work."}
       ],
       "quiz": [
-        {"question": "A revolutionary council opens offices to free residents while retaining slave sales. Which change is documented?", "choices": ["General emancipation", "Independence from imperial government", "Expansion of political eligibility"], "correct": 2, "explanation": "Officeholding changes who can participate in government. The continuing sales rule out general emancipation, and sovereignty is unspecified."},
-        {"question": "Which imagined document would most strengthen the claim that military competition hastened emancipation?", "choices": ["A commissioner urges immediate freedom because recruits are joining a rival army", "A later anthem links independence to a victory in battle", "An estate inventory shows declining coffee output during wartime"], "correct": 0, "explanation": "The commissioner connects a specific pressure to the proposed decision. Declining output could reflect many wartime disruptions."}
+        {"question": "A revolutionary council opens offices to free residents while retaining slave sales. Which change is documented?", "choices": ["General emancipation", "Expansion of political eligibility", "Independence from imperial government"], "correct": 1, "explanation": "Officeholding changes who can participate in government. The continuing sales rule out general emancipation, and sovereignty is unspecified."},
+        {"question": "Which imagined document would most strengthen the claim that military competition hastened emancipation?", "choices": ["A later anthem links independence to a victory in battle", "A commissioner urges immediate freedom because recruits are joining a rival army", "An estate inventory shows declining coffee output during wartime"], "correct": 1, "explanation": "The commissioner connects a specific pressure to the proposed decision. Declining output could reflect many wartime disruptions."}
       ]
     },
     {
@@ -131,7 +131,7 @@
       ],
       "quiz": [
         {"question": "A ledger values a debt in gold coins and records its discharge in grain. What served as payment?", "choices": ["The grain delivered", "The coins used to price it", "The original promise to deliver"], "correct": 0, "explanation": "The grain discharged the debt. Gold supplied a scale for assigning value."},
-        {"question": "A shipper regularly buys from mills using cotton grown by enslaved workers. Which evidence most closely links one exported bale to that supply chain?", "choices": ["A tariff listing cotton cloth among taxable imports", "A mill directory for the shipper's home town", "Matching bale marks in shipment and mill dispatch books"], "correct": 2, "explanation": "Matching marks connect a particular shipment to a producer. The mill's own sourcing still needs evidence if identifying the plantation."}
+        {"question": "A shipper regularly buys from mills using cotton grown by enslaved workers. Which evidence most closely links one exported bale to that supply chain?", "choices": ["Matching bale marks in shipment and mill dispatch books", "A mill directory for the shipper's home town", "A tariff listing cotton cloth among taxable imports"], "correct": 0, "explanation": "Matching marks connect a particular shipment to a producer. The mill's own sourcing still needs evidence if identifying the plantation."}
       ]
     },
     {
@@ -150,7 +150,7 @@
       ],
       "quiz": [
         {"question": "A union announces a strike for Monday. The employer reports that the factory produced cloth that day. Which explanation allows both records to be accurate?", "choices": ["The mill stood idle all Monday and shipped stored cloth", "Only some workers joined the strike", "The union discussed a Monday strike but never announced one"], "correct": 1, "explanation": "A call for action and actual participation are separate events. Shipping old stock would leave the claim of new production unexplained."},
-        {"question": "Two ports paid similar sewing rates. Which comparison would best test whether workers had similar power to refuse jobs?", "choices": ["The distances between each port and its largest market", "The number of currencies quoted by each exporter", "Penalties for refusal and access to other employers in each port"], "correct": 2, "explanation": "Legal sanctions and realistic alternatives shape the cost of saying no. Equal observed rates can arise under very different constraints."}
+        {"question": "Two ports paid similar sewing rates. Which comparison would best test whether workers had similar power to refuse jobs?", "choices": ["The distances between each port and its largest market", "Penalties for refusal and access to other employers in each port", "The number of currencies quoted by each exporter"], "correct": 1, "explanation": "Legal sanctions and realistic alternatives shape the cost of saying no. Equal observed rates can arise under very different constraints."}
       ]
     }
   ]

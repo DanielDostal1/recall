@@ -19,8 +19,8 @@
         {"question":"When does a northern star stay above a level horizon throughout Earth's rotation?","answer":"When its angular distance from the north celestial pole is smaller than the observer's northern latitude."}
       ],
       "quiz": [
-        {"question":"At 42° north, which star spends part of each turn below a level horizon?","choices":["One 12° from the north celestial pole","One 47° from the north celestial pole","One 38° from the north celestial pole"],"correct":1,"explanation":"The lowest heights are 30°, −5° and 4°. Only the 47° circle crosses the horizon."},
-        {"question":"Two stars trace circles 5° and 20° from the pole. During one hour, what is the same for both?","choices":["Length of the trail on the sky","Height above the horizon","Fraction of a complete turn"],"correct":2,"explanation":"Earth rotates through one angle. The wider circle gives a longer trail for the same fraction of a turn."}
+        {"question":"At 42° north, which star spends part of each turn below a level horizon?","choices":["One 12° from the north celestial pole","One 38° from the north celestial pole","One 47° from the north celestial pole"],"correct":2,"explanation":"The lowest heights are 30°, −5° and 4°. Only the 47° circle crosses the horizon."},
+        {"question":"Two stars trace circles 5° and 20° from the pole. During one hour, what is the same for both?","choices":["Fraction of a complete turn","Height above the horizon","Length of the trail on the sky"],"correct":0,"explanation":"Earth rotates through one angle. The wider circle gives a longer trail for the same fraction of a turn."}
       ]
     },
     {
@@ -38,7 +38,7 @@
       ],
       "quiz": [
         {"question":"An untilted planet follows a circular orbit. What would a town at 40° north see over a year?","choices":["Constant noon shadow length and daylight duration","Changing noon shadows but constant daylight duration","Constant noon shadows but alternating long and short days"],"correct":0,"explanation":"Neither hemisphere ever tips toward the star. Its noon height and the illuminated fraction of the town's daily circle stay fixed."},
-        {"question":"A beam covers twice as much ground in winter as in summer. In a simple model it also shines for half as long at unchanged total power. What winter energy reaches each square metre relative to summer?","choices":["Half","The same","One quarter"],"correct":2,"explanation":"Half the power per area for half the time delivers one quarter of the energy per area."}
+        {"question":"A beam covers twice as much ground in winter as in summer. In a simple model it also shines for half as long at unchanged total power. What winter energy reaches each square metre relative to summer?","choices":["One quarter","Half","The same"],"correct":0,"explanation":"Half the power per area for half the time delivers one quarter of the energy per area."}
       ]
     },
     {
@@ -57,8 +57,8 @@
         {"question":"Why does a full Moon rise near sunset?","answer":"It lies roughly opposite the Sun in our sky, so our horizon turns toward it as the Sun sets."}
       ],
       "quiz": [
-        {"question":"A Moon less than half lit shows a larger sunlit fraction on each of three evenings. Which milestone comes next?","choices":["Last quarter","First quarter","New Moon"],"correct":1,"explanation":"A growing sliver is between new and first quarter. It must reach 50% before full."},
-        {"question":"In the view from above Earth's North Pole, rotate the drawing so the Sun is at the top. Where is the Moon at last quarter?","choices":["To the right of Earth","To the left of Earth","Below Earth"],"correct":0,"explanation":"Start at new Moon at the top. Moving counterclockwise takes you left at first quarter, down at full and right at last quarter. Both side positions show 50% lit."}
+        {"question":"A Moon less than half lit shows a larger sunlit fraction on each of three evenings. Which milestone comes next?","choices":["New Moon","First quarter","Last quarter"],"correct":1,"explanation":"A growing sliver is between new and first quarter. It must reach 50% before full."},
+        {"question":"In the view from above Earth's North Pole, rotate the drawing so the Sun is at the top. Where is the Moon at last quarter?","choices":["Below Earth","To the left of Earth","To the right of Earth"],"correct":2,"explanation":"Start at new Moon at the top. Moving counterclockwise takes you left at first quarter, down at full and right at last quarter. Both side positions show 50% lit."}
       ]
     },
     {
@@ -94,7 +94,7 @@
         {"question":"Why can a moving star have negligible first-order Doppler shift?","answer":"Motion across the line of sight contributes no first-order radial velocity."}
       ],
       "quiz": [
-        {"question":"A lab line at 450 nm shifts to 450.9 nm. Where should a 550 nm line from the same moving gas appear?","choices":["551.1 nm","550.9 nm","548.9 nm"],"correct":0,"explanation":"The shift is +0.9/450 = +0.002. Multiply 550 by 1.002. Adding a fixed 0.9 nm would give a different fractional shift."},
+        {"question":"A lab line at 450 nm shifts to 450.9 nm. Where should a 550 nm line from the same moving gas appear?","choices":["548.9 nm","550.9 nm","551.1 nm"],"correct":2,"explanation":"The shift is +0.9/450 = +0.002. Multiply 550 by 1.002. Adding a fixed 0.9 nm would give a different fractional shift."},
         {"question":"Many stars behind one gas cloud share a narrow absorption pattern at the same wavelengths. Other lines differ between stars. What could explain the shared pattern?","choices":["Identical distances to the stars","Absorption in the common foreground cloud","Identical sideways speeds of the stars"],"correct":1,"explanation":"The beams pass through the same gas. Neither equal distance nor equal sideways speed by itself creates matching absorption lines."}
       ]
     },
@@ -113,7 +113,7 @@
         {"question":"How can repeated images separate parallax from steady stellar drift?","answer":"Parallax repeats with Earth's orbit each year; steady drift accumulates."}
       ],
       "quiz": [
-        {"question":"A catalogue gives p = 0.025 arcseconds. What distance does this imply?","choices":["20 pc","80 pc","40 pc"],"correct":2,"explanation":"The catalogue already gives the one-sided angle. Its reciprocal is 40, with no extra factor of two."},
+        {"question":"A catalogue gives p = 0.025 arcseconds. What distance does this imply?","choices":["20 pc","40 pc","80 pc"],"correct":1,"explanation":"The catalogue already gives the one-sided angle. Its reciprocal is 40, with no extra factor of two."},
         {"question":"Both parallax estimates have uncertainty ±0.002 arcseconds. Which gives a tighter fractional distance estimate by inversion?","choices":["0.005 arcseconds","Both equally tight","0.050 arcseconds"],"correct":2,"explanation":"The same error is 4% of the larger angle but 40% of the smaller. Inverting the smaller angle gives a much wider relative range."}
       ]
     },
@@ -131,8 +131,8 @@
         {"question":"How does uncorrected dust bias distance inferred from a known stellar luminosity?","answer":"It reduces the received flux, causing an overestimate of distance."}
       ],
       "quiz": [
-        {"question":"A star emits nine times a reference star's power and lies three times farther away. With no dust, how does its total flux compare?","choices":["Three times greater","Equal","One third as great"],"correct":1,"explanation":"Nine times the power spreads across nine times the area. A linear distance correction would miss the cancellation."},
-        {"question":"Two identical stars have clear sightlines. The fainter supplies 4% of the brighter one's flux. How many times farther away is it?","choices":["25","2.5","5"],"correct":2,"explanation":"4% is 1/25. The distance ratio squared is 25, so the distance ratio is 5."}
+        {"question":"A star emits nine times a reference star's power and lies three times farther away. With no dust, how does its total flux compare?","choices":["One third as great","Equal","Three times greater"],"correct":1,"explanation":"Nine times the power spreads across nine times the area. A linear distance correction would miss the cancellation."},
+        {"question":"Two identical stars have clear sightlines. The fainter supplies 4% of the brighter one's flux. How many times farther away is it?","choices":["2.5","5","25"],"correct":1,"explanation":"4% is 1/25. The distance ratio squared is 25, so the distance ratio is 5."}
       ]
     },
     {
@@ -150,8 +150,8 @@
         {"question":"Where do cool luminous stars lie on a conventional H–R diagram?","answer":"Upper right: luminosity increases upward and temperature decreases to the right."}
       ],
       "quiz": [
-        {"question":"A model star expands to three times its radius at unchanged surface temperature. What happens to its luminosity?","choices":["It rises ninefold","It rises threefold","It rises eighty-onefold"],"correct":0,"explanation":"Power per area stays fixed. Area scales with radius squared, while the fourth power applies to temperature."},
-        {"question":"A star appears red and faint. Which evidence would best distinguish a nearby small cool star from a distant cool giant of the same temperature, assuming no dust?","choices":["A second measurement of its spectral peak","A precise parallax combined with total flux","A more precise line-of-sight speed"],"correct":1,"explanation":"Distance and flux give luminosity. At fixed temperature this reveals surface area; a spectral peak alone repeats the temperature information."}
+        {"question":"A model star expands to three times its radius at unchanged surface temperature. What happens to its luminosity?","choices":["It rises threefold","It rises ninefold","It rises eighty-onefold"],"correct":1,"explanation":"Power per area stays fixed. Area scales with radius squared, while the fourth power applies to temperature."},
+        {"question":"A star appears red and faint. Which evidence would best distinguish a nearby small cool star from a distant cool giant of the same temperature, assuming no dust?","choices":["A second measurement of its spectral peak","A more precise line-of-sight speed","A precise parallax combined with total flux"],"correct":2,"explanation":"Distance and flux give luminosity. At fixed temperature this reveals surface area; a spectral peak alone repeats the temperature information."}
       ]
     },
     {
@@ -169,8 +169,8 @@
         {"question":"How many parsecs are in a megaparsec?","answer":"One million parsecs."}
       ],
       "quiz": [
-        {"question":"Two same-class Cepheids give equal dust-corrected mean flux. Calibration predicts that the longer-period star emits four times the power. Which is farther?","choices":["The shorter-period one by a factor of two","The longer-period one by a factor of two","The longer-period one by a factor of four"],"correct":1,"explanation":"Four times the luminosity requires four times the spreading area for equal flux, hence twice the distance."},
-        {"question":"An unresolved neighboring star adds steady light to a Cepheid. The period is recovered correctly. How does assigning all the flux to the Cepheid bias its distance?","choices":["Too small","Too large","Unchanged"],"correct":0,"explanation":"The period still gives the same expected power. Excess measured flux makes the source seem closer."}
+        {"question":"Two same-class Cepheids give equal dust-corrected mean flux. Calibration predicts that the longer-period star emits four times the power. Which is farther?","choices":["The shorter-period one by a factor of two","The longer-period one by a factor of four","The longer-period one by a factor of two"],"correct":2,"explanation":"Four times the luminosity requires four times the spreading area for equal flux, hence twice the distance."},
+        {"question":"An unresolved neighboring star adds steady light to a Cepheid. The period is recovered correctly. How does assigning all the flux to the Cepheid bias its distance?","choices":["Too small","Unchanged","Too large"],"correct":0,"explanation":"The period still gives the same expected power. Excess measured flux makes the source seem closer."}
       ]
     },
     {
@@ -188,8 +188,8 @@
         {"question":"Why does proportional recession fail to locate a center of expansion?","answer":"If every large separation grows by the same fraction, observers at different locations all see recession proportional to distance."}
       ],
       "quiz": [
-        {"question":"A survey revises every distance upward by 25% while measured small redshifts stay fixed. What happens to a fitted slope of 75 km/s per Mpc?","choices":["It rises to 93.75","It falls to 60","It stays at 75"],"correct":1,"explanation":"The slope is speed divided by distance. Increasing all distances by a factor of 1.25 gives 75/1.25 = 60."},
-        {"question":"Two galaxies at 5 and 50 Mpc each have an extra 200 km/s of radial motion away from us. At 70 km/s per Mpc, which shows the larger percentage excess over the trend?","choices":["The one at 50 Mpc","Both show the same percentage","The one at 5 Mpc"],"correct":2,"explanation":"The predictions are 350 and 3,500 km/s. The same 200 km/s is a much larger fraction of 350, so local motion matters more nearby."}
+        {"question":"A survey revises every distance upward by 25% while measured small redshifts stay fixed. What happens to a fitted slope of 75 km/s per Mpc?","choices":["It falls to 60","It stays at 75","It rises to 93.75"],"correct":0,"explanation":"The slope is speed divided by distance. Increasing all distances by a factor of 1.25 gives 75/1.25 = 60."},
+        {"question":"Two galaxies at 5 and 50 Mpc each have an extra 200 km/s of radial motion away from us. At 70 km/s per Mpc, which shows the larger percentage excess over the trend?","choices":["The one at 5 Mpc","Both show the same percentage","The one at 50 Mpc"],"correct":0,"explanation":"The predictions are 350 and 3,500 km/s. The same 200 km/s is a much larger fraction of 350, so local motion matters more nearby."}
       ]
     }
   ]
