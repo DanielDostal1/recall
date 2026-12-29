@@ -62,7 +62,8 @@ This walkthrough uses the optional [AI tutor](../README.md#optional-ai-tutor).
    or create your own under **Tutors**. Ctrl+K or Cmd+K searches paths, lessons, tags, sources and tutors.
 6. In **Knowledge map**, explore related work or start a prior-knowledge interview. Claims, evidence and gaps are
    separate. You can ask for an explanation or continue and return to the saved gap later. Enable **Show nearby ideas**
-   to see related lessons. Select a studied topic and use **Suggest new topics** to go beyond the existing paths.
+   to see [related lessons across subjects](COURSES.md#connect-two-subjects). Select a studied topic and use
+   **Suggest new topics** to go beyond the existing paths. **Plan this topic** carries over the course language.
    Viewing a suggestion makes no change to study history or review dates.
 
 ![Practice history with a Czech explanation, its worked answer and the learner’s rating](images/history.webp)

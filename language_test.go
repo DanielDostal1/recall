@@ -30,6 +30,10 @@ func TestCourseLanguageFollowsThePath(t *testing.T) {
 	reply = "Skús nakresliť pole."
 	send(t, s, "hint", l, 200)
 	send(t, s, "discuss", map[string]string{"id": l.ID, "question": "Why?"}, 200)
+	reply = `[{"title":"Polia","reason":"Výrez odkazuje na pole."}]`
+	send(t, s, "nearby", l, 422)
+	reply = `[{"title":"Polia","goal":"Porovnať polia a výrezy.","reason":"Výrez odkazuje na pole."}]`
+	send(t, s, "nearby", l, 200)
 	reply = `{"cards":[{"question":"Q","answer":"A"}],"quiz":[{"question":"Q","choices":["A","B"],"correct":1,"explanation":"B"}]}`
 	send(t, s, "exercises", l, 200)
 	id := send(t, s, "answer", submission{Lesson: l.ID, Mode: "teach", Answer: "An array"}, 200)

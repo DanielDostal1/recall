@@ -90,6 +90,25 @@ check the assumptions and the independent source beside the example.
 
 ![Separate review dates for a Czech explanation, card and quiz questions](images/reviews.webp)
 
+## Connect two subjects
+
+Add both courses in a pair, practice the first lesson named below, then open **Knowledge map** and check
+**Show nearby ideas**. Dashed outlines mark suggestions. Select one to see its course, objective and tags.
+**Study this idea** opens the lesson. Exploring the map leaves the review queue unchanged.
+
+- **Geologie a astronomie:** V kurzu *Cesta do středu Země* si vyzkoušej lekci **Kde vznikl kyslík ve vodě?**
+  Na mapě vyber **Jak poznat obyvatelný svět** z kurzu *Astronomie lidem*. Obě lekce spojuje spektroskopie.
+  Jak poznáš kyslík ve spektru hvězdy? Proč by nález kyslíku v atmosféře planety sám o sobě neprokázal život?
+- **Biology and physics:** Start with **What survives the kidney filter?** in *Human physiology in motion*.
+  Select **Where will the coupled carts stop?** in *Predicting motion*. Both share the `conservation` tag.
+  Draw a boundary around each system. Which quantity are you tracking? What can cross the boundary?
+
+![The knowledge map connects Czech geology and astronomy through spectroscopy](images/knowledge-map.webp)
+
+For a topic outside your current paths, select a studied lesson and choose **Suggest new topics**.
+This asks the tutor for ideas. **Plan this topic** opens the editor with the original course language selected.
+You can change it before drafting.
+
 ## Course languages
 
 **For a new path**, press **+** beside **Learning paths**. Choose **Course language** before **Draft path**.

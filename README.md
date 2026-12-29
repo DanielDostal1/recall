@@ -7,7 +7,8 @@ an optional AI tutor for feedback.
 ![Recall's course library, including both Czech courses and the natural sciences](docs/images/library.webp)
 
 Try a country-finding game, trace a red blood cell, inspect a historical map or compare two launches.
-Flashcards, quizzes and self-checks feed a review queue. The knowledge map connects related ideas.
+Flashcards, quizzes and self-checks feed a review queue. The
+[knowledge map](docs/COURSES.md#connect-two-subjects) connects lessons across subjects.
 Recall keeps your editable materials, answers and review dates in a folder called a **vault**.
 You can read the Markdown and JSON files in an editor or copy the folder to another machine.
 

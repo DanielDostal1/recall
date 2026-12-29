@@ -104,6 +104,11 @@ Return only JSON: [{"title":"short concept name","goal":"a concrete learning goa
 	if len(result) == 0 {
 		return nil, errors.New("the tutor found no nearby topics. Try another idea")
 	}
+	for _, idea := range result {
+		if strings.TrimSpace(idea.Title) == "" || strings.TrimSpace(idea.Goal) == "" || strings.TrimSpace(idea.Reason) == "" {
+			return nil, errors.New("the tutor returned an incomplete topic. Try again")
+		}
+	}
 	return result, nil
 }
 
