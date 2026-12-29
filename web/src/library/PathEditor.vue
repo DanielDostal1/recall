@@ -2,6 +2,7 @@
 import { ref } from 'vue'
 import { ArrowDown, ArrowUp, Plus, Trash2, WandSparkles } from '@lucide/vue'
 import type { Lesson, Path } from '../types'
+import activities from '../activities/registry.json'
 import { attempts, busy, post, run, study, tutor, vault } from '../store'
 import Dialog from '../components/Dialog.vue'
 
@@ -73,12 +74,19 @@ function save() {
         </div>
         <input v-model="l.objective" :aria-label="`Lesson ${i + 1} objective`" placeholder="What should you be able to do?" required />
         <details>
-          <summary>Reading, question and tags</summary>
+          <summary>Reading, question, activity and tags</summary>
           <div class="stack">
             <label>Reading or source section<textarea v-model="l.reading" rows="4" placeholder="Markdown supported" /></label>
             <label>Teach-back question<textarea v-model="l.question" rows="3" placeholder="Leave blank for a general teach-back" /></label>
             <label>Model answer for self-check
               <textarea v-model="l.check" rows="3" placeholder="Optional · Explain how to solve this question" />
+            </label>
+            <label>Activity
+              <select v-model="l.activity">
+                <option :value="undefined">None</option>
+                <option v-for="(entry, id) in activities" :key="id" :value="id">{{ entry.title }}</option>
+              </select>
+              <small>{{ l.activity ? activities[l.activity].use : 'Only add one if it helps test a prediction or locate a place.' }}</small>
             </label>
             <label>Related topics<input :value="l.tags.join(', ')" placeholder="Comma-separated tags"
               @change="l.tags = ($event.target as HTMLInputElement).value.split(',').map(s => s.trim()).filter(Boolean)" /></label>
@@ -92,3 +100,9 @@ function save() {
     </form>
   </Dialog>
 </template>
+
+<style scoped>
+select { display: block; width: 100%; margin: 7px 0; padding: 9px; color: inherit; background: var(--bg);
+  border: 1px solid var(--line); border-radius: 7px; font: inherit }
+small { font-weight: normal }
+</style>

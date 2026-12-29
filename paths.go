@@ -1,11 +1,26 @@
 package main
 
 import (
+	_ "embed"
 	"errors"
 	"fmt"
 	"slices"
 	"strings"
 )
+
+//go:embed web/src/activities/registry.json
+var activityGuide string
+
+var activities map[string]struct {
+	Title string `json:"title"`
+	Use   string `json:"use"`
+}
+
+func init() {
+	if err := decode([]byte(activityGuide), &activities); err != nil {
+		panic(err)
+	}
+}
 
 type pathPlan struct {
 	ID      string   `json:"id"`
@@ -22,6 +37,7 @@ type lesson struct {
 	Reading   string     `json:"reading"`
 	Question  string     `json:"question"`
 	Check     string     `json:"check,omitempty"`
+	Activity  string     `json:"activity,omitempty"`
 	Tags      []string   `json:"tags"`
 	Cards     []card     `json:"cards,omitempty"`
 	Quiz      []quizItem `json:"quiz,omitempty"`
@@ -78,6 +94,9 @@ func (w *workspace) validate(p *pathPlan) error {
 			l.Tags = []string{}
 		}
 		l.Check = strings.TrimSpace(l.Check)
+		if _, ok := activities[l.Activity]; l.Activity != "" && !ok {
+			return fmt.Errorf("unknown activity in %s: choose an activity from the list or leave it blank", l.Title)
+		}
 		if strings.TrimSpace(l.Question) == "" {
 			if l.Check != "" {
 				return fmt.Errorf("supply the teach-back question for the model answer in %s", l.Title)
@@ -152,7 +171,7 @@ func (s *session) plan(req planRequest) (any, error) {
 	if strings.TrimSpace(p.Goal+p.Title+req.Instructions) == "" && len(p.Sources) == 0 {
 		return nil, errors.New("describe a topic or select a source first")
 	}
-	const task = `Draft or revise the learning path in the learner's language. Apply their requested changes.
+	task := `Draft or revise the learning path in the learner's language. Apply their requested changes.
 Use their sources and prior knowledge. Give 3-6 ordered lessons unless requested otherwise.
 Retain IDs for existing lessons, including every practiced lesson. Use "" for new IDs.
 Return only JSON: {"title":"...","goal":"...","lessons":[{"id":"","title":"...","objective":"one measurable goal",
@@ -160,7 +179,13 @@ Return only JSON: {"title":"...","goal":"...","lessons":[{"id":"","title":"...",
 "question":"a specific teach-back challenge without the solution, Markdown",
 "check":"a short worked answer to that exact question, for self-assessment","tags":["key concept","related concept"]}]}.
 Teach through a worked example, then ask for reasoning in a fresh case. Give all the information needed to solve it.
-Keep the reading substantial enough to learn from. Never invent citations or unsupported claims.`
+Keep the reading substantial enough to learn from. Never invent citations or unsupported claims.
+Optional lesson field "activity": a single exact ID from the registry below. Omit by default.
+Only attach one when predicting, tracing or locating something in that specific model directly teaches the objective.
+No decoration, generic subject matches, scripts, URLs or options. Add at most one new attachment per draft.
+Retain an existing attachment if it still fits. Give an observation to predict and explain; keep the reading and
+questions solvable without opening the activity. Activity use is not recorded. Registry:
+` + activityGuide
 	var draft pathPlan
 	if err := s.generate(task, req, p.Sources, &draft); err != nil {
 		return nil, err
@@ -169,6 +194,7 @@ Keep the reading substantial enough to learn from. Never invent citations or uns
 	if len(draft.Lessons) == 0 {
 		return nil, errors.New("the tutor returned no lessons. Try refining the goal")
 	}
+	added := 0
 	for i := range draft.Lessons {
 		l := &draft.Lessons[i]
 		l.Cards, l.Quiz = nil, nil
@@ -182,6 +208,18 @@ Keep the reading substantial enough to learn from. Never invent citations or uns
 			l.Cards, l.Quiz = p.Lessons[old].Cards, p.Lessons[old].Quiz
 			if l.Question == p.Lessons[old].Question && l.Check == "" {
 				l.Check = p.Lessons[old].Check
+			}
+			if l.Objective == p.Lessons[old].Objective && l.Activity == "" {
+				l.Activity = p.Lessons[old].Activity
+			}
+		}
+		if _, ok := activities[l.Activity]; l.Activity != "" && !ok {
+			return nil, errors.New("the tutor suggested an unknown activity. Try revising the draft")
+		}
+		if l.Activity != "" && (old < 0 || p.Lessons[old].Activity != l.Activity) {
+			added++
+			if added > 1 {
+				return nil, errors.New("the tutor added several activities. Ask for just the most useful one")
 			}
 		}
 	}

@@ -1,0 +1,26 @@
+{
+  "projectile": {
+    "title": "Projectile motion",
+    "use": "Predict how launch angle and speed affect range, height and flight time. Level landing, constant g = 9.81 m/s², no drag."
+  },
+  "moon-phases": {
+    "title": "Phases of the Moon",
+    "use": "Connect the Sun–Earth–Moon angle to the lit fraction and shape of the lunar disk. Idealized geometry, no eclipses."
+  },
+  "circulation": {
+    "title": "Follow a blood cell",
+    "use": "Trace blood through the chambers, lungs and body in normal postnatal circulation. Compare direction with oxygen content."
+  },
+  "base-rates": {
+    "title": "How reliable is a flag?",
+    "use": "Reason from base rate, true-positive rate and false-positive rate to the share of flags that are true, using counts."
+  },
+  "europe": {
+    "title": "Find the countries of Europe",
+    "use": "Practice locating the 44 UN member or observer states in M49 Europe on a modern outline map."
+  },
+  "world-atlas": {
+    "title": "World atlas",
+    "use": "Locate and compare present-day countries by region and spatial clues. Covers 193 UN members and two observer states. Does not depict historical borders."
+  }
+}

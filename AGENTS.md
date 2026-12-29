@@ -10,6 +10,9 @@ Start with the [README](README.md) for setup and the [code tour](docs/RUNNING.md
 - Format changed Go files with `gofmt`. Run `make check` before submitting changes. Use temporary vaults and the
   fake tutor in `workflow_test.go` for tests so they work without a Codex login.
 - Hard-wrap Markdown at 120 characters. Update the README or [run guide](docs/RUNNING.md) when behavior changes.
+- Before authoring a lesson, read [the activity contract](docs/ACTIVITIES.md) and
+  [registry](web/src/activities/registry.json). Omit `activity` unless the exact model teaches the objective.
+  Check all sources, solve each quiz independently and give a worked `check` for the teach-back when possible.
 
 ## Protect learner data
 

@@ -38,6 +38,9 @@ func (s *server) routes() http.Handler {
 		respond(w, state, err)
 	})
 	m.HandleFunc("GET /api/source/{id}", s.readSource)
+	m.HandleFunc("GET /api/activities", func(w http.ResponseWriter, _ *http.Request) {
+		respond(w, activities, nil)
+	})
 	m.HandleFunc("GET /api/pdf/{id}", s.pdf)
 	post(s, m, "path", (*session).savePath)
 	post(s, m, "plan", (*session).plan)
